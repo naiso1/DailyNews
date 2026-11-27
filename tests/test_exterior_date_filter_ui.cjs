@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '..', '内装製品デイリーニュース.html'), 'utf8');
-const elements = Object.fromEntries(['dateFrom', 'dateTo', 'dateBasis', 'searchInput', 'sortOrder', 'contentCategory', 'policySection', 'policyResults', 'policyPeriod', 'policyHighlightResults']
+const elements = Object.fromEntries(['dateFrom', 'dateTo', 'dateBasis', 'searchInput', 'sortOrder', 'contentCategory', 'policySection', 'policyResults', 'policyPeriod', 'policyHighlightResults', 'policyLoadMoreBtn']
   .map(id => [id, {value: '', hidden: false, querySelectorAll: () => [], classList: {toggle() {}}}]));
 const location = {pathname: '/exterior/', search: ''};
 const history = {state: {}, pushState(state, title, url) {
@@ -30,7 +30,7 @@ for (const name of ['getTodayKey', 'getLatestDate', 'setNewDateRangeFromNews', '
   'getNewsFilterDate', 'matchesNewsDateRange', 'isShowingDefaultNewRange', 'isNewContent',
   'isGloballyHidden', 'getNewCounts', 'applyFilters', 'restoreFilterStateFromURL', 'updateURL',
   'isNewsListItem', 'getNewsLookup', 'resolveNewsItem', 'renderPolicyNews', 'policyStories',
-  'renderPolicyStory', 'renderPolicyImage', 'safeNewsSourceUrl', 'escapeHtml',
+  'renderPolicyStory', 'renderPolicyImage', 'safeNewsSourceUrl', 'escapeHtml', 'updateLoadMoreButton',
   'captureFilterState', 'restoreRankingState', 'handleCountryClick', 'handleTagClick', 'loadMore']) {
   const start = html.indexOf(`        function ${name}(`);
   assert(start >= 0, name);
@@ -185,6 +185,40 @@ assert.match(elements.policyResults.innerHTML, /https:\/\/example\.test\/ev/);
 open('?countries=policy&from=2026-09-18&to=2026-09-18');
 show();
 assert.match(elements.policyResults.textContent, /指定期間の日別ニュースはありません/);
+for (const edition of ['interior', 'exterior']) {
+  context.window.DAILYNEWS_CONFIG.id = edition;
+  const card = title => ({region: '欧州', stage: '改正案', title, summary: '', question: '', links: []});
+  context.window.DAILYNEWS_POLICY_ISSUES = {'2026-09-17': [], '2026-09-16': [card('以前の灯火規則')]};
+  open('?countries=policy&q=灯火');
+  show();
+  assert.equal(elements.policyLoadMoreBtn.hidden, false, 'an empty new issue can open matching older news');
+  assert.equal(elements.policyLoadMoreBtn.textContent, 'もっと見る（過去の記事も表示）');
+  context.loadMore();
+  assert.match(elements.policyResults.innerHTML, /以前の灯火規則/);
+  assert.equal(elements.policyLoadMoreBtn.hidden, true, 'all matching daily stories are visible');
+  open(location.search);
+  assert.equal(elements.dateFrom.value, '', 'reload retains expanded policy dates in both editions');
+  assert.equal(elements.searchInput.value, '灯火');
+  open('?countries=policy&q=シート');
+  show();
+  assert.equal(elements.policyLoadMoreBtn.hidden, true, 'no older match');
+  open('?countries=policy&from=2026-09-14&to=2026-09-15');
+  show();
+  assert.equal(elements.policyLoadMoreBtn.hidden, true, 'respect a custom date range');
+}
+const manyIssues = {};
+for (let day = 10; day <= 16; day++) {
+  manyIssues[`2026-09-${day}`] = Array.from({length: 5}, (_, i) =>
+    ({region: '欧州', stage: '改正案', title: `灯火 ${day}-${i}`, summary: '', question: '', links: []}));
+}
+context.window.DAILYNEWS_POLICY_ISSUES = manyIssues;
+open('?countries=policy&from=&to=2026-09-17');
+show();
+assert.equal(elements.policyLoadMoreBtn.textContent, 'もっと見る (あと 5 件)');
+assert.equal((elements.policyResults.innerHTML.match(/<article /g) || []).length, 30);
+context.loadMore();
+assert.equal((elements.policyResults.innerHTML.match(/<article /g) || []).length, 35);
+assert.equal(elements.policyLoadMoreBtn.hidden, true);
 open();
 show();
 assert.equal(elements.policySection.hidden, true);

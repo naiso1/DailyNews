@@ -378,6 +378,8 @@ header.site-header {
 .policy-links a { display:block; margin:4px 0; }
 .policy-links a { color: #a4dbea; font-size: 13px; overflow-wrap: anywhere; }
 .policy-jump { color: var(--accent); font-size: 14px; }
+.news-more { text-align: center; margin: 2rem 0; }
+.news-more:has(button[hidden]) { display: none; }
 #policyHighlights { margin-top: 28px; scroll-margin-top: 16px; }
 #policyHighlights h3 { margin-bottom: 4px; }
 #policyPeriod { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
@@ -1660,6 +1662,9 @@ header.site-header {
         <p id="policyCoverage">設計・調達・生産に関わる制度の動き　全地域から各号最大5件</p>
         <a class="policy-jump" href="#policyHighlights">過去の注目法規へ ↓</a>
         <div id="policyResults"></div>
+        <div class="news-more">
+            <button id="policyLoadMoreBtn" class="btn" type="button" aria-controls="policyResults" onclick="loadMore()" hidden>もっと見る</button>
+        </div>
         <section id="policyHighlights" aria-labelledby="policyHighlightsHeading">
             <h3 id="policyHighlightsHeading">過去の注目法規</h3>
             <p id="policyPeriod"></p>
@@ -1667,8 +1672,8 @@ header.site-header {
         </section>
     </section>
     <section class="grid" id="newsGrid"></section>
-    <div style="text-align: center; margin: 2rem 0;">
-        <button id="loadMoreBtn" onclick="loadMore()" class="btn" style="display: none;">もっと見る</button>
+    <div class="news-more">
+        <button id="loadMoreBtn" onclick="loadMore()" class="btn" type="button" aria-controls="newsGrid" hidden>もっと見る</button>
     </div>
 
 
@@ -3697,16 +3702,24 @@ header.site-header {
             const highlights = window.DAILYNEWS_POLICY_HIGHLIGHTS;
             const highlightIds = new Set(highlights?.cards.map(card => card.id));
             const daily = new Map();
+            const defaultRange = isShowingDefaultNewRange();
+            let hasOlder = false;
             for (const card of stories) {
-                if (highlightIds.has(card.id) || !inRange(card.date)) continue;
+                if (highlightIds.has(card.id)) continue;
+                if (defaultRange && card.date < from) hasOlder = true;
+                if (!inRange(card.date)) continue;
                 if (!daily.has(card.date)) daily.set(card.date, []);
                 daily.get(card.date).push(card);
             }
+            let count = 0;
             for (const day of days) {
                 const cards = daily.get(day) || [];
-                if (cards.length) sections.push(`<h3 class="policy-day">${escapeHtml(day)}　${cards.length}件</h3>
-                    <div class="grid">${cards.map(card => renderPolicyStory(card, true)).join("")}</div>`);
+                const visible = cards.slice(0, Math.max(0, visibleLimit - count));
+                count += cards.length;
+                if (visible.length) sections.push(`<h3 class="policy-day">${escapeHtml(day)}　${cards.length}件</h3>
+                    <div class="grid">${visible.map(card => renderPolicyStory(card, true)).join("")}</div>`);
             }
+            updateLoadMoreButton("policyLoadMoreBtn", count, hasOlder);
             if (sections.length) results.innerHTML = sections.join("");
             else results.textContent = !window.DAILYNEWS_POLICY_ISSUES ? "法規・政策のデータを読み込めませんでした。"
                 : !days.length ? "指定期間の日別ニュースはありません。"
@@ -3714,7 +3727,7 @@ header.site-header {
 
             const archive = document.getElementById("policyHighlightResults");
             document.getElementById("policyPeriod").textContent = highlights ? `${highlights.from} 〜 ${highlights.to} の振り返り` : "";
-            const cards = stories.filter(card => highlightIds.has(card.id) && (isShowingDefaultNewRange() || inRange(card.date)));
+            const cards = stories.filter(card => highlightIds.has(card.id) && (defaultRange || inRange(card.date)));
             archive.classList.toggle("grid", cards.length > 0);
             if (cards.length) archive.innerHTML = cards.map(card => renderPolicyStory(card)).join("");
             else archive.textContent = highlights ? "条件に合う過去の注目法規はありません。" : "過去の注目法規を読み込めませんでした。";
@@ -3860,18 +3873,8 @@ header.site-header {
             document.getElementById("visibleCount").textContent = itemsToShow.length;
 
             // Load More Button Visibility
-            const loadMoreBtn = document.getElementById("loadMoreBtn");
-            if (loadMoreBtn) {
-                if (filteredData.length > visibleLimit) {
-                    loadMoreBtn.style.display = "inline-block";
-                    loadMoreBtn.textContent = `もっと見る (あと ${filteredData.length - visibleLimit} 件)`;
-                } else if (isShowingDefaultNewRange() && availableNews.some(item => getNewsFilterDate(item) < NEW_DATE_RANGE.start)) {
-                    loadMoreBtn.style.display = "inline-block";
-                    loadMoreBtn.textContent = "もっと見る（過去の記事も表示）";
-                } else {
-                    loadMoreBtn.style.display = "none";
-                }
-            }
+            updateLoadMoreButton("loadMoreBtn", filteredData.length,
+                isShowingDefaultNewRange() && availableNews.some(item => getNewsFilterDate(item) < NEW_DATE_RANGE.start));
 
             // Empty state removed
             wireImageFallbacks(document);
@@ -3881,6 +3884,13 @@ header.site-header {
             scheduleRankingUpdate();
             if (!preserveCards) pendingAutomaticNewsRefresh = false;
             pendingReactionRefresh = false;
+        }
+
+        function updateLoadMoreButton(id, count, hasOlder) {
+            const button = document.getElementById(id);
+            const remaining = count - visibleLimit;
+            button.hidden = remaining <= 0 && !hasOlder;
+            button.textContent = remaining > 0 ? `もっと見る (あと ${remaining} 件)` : "もっと見る（過去の記事も表示）";
         }
 
         function loadMore() {
@@ -4007,8 +4017,9 @@ header.site-header {
             const from = document.getElementById("dateFrom").value;
             const to = document.getElementById("dateTo").value;
             const articleSearch = getNewsLookup().has(query.toLowerCase()) || (activeCountries.has("policy") && query.startsWith("policy-"));
-            if (from || window.DAILYNEWS_CONFIG.id === "exterior" || articleSearch) params.set("from", from);
-            if (to || window.DAILYNEWS_CONFIG.id === "exterior" || articleSearch) params.set("to", to);
+            const keepEmptyDates = window.DAILYNEWS_CONFIG.id === "exterior" || activeCountries.has("policy") || articleSearch;
+            if (from || keepEmptyDates) params.set("from", from);
+            if (to || keepEmptyDates) params.set("to", to);
             if (window.DAILYNEWS_CONFIG.id === "exterior" || getDateFilterBasis() === "issue") params.set("dateBasis", getDateFilterBasis());
             const sortOrder = document.getElementById("sortOrder").value;
             if (sortOrder && sortOrder !== "new-first") params.set("sort", sortOrder);

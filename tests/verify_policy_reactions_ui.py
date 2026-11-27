@@ -34,6 +34,17 @@ def check(browser, origin, edition):
     expect(page.locator("#policyChip .policy-icon")).to_be_visible()
     expect(page.locator("#policyResults .new-badge")).to_have_count(3)
     expect(page.locator("#policyHighlightResults .new-badge")).to_have_count(0)
+    more = page.get_by_role("button", name="もっと見る（過去の記事も表示）", exact=True)
+    more.click()
+    expect(page.locator("#policyResults article")).to_have_count(4)
+    expect(page.locator("#policyResults .policy-day").last).to_have_text("2026-11-24　1件")
+    expect(page.locator("#policyHighlightResults article")).to_have_count(5)
+    expect(more).to_have_count(0)
+    page.reload()
+    expect(page.locator("#policyResults article")).to_have_count(4)
+    page.go_back()
+    expect(page.locator("#policyResults article")).to_have_count(3)
+    expect(more).to_be_visible()
     daily = page.locator("#policyResults article").first
     daily_id = daily.get_attribute("data-news-id")
     photo = page.locator("#policyResults article").nth(1)
@@ -133,6 +144,7 @@ def check(browser, origin, edition):
         expect(overlay).to_be_visible()
         expect(overlay.locator(".release-history-list")).to_contain_text("過去の注目法規")
         expect(overlay.locator(".release-history-list")).to_contain_text("外装版に「法規・政策」を追加")
+        expect(overlay.locator(".release-history-entry").first).to_contain_text("法規・政策でも過去の日別記事を表示")
         assert overlay.evaluate("el => el.scrollWidth <= el.clientWidth")
         overlay.locator(".release-history-confirm").click()
     ctx.close()
@@ -156,7 +168,8 @@ def verify(edition):
         policy_file = release / "policy_data.js"
         prefix = "window.DAILYNEWS_POLICY_ISSUES = "
         cards = json.loads(policy_file.read_text(encoding="utf-8").strip()[len(prefix):-1])["2026-11-24"]
-        policy_file.write_text(prefix + json.dumps({"2026-11-25": cards}) + ";", encoding="utf-8")
+        older = {**cards[0], "id": "policy-test-older"}
+        policy_file.write_text(prefix + json.dumps({"2026-11-24": [older], "2026-11-25": cards}) + ";", encoding="utf-8")
         (release / "publication_status.json").write_text(json.dumps({
             "edition_id": "exterior", "status": "published", "processed_through": "2026-11-25",
             "target_dates": ["2026-11-25"], "selected_count": 1,
