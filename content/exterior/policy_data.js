@@ -65,5 +65,65 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "インドからの輸出において、自動車のコア部品は追加関税から除外されている。一方で、二輪車やオフロード用タイヤには新たな関税リスクが生じていると報じられている。",
       "title": "自動車コア部品の追加関税免除とタイヤ類のリスク"
     }
+  ],
+  "2026-11-29": [
+    {
+      "id": "policy-ext-2026-11-29-1",
+      "img": "https://www.livemint.com/lm-img/img/2024/12/06/600x338/company_4_1733465206851_1733465215415.png",
+      "links": [
+        [
+          "www.livemint.com",
+          "https://www.livemint.com/companies/india-says-vws-claim-rivals-import-car-parts-the-same-way-is-misleading-11795936865271.html"
+        ]
+      ],
+      "question": "外装部品（バンパー、ドアハンドル等）のHSコード分類変更が現地調達要件や関税負担に与える影響は何か",
+      "region": "インド",
+      "stage": "検討・審議中",
+      "summary": "インド政府は、Volkswagenが競合他社と同様に低い関税率で車部材を輸入したという主張を誤解を招くものだと指摘している。政府は同社の輸入行為に対して追加の要求や対応を求めている状況にある。",
+      "title": "VWの部品輸入分類に関する税務調査と政府の主張"
+    },
+    {
+      "id": "policy-ext-2026-11-29-2",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-in/news/other/volkswagen-faces-10000-crore-tax-battle-what-is-case-why-has-india-rejected-its-mercedes-bmw-comparison/ar-AA2itsuU"
+        ]
+      ],
+      "question": "外装樹脂や塗装済み部品の輸入時の通関手続きで、現地のHSコード解釈リスクをどう管理すべきか",
+      "region": "インド",
+      "stage": "検討・審議中",
+      "summary": "インド当局は、Volkswagenが輸入車部材を誤分類し、分割出荷を行うことで低い関税率を支払ったと主張している。これにより同社は10,000クローレ規模の税務問題に直面している。",
+      "title": "輸入車部材の誤分類と分割出荷による税務紛争"
+    },
+    {
+      "id": "policy-ext-2026-11-29-3",
+      "img": "https://assets.newsweek.com/wp-content/uploads/2026/11/AP26326146513935.jpg?w=1200&crop=1",
+      "links": [
+        [
+          "www.newsweek.com",
+          "https://www.newsweek.com/carneys-rival-heads-washington-trump-tariffs-canada-12775671"
+        ]
+      ],
+      "question": "米加間の関税措置変更が、北米向け外装部品のサプライチェーンや現地生産計画に与える影響は何か",
+      "region": "北米",
+      "stage": "報道段階",
+      "summary": "トランプ政権の関税がカナダの自動車産業に影響を与えている中、Pierre Poilievre氏がワシントンへ向かい関税撤廃を求めている。米国製車両の市場シェア低下も報じられている。",
+      "title": "カナダの対米通商交渉と自動車産業への関税影響"
+    },
+    {
+      "id": "policy-ext-2026-11-29-4",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-ca/news/other/canada-s-auto-and-parts-exports-jump-154-in-third-quarter-despite-ongoing-us-tariff-pressure-statcan/ar-AA2iqwjH"
+        ]
+      ],
+      "question": "関税圧力下で維持・拡大された輸出構造において、外装部品の原産地規則（RVC）適合性はどのように確保されているか",
+      "region": "北米",
+      "stage": "施行・適用中",
+      "summary": "米国との継続的な貿易緊張にもかかわらず、カナダの自動車産業は回復の兆しを見せている。第3四半期における自動車および部品の輸出が15.4%増加したと報告されている。",
+      "title": "対米通商緊張下でのカナダ自動車輸出の動向"
+    }
   ]
 };
