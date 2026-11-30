@@ -125,5 +125,36 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "米国との継続的な貿易緊張にもかかわらず、カナダの自動車産業は回復の兆しを見せている。第3四半期における自動車および部品の輸出が15.4%増加したと報告されている。",
       "title": "対米通商緊張下でのカナダ自動車輸出の動向"
     }
+  ],
+  "2026-11-30": [
+    {
+      "id": "policy-ext-2026-11-30-1",
+      "img": "https://www.electrive.com/media/2022/11/verkehr-traffic-symbolbild-unsplash-min-400x200.png",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/11/30/euro-7-rules-now-cover-ev-battery-durability-brake-and-tyre-wear/"
+        ]
+      ],
+      "question": "TGの外装樹脂部品や塗装工程において、タイヤ・ブレーキ由来の粒子付着防止や耐汚染性設計への対応が必要か",
+      "region": "EU",
+      "stage": "施行・適用予定",
+      "summary": "2026年11月29日から新型車の型式承認にEuro 7規制が適用され、EV向けに牽引用バッテリーの最低耐久性要件が導入される。また、タイヤとブレーキからの粒子状物質の排出量制限も新たに設定される。",
+      "title": "Euro 7規制でEVバッテリー耐久性およびタイヤ・ブレーキ粒子排出基準が新設される"
+    },
+    {
+      "id": "policy-ext-2026-11-30-2",
+      "links": [
+        [
+          "carbuzz.com",
+          "https://carbuzz.com/nissan-ceo-talks-tariffs-cheap-cars-november-2026/"
+        ]
+      ],
+      "question": "TGの北米向け外装部品サプライチェーンにおいて、関税コスト増による現地調達比率向上や代替供給先への切り替え計画があるか",
+      "region": "US",
+      "stage": "施行・適用中",
+      "summary": "2025年初頭にトランプ大統領が導入した自動車関税の影響で、Nissanは米国市場から最廉価車種Versaを撤退させた。この通商措置が安価なSUVや乗用車の販売計画に複雑さを生じさせている。",
+      "title": "米国の自動車関税導入により低価格車種の市場撤退が進行"
+    }
   ]
 };
