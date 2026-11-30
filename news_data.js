@@ -1,4 +1,4 @@
-window.NEWS_UPDATED_AT = "2026-11-30 01:47";
+window.NEWS_UPDATED_AT = "2026-11-30 15:16";
 
 window.LOADED_NEWS_DATA = [
 
@@ -264867,6 +264867,7 @@ window.LOADED_NEWS_DATA = [
     },
     {
         id: "cn2118",
+        eventTags: ["広州モーターショー2026"],
         title: "中国製メルセデス・ベンツVLE、快適装備を備えた7人乗りMPV",
         desc: "7人乗りは2+2+3のシート配列を採用し、前席と2列目には換気・ヒーター・マッサージ機能を標準装備しています。2列目にはレッグレストなどを備え、車内には31.8インチの天井モニターやBurmester製22スピーカーを搭載します。",
         url: "https://carnewschina.com/2026/11/27/china-made-mercedes-benz-vle-revealed-with-rear-wheel-steering/",
@@ -264910,6 +264911,7 @@ window.LOADED_NEWS_DATA = [
     },
     {
         id: "cn2122",
+        eventTags: ["広州モーターショー2026"],
         title: "Nio Onvo L60 Black Knight、黒基調の専用内装を設定",
         desc: "Nio Onvo L60 Black Knightは、黒曜石色のNappaレザーシートとイタリア製Alcantaraを組み合わせた内装を採用し、赤と黒のエンブレムおよびシートベルトを備える。2グレードで展開され、価格は21万800元からとなる。",
         url: "https://cnevpost.com/2026/11/27/nio-onvo-launches-updated-l60-black-knight-edition/",
@@ -265078,6 +265080,7 @@ window.LOADED_NEWS_DATA = [
     },
     {
         id: "cn2116",
+        eventTags: ["広州モーターショー2026"],
         title: "トヨタのハイランダー9Xは、Huawei製のコックピットシステムを搭載し、2027年の市場投入を予定しています。",
         desc: "Highlander 9XにはHuaweiのHarmonyOSコックピットソフトウェアとQiankun運転支援システムが搭載されます。GAC Toyotaは2027年第1四半期に世界初公開する予定ですが、座席配置については未公表です。",
         url: "https://carnewschina.com/2026/11/28/toyota-highlander-9x-suv-to-debut-in-early-2027-as-the-brands-first-range-extended-ev/",
@@ -265092,6 +265095,7 @@ window.LOADED_NEWS_DATA = [
     },
     {
         id: "cn2117",
+        eventTags: ["広州モーターショー2026"],
         title: "Chery Jetour R700、G700の予備タイヤを八角形収納ボックスへ置換",
         desc: "Jetour R700は家族でのツーリングを意識した高級SUVで、内装設計には元Mercedes-BenzのJan Philip Kaulが参画しています。GAIA統合制御基盤やHuawei Qiankun ADSを搭載しますが、内装の具体仕様は未公表です。",
         url: "https://carnewschina.com/2026/11/28/chery-unveils-boxy-jetour-r700-suv-in-guangzhou-with-ex-jlr-and-mercedes-designers/",
@@ -265328,5 +265332,51 @@ window.LOADED_NEWS_DATA = [
         country: "in",
         img: "https://cdn.cartoq.com/photos/6_upcoming_toyota_suvs_7e588ac112.webp",
         note: ""
+    },
+    {
+        id: "cn2125",
+        title: "紅旗H9、計器・中央・助手席の3画面を連携",
+        desc: "広州モーターショーで発売された新型H9は、10.25型の埋め込み式メーター、16.1型の3Kセンター画面、12.3型の助手席画面を組み合わせる。運転者には29.4型のヘッドアップディスプレイも用意し、後席には6.58型画面を備える。",
+        url: "https://www.autohome.com.cn/news/202611/1318648.html",
+        source: "汽車之家",
+        date: "2026-11-27",
+        country: "cn",
+        img: "https://www2.autoimg.cn/chejiahaodfs/g33/M09/61/EE/620x0_1_autohomecar__ChxpVWsI1B-AWu4yAAQh620Zgwg002.jpg",
+        note: "",
+        edition: "interior",
+        supplementIssueDate: "2026-11-29",
+        interiorScore: 85,
+        selectionReview: "manual-source-review",
+        interiorReason: "座席ごとの画面サイズと情報の分担を比較できる。",
+        contentCategory: "product",
+        selectionTargetComponent: "コックピットの表示配置",
+        selectionNewInformation: "広州モーターショーで発売された新型H9は、10.25型の埋め込み式メーター、16.1型の3Kセンター画面、12.3型の助手席画面を組み合わせる。運転者には29.4型のヘッドアップディスプレイも用意し、後席には6.58型画面を備える。",
+        selectionDevelopmentReference: "座席ごとの画面サイズと情報の分担を比較できる。",
+        selectionSourceQuote: "引入三屏车机，配备16.1英寸3K中控屏",
+        eventTags: ["広州モーターショー2026"],
+        tags: ["広州モーターショー2026", "HUD", "ディスプレイ"],
+    },
+    {
+        id: "cn2126",
+        title: "アバターT09、昇降式の照明と車室内24カ所の光を連動",
+        desc: "広州モーターショーで初公開した量産型T09は、昇降する装置「Vortex」に118個のRGB LEDを組み込んだ。一つずつ制御し、車内6層・24カ所の照明と連動させて、乗車時の演出や音楽との同期、後方からの接近通知に使う。昇降部には挟み込み防止機能を備える。",
+        url: "https://www.autohome.com.cn/news/202611/1318658.html",
+        source: "汽車之家",
+        date: "2026-11-27",
+        country: "cn",
+        img: "https://car2.autoimg.cn/cardfs/product/g34/M02/AD/ED/620x0_1_autohomecar__ChxpV2rOI7SABnyyABtpshkZG-w597.jpg",
+        note: "",
+        edition: "interior",
+        supplementIssueDate: "2026-11-29",
+        interiorScore: 90,
+        selectionReview: "manual-source-review",
+        interiorReason: "車室内で演出と接近通知をどう区別するかを比較できる。",
+        contentCategory: "product",
+        selectionTargetComponent: "内装イルミネーションと可動機構",
+        selectionNewInformation: "広州モーターショーで初公開した量産型T09は、昇降する装置「Vortex」に118個のRGB LEDを組み込んだ。一つずつ制御し、車内6層・24カ所の照明と連動させて、乗車時の演出や音楽との同期、後方からの接近通知に使う。昇降部には挟み込み防止機能を備える。",
+        selectionDevelopmentReference: "車室内で演出と接近通知をどう区別するかを比較できる。",
+        selectionSourceQuote: "118颗独立可控",
+        eventTags: ["広州モーターショー2026"],
+        tags: ["広州モーターショー2026", "イルミ"],
     },
 ];

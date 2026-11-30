@@ -11,6 +11,14 @@ from dailynews.event_tags import LABELS, browser_script, derive
 ROOT = Path(__file__).resolve().parents[1]
 
 SOURCE_CASES = [
+    (dict(title='広州国際モーターショー2026'), [LABELS[2]]),
+    (dict(title='2026广州国际汽车展览会'), [LABELS[2]]),
+    (dict(title='廣州車展', date='2026-11-27'), [LABELS[2]]),
+    (dict(url='https://example.com/2026-guangzhou-auto-show'), [LABELS[2]]),
+    (dict(originalTitle='Auto Guangzhou 2026'), [LABELS[2]]),
+    (dict(title='广州车展2025', date='2026-11-27'), []),
+    (dict(title='2026广州国际汽车技术展览会'), []),
+    (dict(title='Guangzhou factory opens', date='2026-11-27'), []),
     (dict(title='VWの新コックピット', date='2026-10-15', url='https://news.yahoo.co.jp/articles/vw',
           originalDesc='助手席ディスプレイを採用。【関連リンク】シトロエンをパリモーターショー2026で公開'), []),
     (dict(title='防雪フィルムを発売', date='2026-10-15', url='https://news.yahoo.co.jp/articles/film',
@@ -31,7 +39,7 @@ SOURCE_CASES = [
 class EventTagsTests(unittest.TestCase):
     def test_recommendations_are_not_event_evidence_but_interviews_are(self):
         for item, expected in SOURCE_CASES:
-            with self.subTest(title=item['title']):
+            with self.subTest(item=item):
                 self.assertEqual(derive(item), expected)
 
     def test_event_aliases_and_years(self):

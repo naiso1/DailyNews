@@ -3907,13 +3907,20 @@ def fetch_from_google_news(target_dates):
     
     for country, region_params in google_news_regions.items():
         keywords = google_news_search_keywords(country, target_dates)
+        event_queries = event_collection.search_keywords(country, target_dates)
         print(f"  [{country}] 検索中...")
         country_count = 0
         
         for keyword in keywords:
             encoded_keyword = quote(keyword)
+            date_clause = search_date_clause(target_dates)
+            if keyword in event_queries:
+                # Monday's digest and later retries can cover more than the last 24 hours.
+                first = datetime.fromisoformat(min(target_dates)) - timedelta(days=1)
+                last = datetime.fromisoformat(max(target_dates)) + timedelta(days=1)
+                date_clause = f"after:{first.date()} before:{last.date()}"
             rss_url = (
-                f"https://news.google.com/rss/search?q={encoded_keyword}%20{quote(search_date_clause(target_dates))}"
+                f"https://news.google.com/rss/search?q={encoded_keyword}%20{quote(date_clause)}"
                 f"&hl={region_params['hl']}&gl={region_params['gl']}&ceid={region_params['ceid']}"
             )
             
@@ -3925,7 +3932,7 @@ def fetch_from_google_news(target_dates):
                 
                 feed = feedparser.parse(response.content)
                 entries = feed.entries
-                if keyword in event_collection.search_keywords(country, target_dates):
+                if keyword in event_queries:
                     # Event RSS is relevance-ordered and may begin with old
                     # announcements. Apply the date window before the fetch cap.
                     entries = [entry for entry in entries if is_target_date(

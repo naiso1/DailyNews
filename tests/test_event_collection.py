@@ -6,6 +6,7 @@ from contextlib import redirect_stdout
 import io
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -41,6 +42,17 @@ class EventCollectionTests(unittest.TestCase):
             self.assertEqual(len(picked), 5)
             self.assertEqual(sum(item in events for item in picked), 3)
 
+    def test_guangzhou_search_and_review_use_the_china_window(self):
+        for edition in ('interior', 'exterior'):
+            collector.configure_edition(edition)
+            words = event_collection.search_keywords('中国', ['2026-11-26', '2026-11-27'])
+            self.assertEqual(len(words), 2)
+            self.assertEqual(collector.google_news_search_keywords('中国', ['2026-12-06'])[-2:], words)
+            self.assertFalse(event_collection.search_keywords('中国', ['2026-12-14']))
+            self.assertFalse(event_collection.search_keywords('日本', ['2026-11-27']))
+            valid = dict(国='中国', 日付='2026-11-28', タイトル='广州车展发布座舱')
+            self.assertEqual(event_collection.review_candidates([dict(valid, 国='日本'), valid]), [valid])
+
     def test_exterior_retains_newest_day_and_previous_targets(self):
         collector.configure_edition('exterior')
         recent = [dict(国='日本', 日付='2026-10-15', タイトル='製品発表', 内容='', URL=f'https://example.com/{i}', _previous_target=True) for i in range(3)]
@@ -65,13 +77,14 @@ class EventCollectionTests(unittest.TestCase):
         entries = [dict(title='CEATEC 2026 announcement', published='2026-10-01', link=f'https://example.com/old{i}') for i in range(20)]
         entries.append(dict(title='CEATEC 2026 new sensor', published='2026-10-15', link='https://example.com/current'))
         with patch.object(collector, 'google_news_search_keywords', side_effect=lambda country, dates: list(event_collection.QUERIES[:1]) if country=='日本' else []), \
-             patch.object(collector.requests, 'get', return_value=SimpleNamespace(status_code=200, content=b'feed')), \
+             patch.object(collector.requests, 'get', return_value=SimpleNamespace(status_code=200, content=b'feed')) as fetch, \
              patch.object(collector.feedparser, 'parse', return_value=SimpleNamespace(entries=entries)), \
              patch.object(collector, 'resolve_final_url', side_effect=lambda url:url), \
              patch.object(collector, 'extract_image_from_rss', return_value='https://example.com/sensor.jpg'), \
              patch.object(collector.time, 'sleep'), redirect_stdout(io.StringIO()):
-            result = collector.fetch_from_google_news(['2026-10-15'])
+            result = collector.fetch_from_google_news(['2026-10-13', '2026-10-14', '2026-10-15'])
         self.assertEqual([row['URL'] for row in result], ['https://example.com/current'])
+        self.assertIn('after:2026-10-12 before:2026-10-16', unquote(fetch.call_args.args[0]))
 
 
 if __name__ == '__main__':

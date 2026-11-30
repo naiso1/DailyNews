@@ -15,6 +15,11 @@ from dailynews.article_text import NOISE_BOUNDARIES, trim_article_noise
 RULES = [
     {"tag": "CEATEC×JMS2026", "year": "2026", "pattern": r"(?<![a-z])CEATEC(?![a-z])|シーテック|(?<![a-z])Japan[\s_-]+Mobility[\s_-]+Show(?:[\s_-]+Bizweek)?(?![a-z])|ジャパン[\s・_-]*モビリティ[\s・_-]*ショー(?:[\s・_-]*ビズウィーク)?|(?<![a-z])JMS(?:[\s_-]*Bizweek)?(?![a-z])"},
     {"tag": "パリモーターショー2026", "year": "2026", "pattern": r"パリ[\s・_-]*(?:モーター[\s・_-]*ショー|オート[\s・_-]*ショー|自動車ショー)|(?<![a-z])Paris[\s_-]+(?:Motor|Auto|Automobile)[\s_-]+Show(?![a-z])|(?<![a-z])Mondial[\s_-]+(?:de[\s_-]+l['’\s_-]*|de[\s_-]+)(?:Automobile|Auto)(?![a-z])|巴黎(?:国际|國際)?(?:汽車|汽车|車|车)展"},
+    {"tag": "広州モーターショー2026", "year": "2026", "pattern": (
+        r"広州(?:国際)?[\s・_-]*(?:モーター[\s・_-]*ショー|オート[\s・_-]*ショー|自動車(?:ショー|展示会))"
+        r"|(?:广州|廣州)(?:国际|國際)?(?:汽车|汽車|车|車)展(?:览会|覽會)?"
+        r"|(?<![a-z])Guangzhou[\s_-]+(?:International[\s_-]+)?(?:Motor|Auto|Automobile)[\s_-]+(?:Show|Exhibition)(?![a-z])"
+        r"|(?<![a-z])Auto[\s_-]+Guangzhou(?![a-z])")},
 ]
 LABELS = [rule["tag"] for rule in RULES]
 FIELDS = ("title", "desc", "summary", "sourceExcerpt", "sourceExcerptEnd", "originalTitle", "originalDesc", "url")
