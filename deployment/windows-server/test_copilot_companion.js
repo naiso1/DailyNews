@@ -36,3 +36,19 @@ test('private state uses member identity and rejects unsafe/provider-impostor UR
  assert.equal(ui.httpUrl('http://copilot.microsoft.com/',true),null);
  assert.equal(ui.httpUrl('https://copilot.cloud.microsoft/chat/',true),'https://copilot.cloud.microsoft/chat/');
 });
+test('HTTP report citations point to the official conversation and its recorded marker; HTTPS retains direct documents',()=>{
+ const conversation='https://tg-knowledge-hub.toyoda-gosei.cloud/'+'0'.repeat(26);
+ const job={id:'a'.repeat(64),reportConversation:conversation,reportRefs:[{marker:'[2]'},{marker:'[7]'}]};
+ const source=(origin,index=0)=>ui.reportSourceUrl(origin,'/api',job,index);
+ assert.equal(source('http://ieweb01'),conversation+'#:~:text=%5B2%5D');
+ assert.equal(source('http://ieweb01:8082',1),conversation+'#:~:text=%5B7%5D');
+ assert.equal(source('https://ieweb01',1),'https://ieweb01/api/copilot/jobs/'+job.id+'/report-sources/1');
+ assert.equal(source('http://ieweb01',2),null);
+ delete job.reportRefs[0].marker;
+ assert.equal(source('http://ieweb01'),conversation);
+ for(const invalid of [conversation.replace('.cloud/','.cloud.example/'),conversation+'?access=test',undefined]){
+   job.reportConversation=invalid;
+   assert.equal(source('http://ieweb01'),null);
+ }
+ assert.equal(ui.reportSourceUrl('https://ieweb01','https://other.invalid/api',job,0),null);
+});

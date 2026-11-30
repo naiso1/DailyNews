@@ -45,9 +45,12 @@ worker opens the official company bot in the requesting member's verified work
 browser and checks the email displayed in the RAG account menu before sending.
 It stores the job under the member's connection revision. Questions about an
 article use the title and summary from the published catalog. The answer and
-document names are private. Opening a source resolves it again in the member's
-RAG conversation and redirects over HTTPS to the original document. PDF
-references with page numbers open on that page. Signed URLs and document files
+document names are private. On the canonical HTTP site, each citation opens the
+member's official HTTPS RAG conversation with a text fragment for its original
+citation number. The member selects that number and the document in RAG.
+When DailyNews itself is open over HTTPS, the same-origin source route resolves
+the citation again and redirects to the original document, with a page fragment
+for numbered PDF references. Signed URLs and document files
 are excluded from persistent storage. The RAG browser session closes after use.
 
 Deploy the interior edition and restart the idle `DailyNewsCopilotPersonal`

@@ -7,6 +7,18 @@
   function httpUrl(value, conversation = false) {
     try { const u=new URL(value);return ['http:','https:'].includes(u.protocol)&&(!conversation||(u.protocol==='https:'&&['copilot.cloud.microsoft','copilot.microsoft.com'].includes(u.hostname)))?u.href:null; } catch { return null; }
   }
+  function reportConversationUrl(value, marker) {
+    if (typeof value !== 'string' || !/^https:\/\/tg-knowledge-hub\.toyoda-gosei\.cloud\/[0-9A-HJKMNP-TV-Z]{26}$/.test(value)) return null;
+    return /^\[[1-9]\d*\]$/.test(marker) ? value + '#:~:text=' + encodeURIComponent(marker) : value;
+  }
+  function reportSourceUrl(origin, apiBase, job, index) {
+    const ref = job.reportRefs?.[index];
+    if (!ref || !Number.isSafeInteger(index) || index < 0) return null;
+    if (!origin.startsWith('https://')) return reportConversationUrl(job.reportConversation, ref.marker);
+    if (!validJob(job.id)) return null;
+    const url = new URL(apiBase + '/copilot/jobs/' + job.id + '/report-sources/' + index, origin);
+    return url.origin === origin ? url.href : null;
+  }
   function composeQuestion(text, prior) {
     const question=String(text||'').trim();
     if(!question||question.length>1000)throw new Error('INVALID_REQUEST');
@@ -18,7 +30,7 @@
   }
   function identity(user) {return user?.id&&user?.email?`${user.id}:${String(user.email).toLowerCase()}`:'';}
   function canRepeat(records,input) {return !records.some(r=>r.uncertain&&r.input?.scope===input.scope&&r.input?.itemId===input.itemId&&r.input?.question===input.question);}
-  if(typeof module==='object'&&module.exports){module.exports={validId,validJob,terminal,httpUrl,composeQuestion,identity,canRepeat};return;}
+  if(typeof module==='object'&&module.exports){module.exports={validId,validJob,terminal,httpUrl,reportSourceUrl,composeQuestion,identity,canRepeat};return;}
   if(new URLSearchParams(location.search).get('copilot')==='classic'||window.dailyNewsCopilotCompanion)return;
   const config=window.DAILYNEWS_CONFIG||{},base=config.apiBase||'/api',path=config.basePath||'';
   const image=path+'/page_images/copilot_companion_20261118.png';
@@ -159,15 +171,25 @@
       if(report){
         p.textContent=!terminal(j)&&j.status!=='queued'?'技術報告書を確認しています…':value;
         answer.append(p);
-        for(const [i,ref] of (j.reportRefs||[]).entries()){
-          const link=el('a',ref.document+(ref.page?' · PDF '+ref.page+'ページ':' を開く'),'dncp-report-source');
-          const url=new URL(base+'/copilot/jobs/'+j.id+'/report-sources/'+i,location.origin);url.protocol='https:';
-          link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';answer.append(link);
+        const conversation = reportConversationUrl(j.reportConversation);
+        if (location.protocol === 'http:' && j.reportRefs?.length && conversation) {
+          answer.append(el('small','出典を押すと公式RAGの会話が開きます。回答内の同じ引用番号を押し、資料名を選んでください。'));
+        }
+        for (const [index, ref] of (j.reportRefs || []).entries()) {
+          const label = [ref.marker, ref.document, ref.page && `· PDF ${ref.page}ページ`].filter(Boolean).join(' ');
+          const href = reportSourceUrl(location.origin, base, j, index);
+          if (!href) {
+            answer.append(el('small',label));
+            continue;
+          }
+          const link = el('a', label, 'dncp-report-source');
+          link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          answer.append(link);
         }
         if(j.unresolvedReportRefs>0)answer.append(el('small','開けなかった引用は公式RAGの会話で確認できます。'));
         else if(j.status==='done'&&!j.reportRefs?.length)answer.append(el('small','この回答には出典の引用がありません。'));
-        if(/^https:\/\/tg-knowledge-hub\.toyoda-gosei\.cloud\/[0-9A-HJKMNP-TV-Z]{26}$/.test(j.reportConversation||'')){
-          const link=el('a','公式RAGで会話を開く ↗');link.href=j.reportConversation;link.target='_blank';link.rel='noopener noreferrer';answer.append(link);
+        if(conversation){
+          const link=el('a','公式RAGで会話を開く ↗');link.href=conversation;link.target='_blank';link.rel='noopener noreferrer';answer.append(link);
         }
         if(j.status==='needs_review')answer.append(button('会話履歴から回答を確認',()=>void recoverReport(r),'dncp-text-button'));
         if(!terminal(j)||r.error)answer.append(button('回答の状態を確認',()=>void refresh(),'dncp-text-button'));
