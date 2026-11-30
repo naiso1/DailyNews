@@ -14,7 +14,7 @@ window.DAILY_INSIGHTS = [
                 { id: 2281, img: "images/copilot_interior_2281_552eafc463b04a17.png", title: "センターコンソール用着脱式緩衝パッド", desc: "ふたの開閉にはソフトダンパーを使う。開発案として、セパレートセンターコンソールのふた内側に着脱式緩衝パッドを設ける。開閉時の衝撃音や内部部品の摩耗低減を狙う。パッド有無の試作品で、開閉時の騒音レベルと接触面の磨耗量を比較する。 [jp2363]", imagePrompt: "", sourceNewsIds: ["jp2363"], imageProvider: "copilot", imageModel: "" },
             ],
             cn: [
-                { id: 2282, img: "images/idea_dummy.svg", title: "八角形後部収納部の内装パネル着脱構造", desc: "Jetour R700は、G700の外付けスペアタイヤをボディカラーの八角形後部収納コンパートメントに置き換えている。開発案として、八角形後部収納部の内装パネルをネジ留めからクリップ式着脱構造に変更し、点検時の取り外し性を高める。メンテナンス時に工具を使わず素早くパネルを外せることで、整備作業時間の短縮と部品破損リスク低減を狙う。ネジ留め案とクリップ式案の試作品同士で、パネル着脱にかかる時間（秒）を比較する。 [cn2117]", imagePrompt: "", sourceNewsIds: ["cn2117"] },
+                { id: 2282, img: "images/exabase_interior_2282_1b3a087e66b4a4de.png", title: "八角形後部収納部の内装パネル着脱構造", desc: "Jetour R700は、G700の外付けスペアタイヤをボディカラーの八角形後部収納コンパートメントに置き換えている。開発案として、八角形後部収納部の内装パネルをネジ留めからクリップ式着脱構造に変更し、点検時の取り外し性を高める。メンテナンス時に工具を使わず素早くパネルを外せることで、整備作業時間の短縮と部品破損リスク低減を狙う。ネジ留め案とクリップ式案の試作品同士で、パネル着脱にかかる時間（秒）を比較する。 [cn2117]", imagePrompt: "", sourceNewsIds: ["cn2117"], imageProvider: "exabase", imageModel: "GPT-image" },
             ],
             in: [
                 { id: 2283, img: "images/exabase_interior_2283_785ebc9187cd4dab.png", title: "大型タッチスクリーンの着脱式固定ブラケット", desc: "Honda Alpha Electric SUVには大きなタッチスクリーンが採用されている。開発案として、ダッシュボード上の大型タッチスクリーンを直接固定から分割構造へ変更し、外周部をスナップフィットで着脱可能にする。ディスプレイユニットの交換範囲を縮小し、内装メンテナンスの手間を減らすことを狙う。一体型と分割型の試作品同士を、分解・再組立時間および接合部の隙間幅で比較する。 [in2179]", imagePrompt: "", sourceNewsIds: ["in2179"], imageProvider: "exabase", imageModel: "GPT-image" },
