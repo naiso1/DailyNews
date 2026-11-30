@@ -135,5 +135,37 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "経済産業省はクリーンエネルギー自動車導入促進補助金の予算約1100億円を使い切ったため受付を終了した。来年度に向けては補助単価の見直しを含めて検討が進められている。",
       "title": "日本、エコカー補助金1100億円枠が終了"
     }
+  ],
+  "2026-11-30": [
+    {
+      "id": "policy-2026-11-30-1",
+      "img": "https://www.electrive.com/media/2022/11/verkehr-traffic-symbolbild-unsplash-min-400x200.png",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/11/30/euro-7-rules-now-cover-ev-battery-durability-brake-and-tyre-wear/"
+        ]
+      ],
+      "question": "TGの内装設計や調達プロセスにおいて、このバッテリー耐久性要件がコンポーネント選定に影響を与えるか確認したい。",
+      "region": "EU",
+      "stage": "施行・適用中",
+      "summary": "Euro 7規則は従来の車両要件の強化に加え、電気自動車およびプラグインハイブリッド車に牽引用バッテリーの最低耐久性要件を導入する。また、タイヤの摩耗に関する制限も新たに設定されている。",
+      "title": "Euro 7規則でEVバッテリー耐久性とタイヤ摩耗規制が新設"
+    },
+    {
+      "id": "policy-2026-11-30-2",
+      "img": "https://www.electrive.com/media/2026/11/cupra-auspuff-verbrenner-co2-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/11/30/fraunhofer-study-relaxing-current-co%e2%82%82-rules-reduces-electric-car-sales-in-2035/"
+        ]
+      ],
+      "question": "TGの長期的な電動化ロードマップにおいて、この規制緩和案が設計方針や投資計画に変更をもたらすか確認したい。",
+      "region": "EU",
+      "stage": "検討・審議中",
+      "summary": "欧州議会の3つの委員会がいわゆる内燃機関禁止の緩和に賛成票を投じており、議会全体での決定は12月に予定されている。この規制変更は2035年の電気自動車販売に影響を与える可能性がある。",
+      "title": "欧州議会、内燃機関禁止緩和に向けた委員会採決進む"
+    }
   ]
 };

@@ -1,4 +1,4 @@
-window.NEWS_UPDATED_AT = "2026-11-30 15:16";
+window.NEWS_UPDATED_AT = "2026-12-01 01:28";
 
 window.LOADED_NEWS_DATA = [
 
@@ -265378,5 +265378,738 @@ window.LOADED_NEWS_DATA = [
         selectionSourceQuote: "118颗独立可控",
         eventTags: ["広州モーターショー2026"],
         tags: ["広州モーターショー2026", "イルミ"],
+    },
+    // 2026-11-30 (google検索からExcel sheet2_llm_targets)
+    {
+        id: "jp2365",
+        title: "DIYで内装を構築したニュービートルカブリオレ",
+        desc: "オーナーが自らダッシュボードの分解やカーオーディオのインストールを手掛け、レカラ製ステアリングやBRAUM製シート、2DIN対応パネルを組み込んだ。輸入車の故障修理も楽しみながら、純正デザインを崩さぬよう室内を仕立てている。",
+        url: "https://news.yahoo.co.jp/articles/1467dbda564528cb7c261fa144a921cd463327b6",
+        source: "レスポンス",
+        date: "2026-11-30",
+        tags: ["シート", "コックピット", "音響"],
+    
+        sourceExcerpt: "レカラ製ステアリングやBRAUM製シートを採用するほか追加メーターを取り付け、アルパインを中心としたカーオーディオシステムを構築。",
+        interiorScore: 90,
+        interiorReason: "Detailed description of interior customization including Recaro steering wheel,",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-00000012-rps-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2366",
+        title: "トヨタRAV4米2027年型、ウッドランドはソフテックスシート採用で地上高230mmに",
+        desc: "トヨタ『RAV4』の米国向け2027年モデルが発表され、「ウッドランド」グレードではソフテックス表皮のシートや新デザインのフロアマットが採用された。足回り変更により最低地上高は230mmに拡大し、PHEV全グレードにはNACSポートと11kWの車載AC充電器が設定されている。",
+        url: "https://news.yahoo.co.jp/articles/4fde4ced459db4fb72f8d2b7d8d17e0b9280a5e2",
+        source: "レスポンス",
+        date: "2026-11-30",
+        tags: ["シート", "EV"],
+    
+        sourceExcerpt: "同グレードはHEV、PHEVともAWDが標準で、18インチのマットメタリックグレーのアルミホイール、オールテレインタイヤ、リジッドインダストリーズ製LEDフォグライト、ソフテックス表皮のシート、ルーフレールとクロスバー、牽引用ヒッチレシーバー、荷室の120V/1500W AC電源が装備されている。",
+        interiorScore: 62,
+        interiorReason: "Mentions specific interior materials (Softex seats), new floor/cargo mats, and d",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-00000010-rps-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2367",
+        title: "ワコール、MelooopとNexCellで自動車アームレスト開発",
+        desc: "ワコールはIPF Japan 2026で、MelooopとキングスチールのNexCellを組み合わせたサンプルを出展する。自動車向けアームレストでは内装部材への応用を想定し、製品構造や製造プロセスの簡素化可能性を検証している。",
+        url: "https://news.yahoo.co.jp/articles/2674ce977ad17277407686a52ded031fa877274d",
+        source: "レスポンス",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "アームレストでは、自動車内装部材への応用を想定し、製品構造や製造プロセスを簡素化できる可能性が検証される。",
+        interiorScore: 92,
+        interiorReason: "The article details a specific material and manufacturing innovation (Melooop +",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-00000009-rps-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2368",
+        title: "新型GLB BEVは3列目居住性向上と127Lフランクスペースを備える",
+        desc: "メルセデス・ベンツは2026年内に新型「GLB」のBEVモデルを日本導入予定。インテリアでは従来型比で2列目の最大頭上スペースが64mm拡大し、3列目は身長171cmまでの乗車を想定している。ボンネット下には充電ケーブルなどを収納できる127リットルのフランクスペースも設けられている。",
+        url: "https://news.yahoo.co.jp/articles/0698a78a19f2d29689b7c9987d62c5ed1ba382db",
+        source: "VAGUE",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        sourceExcerpt: "さらにボンネットの下にも、127リットルの収納スペース“フランク”が設けられており、充電ケーブルを荷物などとは別に積んでおくことができます。",
+        interiorScore: 63,
+        interiorReason: "Detailed seat ergonomics (headroom increase), third-row dimensions, and cargo ca",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-10479777-vague-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2369",
+        title: "日産次期エクストレイル、新型ローグハイブリッドが第3世代e-POWER採用で進化",
+        desc: "米国向け新型ローグハイブリッドは1.5リッターターボと前後2基のモーターによるe-4ORCEを備え、アクセル操作だけで停止まで減速するe-Pedalやスムースストップ機能を搭載している。",
+        url: "https://news.yahoo.co.jp/articles/d19542dda9bacbc42f33e8cc8ae718a1be556aad",
+        source: "くるまのニュース",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "北米向けローグはガソリンエンジン車として登場しましたが、日本向けエクストレイルは第2世代「e-POWER」を搭載するハイブリッド専用車として発売されました。",
+        interiorScore: 41,
+        interiorReason: "The article discusses the upcoming Nissan X-Trail (Rogue) and mentions potential",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-01143297-kurumans-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2370",
+        title: "Euro NCAP新基準でアウディQ7が操作系高評価、タッチパネル依存のXPENG X9は低スコア",
+        desc: "Euro NCAPは2026年導入の新基準で、物理スイッチによる基本操作を重視する。アウディ「Q7」は操作系全体で90%を獲得した一方、大型ミニバン「X9」の基本操作評価は20%にとどまった。筆者は視線移動の負担軽減が重要と指摘し、画面の有無より直感的な操作性が問われていると述べている。",
+        url: "https://news.yahoo.co.jp/articles/761647d9b2c21f1987533bb18571652913d1667c",
+        source: "くるまのニュース",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "多彩な機能を画面に集約すれば、スイッチ類の削減や部品の共通化が図りやすくなり、ソフトウェアによる機能追加や改良にも対応しやすくなります。",
+        interiorScore: 97,
+        interiorReason: "The article directly addresses the core debate in interior product planning: the",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-01143886-kurumans-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2371",
+        title: "EMT新ブランド「エムタ」軽EV試作車の公道テスト開始",
+        desc: "EMTは新ブランド「エムタ」の軽EV試作車で公道走行確認を開始し、2027年1月の東京オートサロンで初公開する。実際の交通環境下で操作性やアクセシビリティ、車内情報の視認性などユーザビリティを評価するのが主眼だ。",
+        url: "https://news.yahoo.co.jp/articles/50c052fc321c18968de58f04c92f976e4971d60a",
+        source: "AUTOCAR JAPAN",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        sourceExcerpt: "神奈川県横浜市に本社を置くモビリティカンパニー『EMT』は、2027年に発売を予定している新ブランド『エムタ（EMTA）』の第1弾モデルとなる軽自動車規格EV試作車を使い、10月から国内の公道で走行確認を進めていることを発表した。",
+        interiorScore: 33,
+        interiorReason: "The article focuses on the launch of a new EV brand and road testing. While it e",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-01298649-autocar-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2372",
+        title: "TVRグリフィス内外装刷新へ 価格目標は約12万ポンド",
+        desc: "MOTV傘下のTVRは、グリフィスの内外装を刷新し2028年の生産開始を目指す。チャージ・カーズとの技術共有でインフォテインメントやADAS導入を示唆した。価格は当初9万ポンドから約12万ポンドへ調整され、少量生産による独自性を維持する方針だ。",
+        url: "https://news.yahoo.co.jp/articles/2a5b88212e86305d3e37ceb3a6147b335128b39e",
+        source: "AUTOCAR JAPAN",
+        date: "2026-11-30",
+        tags: ["コネクテッド", "安全"],
+    
+        sourceExcerpt: "TVRとチャージ・カーズの両ブランドがインフォテインメント・システムやADASを共有する可能性がある。",
+        interiorScore: 35,
+        interiorReason: "Mentions interior refresh and shared infotainment/ADAS systems but lacks specifi",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261130-01299454-autocar-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "us2162",
+        title: "ポルシェ911 GT1の3世代、30年ぶりにヴァイザッハで集結",
+        desc: "ポルシェは1996年型911 GT1、1997年型GT1 Evo、1998年型911 GT1を集結。1998年型はカーボン製モノコックに刷新し、車重970kg、最高出力550PSとした。",
+        url: "https://www.motor1.com/news/817208/porsche-911-gt1-reunion-evolution/",
+        source: "Motor1",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        sourceExcerpt: "Porsche brought the 1996 911 GT1, the 1997 GT1 Evo, and the",
+        sourceExcerptEnd: "in September 2026, thirty years after the first car's debut.",
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/BX10rM/s3/tony-hatter-stephane-ortelli-ralf-kelleners-timo-bernhard-herbert-ampferer-l-r-911-gt1-evo-911-gt1-98-2026.jpg",
+        note: ""
+    },
+    {
+        id: "us2163",
+        title: "NSW Police Force、7画面搭載のLDV G10を摘発",
+        desc: "NSW Police Forceが、ダッシュボードに7台の電子機器を配置したLDV G10 People Moverの運転手を検挙。タブレットやスマートフォンでYouTube動画などを再生しており、前方視界不良と映像表示装置の違反で2件の通告を受けた。",
+        url: "https://www.carscoops.com/2330465/distracted-driving-final-boss-caught-7-screens-dashboard/",
+        source: "CarScoops",
+        date: "2026-11-30",
+        tags: ["コックピット"],
+    
+        sourceExcerpt: "According to the post on the official Facebook page of the NSW",
+        sourceExcerptEnd: "screens mounted across the dashboard and windshield of his vehicle.",
+        country: "us",
+        img: "https://www.carscoops.com/img/gallery/distracted-drivings-final-boss-caught-with-7-screens-on-his-dashboard/l-intro-1796030153.jpg",
+        note: ""
+    },
+    {
+        id: "us2164",
+        title: "Oldsmobile Cutlass、全盛期の63万台から18,040台へ急落",
+        desc: "1970年代後半から80年代初頭にかけて米国で年間最大632,742台を販売したOldsmobile Cutlassは、FF化への対応遅れにより売上が急減し、1997年にはわずか18,040台に落ち込んだ。",
+        url: "https://www.jalopnik.com/2328631/oldsmobile-cutlass-tragic-drop-best-to-worst-sales/",
+        source: "Jalopnik",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "Those of us who are ... of an advanced age may be",
+        sourceExcerptEnd: "just how prolific the antique-sounding car brand Oldsmobile once was.",
+        country: "us",
+        img: "https://www.jalopnik.com/img/gallery/the-oldsmobile-cutlass-a-tragic-drop-from-its-best-to-worst-sales-years/l-intro-1795636452.jpg",
+        note: ""
+    },
+    {
+        id: "us2165",
+        title: "3列目後方の荷室容量で9台のSUVを比較",
+        desc: "3列目を立てた状態での荷室容量が大きい9台の新車SUVを、上位から順に紹介しています。首位はJeep Grand Wagoneer Lで42.6立方フィート、次点はChevrolet SuburbanやGMC Yukon XLなどGMのフルサイズSUV群で41.5立方フィートを記録しました。",
+        url: "https://www.jalopnik.com/2326690/suvs-ranked-best-to-worst-cargo-space-behind-third-row/",
+        source: "Jalopnik",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        sourceExcerpt: "Therefore, if your buying decision teeters on having a large cargo boot",
+        sourceExcerptEnd: "with all seats in use, ranked from best to worst.",
+        country: "us",
+        img: "https://www.jalopnik.com/img/gallery/14-suvs-ranked-best-to-worst-by-cargo-space-behind-the-third-row/l-intro-1795171607.jpg",
+        note: ""
+    },
+    {
+        id: "us2166",
+        title: "メルセデス300 SL、後車軸比で最高速260km/hを実現",
+        desc: "300 SLガルウイングは後車軸比を選択でき、標準3.64:1では最高速146mph、3.25:1では260km/hに達した。一方、公式資料は3.25:1について加速性能が大幅に低下し、市街地での運転の楽しさを損なうと説明していた。",
+        url: "https://www.jalopnik.com/2326562/mercedes-300sl-gullwing-top-speed-final-drive-ratio/",
+        source: "Jalopnik",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "You know what you're getting: sleek, sports-car style, a stonking great 603-horsepower",
+        sourceExcerptEnd: "just 3.1 seconds, and a top speed of 197 mph.",
+        country: "us",
+        img: "https://www.jalopnik.com/img/gallery/the-mercedes-300-sls-top-speed-depended-on-which-rear-axle-you-ordered/l-intro-1795532771.jpg",
+        note: ""
+    },
+    {
+        id: "us2167",
+        title: "旧型オフロードSUV、コレクターズアイテムとして高騰",
+        desc: "1984〜1991年式Jeep Grand Wagoneerや60年代後半のChevrolet K5 Blazerなど、希少価値の高い旧型オフロードSUVが市場で高額取引されている。",
+        url: "https://www.jalopnik.com/2327755/old-school-off-road-suvs-now-collectible-expensive/",
+        source: "Jalopnik",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        sourceExcerpt: "Not only was the SJ Jeep Grand Wagoneer a direct descendant of",
+        sourceExcerptEnd: "dedicated luxury SUV to be put on sale in America.",
+        country: "us",
+        img: "https://www.jalopnik.com/img/gallery/5-old-school-off-road-suvs-that-are-genuinely-expensive-collectibles-now/l-intro-1795608575.jpg",
+        note: ""
+    },
+    {
+        id: "us2168",
+        title: "Nissan 370ZとBMW 650i、1万5000ドル以下のスポーツカー",
+        desc: "中古市場で事故歴なし・走行8万マイル未満の車両が1万5000ドル以下で購入可能。Nissan 370ZはVQ37エンジン搭載で0-60mphを5.1秒、BMW 650i Convertibleも対象に含まれる。",
+        url: "https://www.jalopnik.com/2327608/sports-cars-used-performance-bargains-under-15000-dollars/",
+        source: "Jalopnik",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "And since the VQ37 under the hood is closely related to the",
+        sourceExcerptEnd: "of joy from the 370Z if you look after it.",
+        country: "us",
+        img: "https://www.jalopnik.com/img/gallery/these-8-sports-cars-are-used-performance-bargains-you-can-snag-for-under-15k/l-intro-1795572160.jpg",
+        note: ""
+    },
+    {
+        id: "us2169",
+        title: "2027年型Hyundai Tucson、曲線基調の内装と新インフォテインメント",
+        desc: "2027年型Hyundai Tucsonはカーブを多用した最新のインテリアデザイン言語を採用している。ダッシュボード上部には小型のデジタルメータークラスターが配置され、ドライバーの視線右側には車両計器類を集約したTesla風のインフォテインメントシステムが備わる。また、ステアリングホイールには通常の物理ボタンが多数配されている。",
+        url: "https://www.caranddriver.com/photos/a74520717/2027-hyundai-tucson-drive-interior-gallery/",
+        source: "Car and Driver",
+        date: "2026-11-30",
+        tags: ["コネクテッド", "AI", "コックピット"],
+    
+        sourceExcerpt: "It’s nice to see a brand new steering wheel full of regular buttons.",
+        interiorScore: 97,
+        interiorReason: "Dedicated interior photo gallery with specific details on the curved dashboard d",
+        imageInterior: true,
+        country: "us",
+        img: "https://hips.hearstapps.com/hmg-prod/images/f6220204-4108-4fd8-a85b-880faac396c0.jpg",
+        note: ""
+    },
+    {
+        id: "us2170",
+        title: "マツダ、手頃なスポーツカー市場でMX-5を軸に存在感",
+        desc: "米国では手頃な2ドアクーペやロードスターへの需要が続き、運転の楽しさと購入しやすい価格が支持されている。マツダは上質ながら手の届くブランドとして、洗練されたデザインや走行性能を重視している。",
+        url: "https://www.topspeed.com/mazda-built-for-every-driving-enthusiast/",
+        source: "Top Speed",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "The 2026 Mazda MX-5 Miata is a rare case of a modern sports car that all kinds of driving enthusiasts would find joy in.",
+        country: "us",
+        img: "https://static0.topspeedimages.com/wordpress/wp-content/uploads/2026/05/image-56-4.jpeg",
+        note: ""
+    },
+    {
+        id: "eu2137",
+        title: "個人参加可能な中古車オークションで安価な車両を入手",
+        desc: "大手の取引専門オークションとは別に、誰でも参加できる独立系の中古車オークションが存在する。慎重に選べば、愛用されてきた良質な車両を手頃な価格で得られる可能性がある。",
+        url: "https://www.autocar.co.uk/opinion/used-cars/seeking-bargain-used-car-car-auction-could-be-answer",
+        source: "AUTOCAR UK",
+        date: "2026-11-30",
+        tags: [],
+    
+        country: "eu",
+        img: "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/car_review_image_190/public/images/car-reviews/first-drives/legacy/auctions_-_jevans.jpg?itok=iFuuBMch",
+        note: ""
+    },
+    {
+        id: "eu2138",
+        title: "次期Jeep Renegade、2030年までにEVと内燃機関車で復活へ",
+        desc: "次期Jeep Renegadeは2030年までに登場予定で、EVと内燃機関車を設定する。欧州ではAvengerとCompassの間を埋める中型クロスオーバーとなり、新型Peugeot SUVと基盤を共有する見通しだ。",
+        url: "https://www.autocar.co.uk/car-news/new-cars/new-jeep-renegade-take-vw-t-roc-ice-and-ev-2030",
+        source: "AUTOCAR UK",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        sourceExcerpt: "The revived Jeep Renegade will be offered with both electric and combustion",
+        sourceExcerptEnd: "compete in Europe's biggest car class against other mid-sized crossovers.",
+        country: "eu",
+        img: "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/car_review_image_190/public/images/car-reviews/first-drives/legacy/jeep_renegade_render_2026-web.jpg?itok=HRbgtfHe",
+        note: ""
+    },
+    {
+        id: "eu2139",
+        title: "中国市場で欧州高級車が苦戦、国内勢優位とICE離れが逆風",
+        desc: "中国は9月末時点で世界販売の32％を占める一方、JLR、Porsche、Mercedes、Audiなど欧州高級ブランドの販売が低迷している。中国国内ブランドの優位とICE離れが背景にある。",
+        url: "https://www.autocar.co.uk/car-news/new-cars/why-europes-premium-car-makers-cant-stop-sales-sliding-china",
+        source: "AUTOCAR UK",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "In the good old days maybe, but this year the Western premium brands are suffering badly.",
+        country: "eu",
+        img: "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/car_review_image_190/public/images/car-reviews/first-drives/legacy/gibbs_china_v_2_0.jpg?itok=0ReDZqFL",
+        note: ""
+    },
+    {
+        id: "eu2140",
+        title: "BMW i3、先進インテリアと扱いやすい技術を高評価",
+        desc: "BMW i3は、先進的で技術装備を充実させたインテリアを備え、操作性の高い技術も評価された。一方、後席スペースの狭さやエアベント操作の煩雑さを筆者は弱点として指摘している。",
+        url: "https://www.autoexpress.co.uk/bmw/i3/371033/bmw-i3-review",
+        source: "Auto Express",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "Following the iX3 SUV, the i3 is another surefire hit for BMW’s Neue Klasse of electric cars.",
+        interiorScore: 63,
+        interiorReason: "Review highlights 'state-of-the-art interior' and 'user-friendly technology', bu",
+        imageInterior: false,
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/11/dsc-1668.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2141",
+        title: "McLaren、GMA S1をF1模倣として提訴",
+        desc: "McLarenは、Gordon Murray Automotiveの681bhp V12搭載S1が1990年代のF1を模倣し、デザインと知的財産権を侵害したとして提訴した。S1は64台限定で、GMAは訴えに強く対抗するとしている。",
+        url: "https://www.autoexpress.co.uk/mclaren/371037/mclaren-sues-gordon-murray-over-copycat-gma-s1-supercar",
+        source: "Auto Express",
+        date: "2026-11-30",
+        tags: ["AR"],
+    
+        sourceExcerpt: "Last week, McLaren filed a complaint against Gordon Murray Automotive, the F1",
+        sourceExcerptEnd: "start-up has infringed on its design and intellectual property rights.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/08/GMSV%20S1%202026-13.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2142",
+        title: "Fiat Tris、モロッコを走る3輪車の姿を写真で紹介",
+        desc: "Fiat Trisがモロッコを走行する様子を写真で紹介。写真はManuel Hollenbachが撮影し、Auto Bildの提供による。内装やシート、HMIに関する具体的な記載はない。",
+        url: "https://www.autoexpress.co.uk/fiat/371035/new-fiat-tris-thee-wheeler-pictures",
+        source: "Auto Express",
+        date: "2026-11-30",
+        tags: ["HMI", "シート"],
+    
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/11/new-fiat-tris-2027-001.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2143",
+        title: "ルノー新型Twingo、個性的な内装と低価格を両立",
+        desc: "新型Twingoは、ダッシュボードとドアにボディ同色の加飾を施し、フロアマットと天井には独自の「Twingo alphabet」をあしらう。透明なハザードボタンも特徴だが、筆者は一部の樹脂が薄く粗いと指摘する。",
+        url: "https://www.autoexpress.co.uk/renault/twingo/371027/new-renault-twingo-2026-review-charming-good-drive-and-cheap",
+        source: "Auto Express",
+        date: "2026-11-30",
+        tags: ["コックピット"],
+    
+        sourceExcerpt: "There are body-coloured inserts on the dash and doors, Renault’s own ‘Twingo",
+        sourceExcerptEnd: "mats and ceiling, plus a cool, see-through hazard light button.",
+        interiorScore: 56,
+        interiorReason: "Review highlights specific interior design elements like body-colored inserts, u",
+        imageInterior: false,
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/11/renault-twingo-36.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "cn2127",
+        title: "BYDはフランスのハンバッハ工場で年産14万台の生産を計画している。",
+        desc: "BYDは2027年末までに仏ハンバッハ工場の生産を開始し、3交代制で年間約14万台の生産を目標としています。生産車種は未定ですが、Ineosとの独占交渉を進めており、早ければ1月にも合意に至る可能性があります。",
+        url: "https://carnewschina.com/2026/11/30/byd-wants-to-build-140000-cars-a-year-on-three-shifts-at-the-french-plant-that-has-made-fewer-than-40000-grenadier-suvs-since-2022/",
+        source: "CarNewsChina - All",
+        date: "2026-11-30",
+        tags: ["バッテリー"],
+    
+        sourceExcerpt: "BYD wants to start building cars at the Ineos factory in Hambach, eastern France, by the end of 2027.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/11/byd-wants-to-build-140000-cars-a-year-on-three-shifts-at-d8a331_webhook_1500x900_q85_1796044360.jpg",
+        note: ""
+    },
+    {
+        id: "cn2128",
+        title: "GWM、中国HEV販売47%増と大型電池車のコスト再評価を指摘",
+        desc: "GWM幹部は、中国における従来型HEVの販売台数が2026年1月から10月にかけて47%増加すると推計している。同社はHavalブランドを中心にHEV車種を拡充しており、1.53kWhのバッテリーを搭載したH6L HEVを含む3車種を、10万5900元から15万1900元の価格帯で展開する予定だ。",
+        url: "https://carnewschina.com/2026/11/30/gwm-exec-cites-47-china-hev-growth-as-buyers-rethink-large-ev-batteries/",
+        source: "CarNewsChina - All",
+        date: "2026-11-30",
+        tags: ["EV", "バッテリー"],
+    
+        sourceExcerpt: "Great Wall Motor (GWM) Haval and Ora brand general manager Lu Wenbin",
+        sourceExcerptEnd: "as they weigh the cost and practicality of larger-battery vehicles.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/11/4dffac3b6bf19d032f1fb801f8878c66-1500x830.jpg",
+        note: ""
+    },
+    {
+        id: "cn2129",
+        title: "Geely Monjaro Plusは、30インチの6Kディスプレイや全席向けの快適性向上機能を備える。",
+        desc: "車内は30インチの6Kディスプレイと10.2インチの運転席用スクリーン、さらに32インチのHUDを備えています。全5グレードで前後席にシートヒーター、ベンチレーション、マッサージ機能を設定しており、上位モデルには17.3インチの後席用ディスプレイも搭載されています。",
+        url: "https://carnewschina.com/2026/11/30/geely-monjaro-plus-i-hev-suv-with-4-62-l-100km-fuel-figure-to-launch-dec-6-starts-at-23700-usd-in-china/",
+        source: "CarNewsChina - All",
+        date: "2026-11-30",
+        tags: ["HUD", "AR", "ディスプレイ", "シート"],
+    
+        sourceExcerpt: "The driver still retains their dash display, a 10.2-inch screen paired with a 32-inch heads-up display (HUD).",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/11/monjarop_a-1500x844.jpg",
+        note: ""
+    },
+    {
+        id: "cn2130",
+        title: "BYD Shark、中国市場投入前に販売店で確認15.6インチディスプレイ搭載",
+        desc: "BYD Sharkは5人乗りで、15.6インチのセンターディスプレイ、10.2インチの液晶メーター、そしてヘッドアップディスプレイを備えます。中国では方程豹ブランドから12月2日に正式投入される予定です。",
+        url: "https://carnewschina.com/2026/11/30/byd-shark-reached-dealers-in-china-ahead-of-the-launch-on-dec-2/",
+        source: "CarNewsChina - All",
+        date: "2026-11-30",
+        tags: ["HUD", "AR", "ディスプレイ", "バッテリー"],
+    
+        sourceExcerpt: "The interior of the BYD Shark features five seats, a 15.6-inch center screen paired with a 10.2-inch LCD instrument cluster and a head-up display.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/11/byd_shark_dealers-1500x844.jpg",
+        note: ""
+    },
+    {
+        id: "cn2131",
+        title: "WEI Lanshanに800V基盤と684馬力のPHEVシステムを搭載し発売開始",
+        desc: "車内には29.6インチの6.4KデュアルディスプレイとSnapdragon 8797が搭載されています。5人乗り仕様では全席に加熱・換気・マッサージ機能を備え、6人乗り仕様では2列目にゼログラビティシートを装備しています。",
+        url: "https://carnewschina.com/2026/11/30/wey-launches-all-new-lanshan-suv-a-684-hp-phev-built-on-gmw-one-platform/",
+        source: "CarNewsChina - All",
+        date: "2026-11-30",
+        tags: ["ディスプレイ", "シート", "EV"],
+    
+        sourceExcerpt: "Other amenities include a 21.4-inch 4K folding entertainment screen, a",
+        sourceExcerptEnd: "stem (including headrest speakers for the six-seat version).",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/11/e59bbee78987-191-e1796018945278_webhook_1500x900_q85_1796019114.jpg",
+        note: ""
+    },
+    {
+        id: "cn2132",
+        title: "Geely Galaxy M7、EV航続251kmと出力向上で中国市場投入",
+        desc: "2027年型Geely Galaxy M7のPilot Proグレードには、14.6インチディスプレイ、前席ベンチレーション・ヒーター、16スピーカーが標準装備されます。一方、Explore+ Proグレードでは、15.4インチディスプレイと25.6インチHUDを備えます。",
+        url: "https://carnewschina.com/2026/11/30/2027-geely-galaxy-m7-suv-launches-in-china-with-251-km-of-ev-range-and-a-power-boost/",
+        source: "CarNewsChina - All",
+        date: "2026-11-30",
+        tags: ["HUD", "ディスプレイ", "シート", "EV", "音響"],
+    
+        sourceExcerpt: "It offers 20-inch wheels, the G-ASD G-Pilot H3 ADAS, a 15.4-inch touchscreen, and a 25.6-inch HUD.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/11/geely_galaxy_m7_2027-3-1500x844.jpg",
+        note: ""
+    },
+    {
+        id: "cn2133",
+        title: "GWM Gaoshan 8、ルーフディスプレイとシートマッサージ機能を搭載",
+        desc: "7人乗りWey Gaoshan 8は、車内にCoffee AIOS 4、屋根付け画面、シートマッサージ機能を備える。3.64kWh電池のHi-HEVと2.2kW外部給電にも対応する。",
+        url: "https://carnewschina.com/2026/11/30/gwm-unveils-3-64-kwh-hi-hev-hybrid-with-a-2-2-kw-power-outlet/",
+        source: "CarNewsChina - All",
+        date: "2026-11-30",
+        tags: ["ディスプレイ", "AI", "シート", "EV", "バッテリー"],
+    
+        sourceExcerpt: "The cabin features Coffee AIOS 4, a roof-mounted screen and seat massage functions.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/11/gemini_generated_image_n9a10nn9a10nn9a1-1500x858.jpg",
+        note: ""
+    },
+    {
+        id: "cn2134",
+        title: "GWM Wey新型Lanshan、5・6人乗りとAIコックピットを設定",
+        desc: "新型Lanshanは5人乗りと6人乗りの2タイプを設定しています。6人乗りモデルは全長5,300mmを確保し、後部座席とラゲージスペースの広さを拡大しました。また、Snapdragon 8797プロセッサーとCoffee AIOS 4を組み合わせたコックピットシステムを搭載します。",
+        url: "https://cnevpost.com/2026/11/30/gwm-wey-launches-second-gen-lanshan-suv/",
+        source: "CnEVPost - All",
+        date: "2026-11-30",
+        tags: ["AI", "シート", "コックピット"],
+    
+        sourceExcerpt: "The second-generation Lanshan continues Wey's expansion of its hybrid SUV lineup this",
+        sourceExcerptEnd: "also built on the Global One S platform, in August.",
+        country: "cn",
+        img: "https://cnevpost.com/wp-content/uploads/2026/11/2026113006134591.jpg",
+        note: ""
+    },
+    {
+        id: "cn2135",
+        title: "EpiclandとUnitree提携、ショールームでロボットによる販売支援を開始予定",
+        desc: "UnitreeのロボットはEpicland店舗において顧客対応や車両購入を支援する計画だが、導入時期や規模は未公表である。一方、東風とファーウェイが手掛けるX9は3列シートの6人乗り大型SUVで、EV版は27万9,800元からとなっている。",
+        url: "https://cnevpost.com/2026/11/30/epicland-partners-unitree-deploy-robots-showrooms/",
+        source: "CnEVPost - All",
+        date: "2026-11-30",
+        tags: ["シート", "EV"],
+    
+        sourceExcerpt: "The Epicland X9 is a large SUV with 3 rows of seats and a 6-seat layout.",
+        country: "cn",
+        img: "https://cnevpost.com/wp-content/uploads/2026/11/2026113005460595.jpg",
+        note: ""
+    },
+    {
+        id: "in2188",
+        title: "次期Tata Nexon、Sierra風デュアルスクリーンを目撃",
+        desc: "次期Tata Nexonの試験車両で、2画面を同一ハウジングに収めた構成を確認。Sierraの下位仕様は12.3インチ中央画面と10.25インチ計器を備え、Nexonも類似構成とみられる。後席頭上空間の拡大につながる可能性がある平坦なルーフも特徴だ。",
+        url: "https://www.rushlane.com/2027-tata-nexon-spied-with-sierra-like-headlight-and-touchscreen-12562405.html",
+        source: "RushLane",
+        date: "2026-11-30",
+        tags: ["ディスプレイ"],
+    
+        sourceExcerpt: "Except for the top trim with triple screen setup, Sierra comes with a dual screen layout in lower variants.",
+        interiorScore: 92,
+        interiorReason: "Spy shots and text detail the dual-screen HMI housing (12.3-inch infotainment +",
+        imageInterior: true,
+        country: "in",
+        img: "https://www.rushlane.com/wp-content/uploads/2026/11/2027-tata-nexon-spied-sierra-like-headlight-touchscreen.jpg",
+        note: ""
+    },
+    {
+        id: "in2189",
+        title: "2026年12月、Honda Alpha EVとJSW Combatがインドで発売開始",
+        desc: "Honda Alpha EVは65kWhと75kWhの2電池仕様や実用的な内装の可能性が示される。JSW Combatは5人乗りでプレミアムな内装と大容量荷室を特徴とし、Volkswagen Virtus改良型では内装変更も見込まれる。",
+        url: "https://www.rushlane.com/new-car-launches-in-dec-2026-mahindra-honda-vw-jsw-12562389.html",
+        source: "RushLane",
+        date: "2026-11-30",
+        tags: ["EV", "バッテリー"],
+    
+        sourceExcerpt: "It could get a sensible interior along with two battery options – 65 kWh and 75 kWh.",
+        country: "in",
+        img: "https://www.rushlane.com/wp-content/uploads/2026/11/honda-alpha-electric-suv-india-exterior-interior-4.jpg",
+        note: ""
+    },
+    {
+        id: "in2190",
+        title: "Honda Alpha電動SUV、生産仕様の内装を新ティーザーで公開",
+        desc: "HondaはAlpha電動SUVの新たなティーザーを公開し、生産仕様の内装を披露した。外装では特徴的なLEDテールランプや、フロントの発光Hondaエンブレムも確認できる。",
+        url: "https://gaadiwaadi.com/production-spec-honda-alpha-electric-suv-teased-again-new-details/",
+        source: "GaadiWaadi",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        interiorScore: 40,
+        interiorReason: "The article explicitly mentions the teasers provide a glimpse of the 'production",
+        imageInterior: false,
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2026/11/Honda-Alpha-02-Front-Details.jpg",
+        note: ""
+    },
+    {
+        id: "in2191",
+        title: "Volkswagen Golf GTI、50周年でマニュアル変速機が復活",
+        desc: "Volkswagen Golf GTIの50周年モデルは専用インテリアと改良シャシーを備え、1,976台限定で生産される。欧州では来年発売予定とされ、マニュアル変速機も復活する。",
+        url: "https://gaadiwaadi.com/volkswagen-golf-gti-brings-back-manual-gearbox-for-its-50th-anniversary/",
+        source: "GaadiWaadi",
+        date: "2026-11-30",
+        tags: [],
+    
+        interiorScore: 61,
+        interiorReason: "The article highlights a 'bespoke interior' for the limited edition Golf GTI, wh",
+        imageInterior: false,
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2026/11/Volkswagen-Golf-GTI-1976-2.jpg",
+        note: ""
+    },
+    {
+        id: "in2192",
+        title: "インドのEV販売、2026年festive seasonに7割増",
+        desc: "インドでは2026年のfestive seasonの42日間に電気乗用車の小売販売が5万2,104台に達し、前年同期比72.91％増加した。Tataが販売をリードした。",
+        url: "https://gaadiwaadi.com/electric-car-sales-surge-72-91-during-festive-2026-tata-on-top/",
+        source: "GaadiWaadi",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2026/08/Tata-Sierra-EV-17.jpg",
+        note: ""
+    },
+    {
+        id: "in2193",
+        title: "2026年12月インドでホンダALPHAなど4車種の発表が予定",
+        desc: "Volkswagenは12月11日にインドでVirtusの改良型を投入予定。外装変更に加え、内装の改良や快適装備の追加が見込まれ、1.0リッターTSIには新しい自動変速機も報じられている。",
+        url: "https://www.autopunditz.com/post/upcoming-car-launches-india-december-2026",
+        source: "Auto Punditz",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "The facelift is expected to feature revised exterior styling, interior enhancements and additional convenience features.",
+        country: "in",
+        img: "https://static.wixstatic.com/media/1da610_d2913733394c494bb1f69188c65e1ee6~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+        note: ""
+    },
+    {
+        id: "in2194",
+        title: "Honda ALPHA、量産仕様の黒基調コックピットを公開",
+        desc: "Honda ALPHAの量産仕様内装は黒基調で、大型センタータッチスクリーン、紫色のアンビエント照明、シルバーのダッシュボード加飾を備える。デザインスケッチではデジタルメーターや物理式空調ボタンも示されている。",
+        url: "https://www.autopunditz.com/post/honda-alpha-electric-suv-production-spec-teaser-details",
+        source: "Auto Punditz",
+        date: "2026-11-30",
+        tags: ["ディスプレイ", "コックピット", "イルミ"],
+    
+        sourceExcerpt: "The interior features a predominantly black colour scheme, a large cen",
+        sourceExcerptEnd: "ystem, purple ambient lighting and silver dashboard accents.",
+        interiorScore: 61,
+        interiorReason: "The article provides specific production-spec interior details (black color sche",
+        imageInterior: false,
+        country: "in",
+        img: "https://static.wixstatic.com/media/1da610_7769b0df103140aab8a359e7b9f02fbe~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+        note: ""
+    },
+    {
+        id: "in2195",
+        title: "JSW Motors、新ロゴで企業heritageと自動車ブランドの独自性を両立",
+        desc: "JSW Motorsは楕円形とJSW Groupの翼モチーフを組み合わせた新ロゴを公開した。12月3日のインド乗用車市場参入を前に、企業の伝統を残しつつ、独立した自動車ブランドとしての差別化を図る。",
+        url: "https://www.autopunditz.com/post/jsw-motors-logo-branding-strategy-decoded",
+        source: "Auto Punditz",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "Unveiled on November 24, the emblem combines familiar automotive design elements with the visual heritage of the JSW Group.",
+        country: "in",
+        img: "https://static.wixstatic.com/media/1da610_11a8848f92794bd1b83dffe8e6bbad42~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+        note: ""
+    },
+    {
+        id: "eu2144",
+        title: "Euro 7でEV駆動電池の5年80%容量維持が義務化",
+        desc: "乗用車の駆動用電池は5年または10万km後に容量80％、8年または16万km後に72％の維持を求める。Euro 7では電池SOHモニターも標準化し、中古車市場で車種や駆動方式をまたいだ電池状態の比較を可能にする。",
+        url: "https://www.electrive.com/2026/11/30/euro-7-rules-now-cover-ev-battery-durability-brake-and-tyre-wear/",
+        source: "Electrive",
+        date: "2026-11-30",
+        tags: ["ディスプレイ", "EV", "バッテリー"],
+    
+        sourceExcerpt: "On top of this, Euro 7 requires manufacturers to install standardised battery state-of-health monitors (State of Health / SOH).",
+        country: "eu",
+        img: "https://www.electrive.com/media/2022/11/verkehr-traffic-symbolbild-unsplash-min-400x200.png",
+        note: "※イメージ画像"
+    },
+    {
+        id: "eu2145",
+        title: "XPENG、2027年に海外へ5車種投入し新型P7を欧州展開",
+        desc: "XPENGは2027年に海外市場へ5車種を投入し、新型P7を同年第2四半期に欧州で展開する計画だ。L05は5人乗り電動SUVで、2026年12月にタイ、2027年1月に欧州で投入予定としている。",
+        url: "https://electriccarsreport.com/2026/11/xpeng-plans-five-new-models-for-2027/",
+        source: "Electric Cars Report",
+        date: "2026-11-30",
+        tags: ["EV"],
+    
+        sourceExcerpt: "Before that launch, XPENG will begin its next international expansion phase with the L05.",
+        country: "eu",
+        img: "https://electriccarsreport.com/wp-content/uploads/2026/11/XPeng.jpg?a3781e&a3781e",
+        note: ""
+    },
+    {
+        id: "jp2373",
+        title: "日産NX7、中国で発売17.3型画面と快適シートを装備",
+        desc: "NX7は17.3インチ3Kセンターディスプレイと55インチ相当のAR-HUDを備える。車内の90%にソフトタッチ素材を使い、45個のセンサーと19個のエアバッグを組み合わせたAIゼログラビティシート2.0も採用する。",
+        url: "https://autoprove.net/japanese-car/nissan/259343/",
+        source: "AutoProve",
+        date: "2026-11-30",
+        tags: ["広州モーターショー2026", "HUD", "AR", "ディスプレイ", "AI", "センシング", "シート"],
+    
+        eventTags: ["広州モーターショー2026"],
+        sourceExcerpt: "17.3インチの3Kセンターディスプレイに加え、ナビゲーション情報をドライバー前方の視界に重ねて表示する55インチ相当のAR-HUDを採用している。",
+        country: "jp",
+        img: "https://media.autoprove.net/2026/11/2-261127-00_Nissan-NX7_04-376x282.jpg",
+        note: ""
+    },
+    {
+        id: "cn2136",
+        title: "BYD、カタールで地域拠点構築へQFZと協力検討",
+        desc: "BYDはカタール自由区庁（QFZ）と覚書を締結し、地域貿易やサービス、研修、技術支援を担う拠点を段階的に構築する方針だ。研究開発や蓄電システム組立、一部製造も商業的実現性を条件に検討する。",
+        url: "https://chinaevhome.com/2026/11/30/byd-signs-mou-with-qatar-free-zones-authority-to-explore-regional-hub/",
+        source: "ChinaEVHome",
+        date: "2026-11-30",
+        tags: ["バッテリー"],
+    
+        sourceExcerpt: "BYD has signed a memorandum of understanding (MoU) with the Qatar Free",
+        sourceExcerptEnd: "to establish a regional business presence within Qatar’s free zones.",
+        country: "cn",
+        img: "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/11/%E6%AF%94%E4%BA%9A%E8%BF%AA%E4%B8%8E%E5%8D%A1%E5%A1%94%E5%B0%94%E8%87%AA%E8%B4%B8%E5%8C%BA%E7%AD%BE%E7%BA%A6%E4%BB%AA%E5%BC%8F-e1796028900658.png?resize=640%2C399&ssl=1",
+        note: ""
+    },
+    {
+        id: "jp2374",
+        title: "マレリが内装部品の隠れ品質基準を解消し直行率95%を実現",
+        desc: "マレリは日系完成車メーカーと協議し、不透明だった「隠れ品質基準」を解消。手直しなしで内装部品を納入する直行率を5ポイント高めて約95％とし、部品コスト削減につなげた。",
+        url: "https://xtech.nikkei.com/atcl/nxt/mag/nmc/18/00105/00056/",
+        source: "日経クロステック",
+        date: "2026-11-30",
+        tags: [],
+    
+        sourceExcerpt: "車の内装部品大手のマレリが日系完成車メーカーと協議して不透明だった「隠れ品質基準」をなくし、手直しなしで部品を納入する比率の「直行率」を5ポイント高めて約95％にした。",
+        interiorScore: 78,
+        interiorReason: "The article focuses on supply chain quality and cost efficiency for interior par",
+        imageInterior: true,
+        country: "jp",
+        img: "https://xtech.nikkei.com/atcl/nxt/mag/nmc/18/00105/00056/topm.jpg?20220512",
+        note: ""
+    },
+    {
+        id: "us2171",
+        title: "2026年Motor1 Awards、20台の最終候補が決定",
+        desc: "2026年のMotor1 Awardsでは、優れた価値から高性能までを評価軸に20台が最終候補に選ばれた。資料には自動車内装・シートに関する具体的な記述はない。",
+        url: "https://uk.motor1.com/news/797506/porsche-v10-manual-supercar-one-off-build/",
+        source: "news.google.com",
+        date: "2026-11-30",
+        tags: ["AR", "シート"],
+    
+        country: "us",
+        img: "https://cdn.motor1.com/custom/share/motor1_loadimage.png",
+        note: ""
+    },
+    {
+        id: "in2196",
+        title: "ICMRの研究：車座席に使用される発がん性のある難燃剤が、ドライバーの血液サンプルの67%で検出",
+        desc: "インド医学研究協議会（ICMR）の研究によると、長時間車内にいるドライバーの血液サンプルから、車座席に使用される発がん性のある難燃剤が検出された。",
+        url: "https://www.healthandme.com/health-news/cancer-causing-flame-retardant-chemicals-used-in-car-seats-found-in-blood-samples-of-67-drivers-icmr-study-article-156587839",
+        source: "news.google.com",
+        date: "2026-11-30",
+        tags: ["シート"],
+    
+        interiorScore: 78,
+        interiorReason: "The article highlights a significant material safety issue regarding flame retar",
+        imageInterior: true,
+        country: "in",
+        img: "https://images.healthandme.com/thumb/msid-156587839,width-1280,height-720,resizemode-3/156587839.jpg",
+        note: ""
     },
 ];
