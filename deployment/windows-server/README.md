@@ -40,6 +40,21 @@ use the user-selected display name.
 
 ### Personal Copilot questions (2026-11-19)
 
+The interior companion also supports technical-report RAG questions. The personal
+worker opens the official company bot in the requesting member's verified work
+browser and checks the email displayed in the RAG account menu before sending.
+It stores the job under the member's connection revision. Questions about an
+article use the title and summary from the published catalog. The answer and
+document names are private. Opening a source resolves it again in the member's
+RAG conversation and redirects over HTTPS to the original document. PDF
+references with page numbers open on that page. Signed URLs and document files
+are excluded from persistent storage. The RAG browser session closes after use.
+
+Deploy the interior edition and restart the idle `DailyNewsCopilotPersonal`
+worker after updating this integration. The worker uses the checkout's
+`deployment/windows-server/report-sso.cjs`. The web server uses
+`report-prompt.js`, included in the interior deployment.
+
 The companion and classic dialog also offer `scope: "general"` for questions
 without an article. It sends no news summaries and works with an empty catalog;
 the existing member/edition/question/issue deduplication still applies. Article

@@ -1623,7 +1623,7 @@ function getCopilotService() {
     configFile: path.join(IDENTITY_DB_FILE ? path.dirname(IDENTITY_DB_FILE) : DATA_DIR, 'copilot-worker.json'),
     edition: EDITION,
     article: itemId => copilotCatalog().rows.find(row => row.id === itemId),
-    question: input => require('./copilot-context').buildQuestion(input,copilotCatalog(input.scope === 'article' && input.itemId?.startsWith('policy-'))),
+    question: input => require('./copilot-context').buildQuestion(input,copilotCatalog(['article','report-article'].includes(input.scope) && input.itemId?.startsWith('policy-')),EDITION),
     comment: (itemId, id) => db.prepare('SELECT comment_text FROM comments WHERE id=? AND item_id=?').get(id, itemId),
   });
   return copilotService;
@@ -1664,6 +1664,27 @@ async function handleCopilot(request, response, requestUrl) {
     else if (/^\/connection\/[a-f0-9-]+\/action$/.test(route) && request.method === 'POST') result=await service.action(user,route.split('/')[2],await readJson(request,4096));
     else if (route === '/current' && request.method === 'GET') result={job:await service.current(user,requestUrl.searchParams.get('itemId'),Number(requestUrl.searchParams.get('commentId')))};
     else if (/^\/jobs\/[a-f0-9]{64}$/.test(route) && request.method === 'GET') result={job:await service.getJob(user,route.split('/')[2])};
+    else if (/^\/jobs\/[a-f0-9]{64}\/report-recover$/.test(route) && request.method==='POST' && EDITION==='interior') {
+      if(Object.keys(await readJson(request,256)).length)throw Object.assign(new Error(),{safeCode:'INVALID_REQUEST'});
+      result={job:await service.recoverReport(user,route.split('/')[2])};
+    }
+    else if (/^\/jobs\/[a-f0-9]{64}\/report-sources\/\d{1,2}$/.test(route) && request.method==='GET' && EDITION==='interior') {
+      if(!copilotSecureRequest(request)){apiError(response,426,'https_required','出典PDFはHTTPSで開いてください。');return;}
+      const [, ,id, ,index]=route.split('/');
+      let raw;
+      try{raw=await service.reportSource(user,id,Number(index));}
+      catch(e){
+        const busy=e.safeCode==='BUSY';
+        const message=busy?'別の質問を処理中です。少し待ってから出典を開いてください。':'本人の接続で引用先を確認できませんでした。吹き出しの「公式RAGで会話を開く」から出典を確認できます。';
+        send(response,busy?409:404,message,'text/plain; charset=utf-8',{'Cache-Control':'private, no-store'});return;
+      }
+      const url=new URL(raw);
+      if(url.origin!=='https://s3.amazonaws.com'||url.username||url.password||
+          !url.pathname.startsWith('/prod-tgrag-app-document-bucket/ie-dev/iid-consultant/')||
+          !/\.(?:pdf|xlsx|docx|pptx)$/i.test(url.pathname)||
+          (url.hash&&!/^#page=[1-9]\d*$/.test(url.hash)))throw Object.assign(new Error(),{safeCode:'REPORT_SOURCE_UNAVAILABLE'});
+      response.writeHead(303,{Location:url.href,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'});response.end();return;
+    }
     else if (/^\/jobs\/[a-f0-9]{64}\/publish$/.test(route) && request.method === 'POST') {
       const body=await readJson(request,256);
       if(Object.keys(body).length)throw Object.assign(new Error(),{safeCode:'INVALID_REQUEST'});
@@ -1681,6 +1702,7 @@ async function handleCopilot(request, response, requestUrl) {
     }
     else if (route === '/questions' && request.method === 'POST') {
       const input=require('./copilot-context').validateQuestion(await readJson(request,8192));
+      if(require('./copilot-context').reportScope(input.scope)&&EDITION!=='interior')throw Object.assign(new Error(),{safeCode:'NOT_FOUND'});
       result={job:await service.submitQuestion(user,input)};
     }
     else if (route === '/jobs' && request.method === 'POST') {

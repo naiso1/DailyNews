@@ -21,17 +21,26 @@ function termsFor(text) {
   return [...new Set([...new Intl.Segmenter('ja', {granularity:'word'}).segment(text.toLowerCase())]
     .filter(s => s.isWordLike).map(s => s.segment).filter(s => s.length > 1 && !stop.has(s) && !/^[\d]+$/.test(s)))].slice(0, 32);
 }
+const reportScope = scope => scope === 'report' || scope === 'report-article';
 function validateQuestion(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body) ||
       Object.keys(body).some(k => !['scope','itemId','question'].includes(k)) ||
-      !['article','new','all','general'].includes(body.scope) || typeof body.question !== 'string' ||
+      !['article','new','all','general','report','report-article'].includes(body.scope) || typeof body.question !== 'string' ||
       !body.question.trim() || body.question.length > 1000 ||
-      (body.scope === 'article' ? !validId(body.itemId) : body.itemId !== undefined)) throw fail('INVALID_REQUEST');
-  return {scope:body.scope, ...(body.scope === 'article' ? {itemId:body.itemId} : {}),
+      (['article','report-article'].includes(body.scope) ? !validId(body.itemId) : body.itemId !== undefined)) throw fail('INVALID_REQUEST');
+  return {scope:body.scope, ...(['article','report-article'].includes(body.scope) ? {itemId:body.itemId} : {}),
     question:body.question.trim()};
 }
-function buildQuestion(input, catalog) {
+function buildQuestion(input, catalog, edition) {
   const q = validateQuestion(input);
+  if(reportScope(q.scope)){
+    if(edition!=='interior')throw fail('NOT_FOUND');
+    const row=q.itemId?[...(catalog.rows||[]),...(catalog.policyRows||[])].find(a=>a.id===q.itemId&&!a.duplicateOf):null;
+    if(q.itemId&&(!row?.title||!row?.desc))throw fail('NOT_FOUND');
+    const article=row?{title:clean(row.title,1000),desc:clean(row.desc,12000)}:null;
+    return {...q,fingerprint:hash(JSON.stringify([q,article])),sources:row?[{id:row.id,title:article.title}]:[],
+      prompt:require('./report-prompt.js').buildReportPrompt(q.question,article)};
+  }
   if(q.scope==='general'){
     const context={scope:'general',total:0,matched:0,used:0,range:null,dateFrom:'',dateTo:''};
     return {fingerprint:hash(JSON.stringify([q,catalog.range||{}])),scope:q.scope,question:q.question,context,sources:[],maxAnswerChars:400,
@@ -83,4 +92,4 @@ function buildQuestion(input, catalog) {
   return {fingerprint,prompt,maxAnswerChars,scope:q.scope,itemId:q.itemId,question:q.question,context,
     sources:sources.map(({summary,tags,...s}) => s)};
 }
-module.exports = {validateQuestion,buildQuestion,buildCommentPrompt,validId};
+module.exports = {validateQuestion,buildQuestion,buildCommentPrompt,validId,reportScope};

@@ -121,6 +121,7 @@ $appFiles = @(
     "copilot-client.js",
     "copilot-comment-answers.js",
     "copilot-context.js",
+    "report-prompt.js",
     "shared-identity.js",
     "migrate-shared-identity.js",
     "enable-shared-identity.ps1",

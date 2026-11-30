@@ -6,3 +6,27 @@
 @media(max-width:900px){.dncp-open{padding-right:12px!important;overflow:hidden}.dncp-panel{left:8px;right:8px;top:8px;bottom:8px;width:auto}.dncp-header{padding:10px 15px}.dncp-header img{height:44px;width:44px}.dncp-transcript{padding:23px 20px}.dncp-article{inset:8px;width:auto;padding:17px 14px;z-index:166}.dncp-article-bar>small{display:none}.dncp-host .dncp-mobile-return{display:block;position:sticky;bottom:0;margin:20px auto 0;box-shadow:0 7px 25px #0006}.dncp-reading .dncp-panel{visibility:hidden}.dncp-launcher{right:14px;bottom:16px}.dncp-host .dncp-bubble{font-size:12px;padding:11px 14px}.dncp-bubble small{font-size:9px}.dncp-host .dncp-pet{height:89px;width:79px}.dncp-context select{max-width:230px}.dncp-welcome h3{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.dncp-pet{transition:none!important}}
 @media(max-width:900px){.dncp-host:not(.dncp-reading) .dncp-article{display:none}}
+.dncp-modes {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #304751;
+}
+.dncp-host .dncp-mode {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #c7d9df;
+  font-size: 13px;
+}
+.dncp-host .dncp-mode[aria-pressed="true"] {
+  background: #203e42;
+  border-color: #5b928a;
+  color: #a8eddb;
+}
+.dncp-answer a.dncp-report-source {
+  display: block;
+  overflow-wrap: anywhere;
+  padding-block: 4px;
+}

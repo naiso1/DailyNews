@@ -38,7 +38,7 @@ function createClient({configFile,edition,article,comment,question}) {
   }
   function complete(data){const p=pending.get(data.id);if(!p)return;clearTimeout(p.timer);pending.delete(data.id);data.code?p.reject(Object.assign(new Error(),{safeCode:String(data.code).slice(0,80)})):p.resolve(data.result);}
   const client={authorized,poll,complete,close:async()=>{closed=true;wake?.();for(const p of pending.values()){clearTimeout(p.timer);p.reject(Object.assign(new Error(),{safeCode:'WORKER_OFFLINE'}));}pending.clear();}};
-  for(const operation of ['accountStatus','begin','frame','action','disconnect','cancel','current','getJob','submit','submitQuestion'])client[operation]=(user,...args)=>invoke(operation,user,...args);
+  for(const operation of ['accountStatus','begin','frame','action','disconnect','cancel','current','getJob','submit','submitQuestion','reportSource','recoverReport'])client[operation]=(user,...args)=>invoke(operation,user,...args);
   client.retry=async(user,id,createdAt)=>{
     const j=await client.getJob(user,id);
     if(j.createdAt!==createdAt)return j;

@@ -2,7 +2,7 @@
 // Private per-member browser sessions. This module never reads image-generation auth.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const {spawn} = require('node:child_process');
-const {buildCommentPrompt} = require('./copilot-context');
+const {buildCommentPrompt,reportScope} = require('./copilot-context');
 const URL_CHAT = 'https://copilot.cloud.microsoft/chat/';
 const INPUT = '#m365-chat-editor-target-element';
 const hash = text => crypto.createHash('sha256').update(text).digest('hex');
@@ -29,7 +29,7 @@ async function identity(page) {
   const collapse=page.getByRole('button',{name:'サイド バーを折りたたむ',exact:true});if(await collapse.isVisible())await collapse.click();
   if(emails.length!==1)throw fail('ACCOUNT_UNVERIFIED');return emails[0];
 }
-function publicJob(job) {if(!job)return null; const {id,itemId,commentId,status,code,answer,conversationUrl,createdAt,completedAt,sendAttemptCount,scope,question,context,sources}=job;return {id,itemId,commentId,status,code,answer,conversationUrl,createdAt,completedAt,sendAttemptCount,scope,question,context,sources};}
+function publicJob(job) {if(!job)return null; const {id,itemId,commentId,status,code,answer,conversationUrl,createdAt,completedAt,sendAttemptCount,scope,question,context,sources,reportConversation,reportRefs,unresolvedReportRefs}=job;return {id,itemId,commentId,status,code,answer,conversationUrl,createdAt,completedAt,sendAttemptCount,scope,question,context,sources,reportConversation,reportRefs,unresolvedReportRefs};}
 async function preparePrompt(page,prompt) {
   const input=page.locator(INPUT),send=page.getByRole('button',{name:'送信',exact:true});
   // Copilot appends zero-width editor markers (U+200B/U+200C) to the draft.
@@ -164,6 +164,7 @@ function createService({root,edition,article,comment,question,launchOverride,sha
     const r=requestFor(itemId,commentId);return publicJob(read(jobFile(user,hash(edition+'|'+itemId+'|'+commentId+'|'+r.fingerprint))));
   }
   function getJob(user,id) {if(!/^[a-f0-9]{64}$/.test(id))throw fail('NOT_FOUND');const j=read(jobFile(user,id));if(!j||j.edition!==edition)throw fail('NOT_FOUND');
+    if(reportScope(j.scope)&&(edition!=='interior'||!account(user)?.connected||account(user)?.revision!==j.revision))throw fail('NOT_FOUND');
     // A restart never retries a submitted prompt with an unknown outcome.
     if(!running.has(runningKey(user,id))&&!['done','error','needs_review'].includes(j.status)){j.status=j.sendAttemptCount?'needs_review':'error';j.code='INTERRUPTED';atomic(jobFile(user,id),j);}return publicJob(j);
   }
@@ -175,10 +176,16 @@ function createService({root,edition,article,comment,question,launchOverride,sha
       const waitUntil=Date.now()+5*60000;
       while(!release){valid();try{release=acquire();}catch(e){if(e.safeCode!=='BUSY'||Date.now()>waitUntil)throw e;await pause(2000);}}
       valid();const a=account(user);if(!a?.connected)throw fail('AUTH_REQUIRED');
-      const state=JSON.parse((await dpapi(fs.readFileSync(path.join(folder(user),a.revision+'.bin')),false)).toString('utf8'));
-      runtime=await launch(state);timer=setTimeout(()=>{void runtime.browser.close().catch(()=>{});},240000);
-      update({status:'connecting'});await runtime.page.goto(URL_CHAT,{waitUntil:'domcontentloaded',timeout:60000});
+      update({status:'connecting'});runtime=await launchMember(user,a);
+      timer=setTimeout(()=>{void runtime.browser.close().catch(()=>{});},240000);
       if(await identity(runtime.page)!==user.email.toLowerCase())throw fail('ACCOUNT_MISMATCH');valid();
+      if(reportScope(job.scope)){
+        if(edition!=='interior')throw fail('NOT_FOUND');
+        stage='report';
+        if(job.sendAttemptCount&&!job.sentAt)throw fail('RESULT_UNCONFIRMED');
+        const result=await require('./report-sso.cjs').ask(await runtime.context.newPage(),user.email,prompt,valid,update,job.sendAttemptCount?job.sentAt:null);
+        valid();update({...result,status:'done',code:null,completedAt:new Date().toISOString()});return;
+      }
       if(safeConversation(runtime.page.url())||(await runtime.page.locator(INPUT).innerText()).trim()||await runtime.page.locator('[data-testid="markdown-reply"]').count())throw fail('NOT_A_FRESH_CONVERSATION');
       stage='send_ready';const {send,attempt}=await preparePrompt(runtime.page,prompt);update({editorPrepareAttempts:attempt});
       valid();stage='send_click';
@@ -196,9 +203,33 @@ function createService({root,edition,article,comment,question,launchOverride,sha
       // Keep the complete response private; show a bounded preview without a second query.
       const limit=job.maxAnswerChars || 200;
       update({status:'done',answer:[...answer].length<=limit?answer:[...answer].slice(0,limit-1).join('')+'…',completedAt:new Date().toISOString()});
-    }catch(e){const code=e.safeCode||(job.sendAttemptCount?'RESULT_UNCONFIRMED':'CONNECTION_FAILED');update({status:job.sendAttemptCount?'needs_review':'error',code,errorStage:stage,errorKind:e.name==='TimeoutError'?'TimeoutError':'Error',preparation:e.preparation});
+    }catch(e){
+      const code=e.safeCode||(job.sendAttemptCount?'RESULT_UNCONFIRMED':'CONNECTION_FAILED');update({status:job.sendAttemptCount?'needs_review':'error',code,errorStage:stage,errorKind:e.name==='TimeoutError'?'TimeoutError':'Error',preparation:e.preparation});
       if(['AUTH_REQUIRED','ACCOUNT_MISMATCH'].includes(code)&&account(user)?.revision===job.revision)saveAccount(user,{...account(user),connected:false});
     }finally{clearTimeout(timer);await runtime?.browser.close().catch(()=>{});if(release)release();running.delete(runningKey(user,job.id));}
+  }
+  async function reportSource(user,id,index) {
+    if(edition!=='interior')throw fail('NOT_FOUND');
+    const job=getJob(user,id);
+    if(!reportScope(job.scope)||job.status!=='done'||!Number.isSafeInteger(index)||index<0||!job.reportRefs?.[index])throw fail('NOT_FOUND');
+    const a=account(user);
+    if(!a?.connected)throw fail('ACCOUNT_NOT_CONNECTED');
+    const assertCurrent=()=>{if(!account(user)?.connected||account(user)?.revision!==a.revision)throw fail('ACCOUNT_CHANGED');};
+    const release=acquire();let runtime;
+    try{
+      runtime=await launchMember(user,a);
+      if(await identity(runtime.page)!==user.email.toLowerCase())throw fail('ACCOUNT_MISMATCH');
+      assertCurrent();
+      const tab=await runtime.context.newPage();
+      const result=await require('./report-sso.cjs').openSource(tab,user.email,job,index,assertCurrent);
+      assertCurrent();return result;
+    }finally{await runtime?.browser.close().catch(()=>{});release();}
+  }
+  async function launchMember(user,a) {
+    const state=JSON.parse((await dpapi(fs.readFileSync(path.join(folder(user),a.revision+'.bin')),false)).toString('utf8'));
+    const runtime=await launch(state);
+    try{await runtime.page.goto(URL_CHAT,{waitUntil:'domcontentloaded',timeout:60000});return runtime;}
+    catch(e){await runtime.browser.close().catch(()=>{});throw e;}
   }
   function submit(user,itemId,commentId) {
     const r=requestFor(itemId,commentId),id=hash(edition+'|'+itemId+'|'+commentId+'|'+r.fingerprint),file=jobFile(user,id),old=read(file);
@@ -213,18 +244,36 @@ function createService({root,edition,article,comment,question,launchOverride,sha
     // The broker builds this from the active edition, never from browser source text.
     const r=question?.(input);
     if(!r || !/^[a-f0-9]{64}$/.test(r.fingerprint) || typeof r.prompt!=='string' || r.prompt.length>30000)throw fail('INVALID_REQUEST');
-    const id=hash(edition+'|question|'+r.fingerprint),file=jobFile(user,id),old=read(file);
+    if(reportScope(r.scope)&&edition!=='interior')throw fail('NOT_FOUND');
+    const revision=reportScope(r.scope)?'|'+(account(user)?.revision||'disconnected'):'';
+    const id=hash(edition+'|question|'+r.fingerprint+revision),file=jobFile(user,id),old=read(file);
+    if(reportScope(r.scope)&&old?.status==='needs_review'&&old.sendAttemptCount){
+      if(!old.reportPrompt){old.reportPrompt=r.prompt;atomic(file,old);}
+      return recoverReport(user,id);
+    }
     if(old&&!(old.status==='error'&&!old.sendAttemptCount))return getJob(user,id);
     const a=account(user);if(!a?.connected)throw fail('ACCOUNT_NOT_CONNECTED');
     if([...running].some(k=>k.startsWith(owner(user)+':')))throw fail('BUSY');
     const job={id,edition,scope:r.scope,itemId:r.itemId,question:r.question,context:r.context,sources:r.sources,
       maxAnswerChars:r.maxAnswerChars,revision:a.revision,status:'queued',createdAt:new Date().toISOString(),sendAttemptCount:0};
+    if(reportScope(r.scope))job.reportPrompt=r.prompt;
     atomic(file,job);running.add(runningKey(user,id));void run(user,job,r.prompt);return publicJob(job);
+  }
+  function recoverReport(user,id) {
+    const prior=getJob(user,id);
+    if(!reportScope(prior.scope)||prior.sendAttemptCount!==1)throw fail('INVALID_REQUEST');
+    const file=jobFile(user,id),job=read(file);
+    if(prior.status!=='needs_review'&&!(prior.status==='done'&&job.unresolvedReportRefs>0&&!job.reportRefs?.length))return prior;
+    if([...running].some(k=>k.startsWith(owner(user)+':')))throw fail('BUSY');
+    if(typeof job.reportPrompt!=='string')throw fail('STALE_QUESTION');
+    job.status='checking';atomic(file,job);running.add(runningKey(user,id));
+    void run(user,job,job.reportPrompt);return publicJob(job);
   }
   function retry(user,id,expectedCreatedAt) {
     // Explicit member action only. A double-click with the previous generation
     // token returns the same retry; unknown sends are never retried by polling.
     getJob(user,id);const file=jobFile(user,id),old=read(file);
+    if(reportScope(old.scope))throw fail('INVALID_REQUEST');
     if(typeof expectedCreatedAt!=='string'||expectedCreatedAt.length>40)throw fail('INVALID_REQUEST');
     if(old.createdAt!==expectedCreatedAt)return publicJob(old);
     if(old.status!=='needs_review')throw fail('INVALID_REQUEST');
@@ -241,6 +290,6 @@ function createService({root,edition,article,comment,question,launchOverride,sha
     atomic(file,job);running.add(runningKey(user,id));void run(user,job,r.prompt);return publicJob(job);
   }
   async function close(){closing=true;await Promise.allSettled([...connections.values()].map(closeConnection));}
-  return {accountStatus,begin,frame,action,disconnect,cancel,current,getJob,submit,submitQuestion,retry,close};
+  return {accountStatus,begin,frame,action,disconnect,cancel,current,getJob,submit,submitQuestion,retry,reportSource,recoverReport,close};
 }
 module.exports={createService,publicJob,safeConversation,identity,dpapi,preparePrompt};
