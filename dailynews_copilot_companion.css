@@ -30,3 +30,10 @@
   overflow-wrap: anywhere;
   padding-block: 4px;
 }
+.dncp-answer-text a.dncp-report-marker {
+  color: #a8eddb;
+  padding-inline: 2px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

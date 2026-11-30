@@ -176,9 +176,16 @@ function createService({root,edition,article,comment,question,launchOverride,sha
       const waitUntil=Date.now()+5*60000;
       while(!release){valid();try{release=acquire();}catch(e){if(e.safeCode!=='BUSY'||Date.now()>waitUntil)throw e;await pause(2000);}}
       valid();const a=account(user);if(!a?.connected)throw fail('AUTH_REQUIRED');
-      update({status:'connecting'});runtime=await launchMember(user,a);
+      update({status:'connecting'});
+      if(reportScope(job.scope)){
+        try{runtime=await verifiedMemberBrowser(user,a);}
+        catch(e){
+          if(e.name!=='TimeoutError'||job.sendAttemptCount)throw e;
+          valid();runtime=await verifiedMemberBrowser(user,a);
+        }
+      }else runtime=await verifiedMemberBrowser(user,a);
       timer=setTimeout(()=>{void runtime.browser.close().catch(()=>{});},240000);
-      if(await identity(runtime.page)!==user.email.toLowerCase())throw fail('ACCOUNT_MISMATCH');valid();
+      valid();
       if(reportScope(job.scope)){
         if(edition!=='interior')throw fail('NOT_FOUND');
         stage='report';
@@ -204,7 +211,8 @@ function createService({root,edition,article,comment,question,launchOverride,sha
       const limit=job.maxAnswerChars || 200;
       update({status:'done',answer:[...answer].length<=limit?answer:[...answer].slice(0,limit-1).join('')+'…',completedAt:new Date().toISOString()});
     }catch(e){
-      const code=e.safeCode||(job.sendAttemptCount?'RESULT_UNCONFIRMED':'CONNECTION_FAILED');update({status:job.sendAttemptCount?'needs_review':'error',code,errorStage:stage,errorKind:e.name==='TimeoutError'?'TimeoutError':'Error',preparation:e.preparation});
+      const connectTimeout=reportScope(job.scope)&&stage==='connecting'&&e.name==='TimeoutError'&&!job.sendAttemptCount;
+      const code=e.safeCode||(job.sendAttemptCount?'RESULT_UNCONFIRMED':connectTimeout?'REPORT_CONNECT_TIMEOUT':'CONNECTION_FAILED');update({status:job.sendAttemptCount?'needs_review':'error',code,errorStage:stage,errorKind:e.name==='TimeoutError'?'TimeoutError':'Error',preparation:e.preparation});
       if(['AUTH_REQUIRED','ACCOUNT_MISMATCH'].includes(code)&&account(user)?.revision===job.revision)saveAccount(user,{...account(user),connected:false});
     }finally{clearTimeout(timer);await runtime?.browser.close().catch(()=>{});if(release)release();running.delete(runningKey(user,job.id));}
   }
@@ -217,8 +225,7 @@ function createService({root,edition,article,comment,question,launchOverride,sha
     const assertCurrent=()=>{if(!account(user)?.connected||account(user)?.revision!==a.revision)throw fail('ACCOUNT_CHANGED');};
     const release=acquire();let runtime;
     try{
-      runtime=await launchMember(user,a);
-      if(await identity(runtime.page)!==user.email.toLowerCase())throw fail('ACCOUNT_MISMATCH');
+      runtime=await verifiedMemberBrowser(user,a);
       assertCurrent();
       const tab=await runtime.context.newPage();
       const result=await require('./report-sso.cjs').openSource(tab,user.email,job,index,assertCurrent);
@@ -230,6 +237,13 @@ function createService({root,edition,article,comment,question,launchOverride,sha
     const runtime=await launch(state);
     try{await runtime.page.goto(URL_CHAT,{waitUntil:'domcontentloaded',timeout:60000});return runtime;}
     catch(e){await runtime.browser.close().catch(()=>{});throw e;}
+  }
+  async function verifiedMemberBrowser(user,a){
+    const runtime=await launchMember(user,a);
+    try{
+      if(await identity(runtime.page)!==user.email.toLowerCase())throw fail('ACCOUNT_MISMATCH');
+      return runtime;
+    }catch(e){await runtime.browser.close().catch(()=>{});throw e;}
   }
   function submit(user,itemId,commentId) {
     const r=requestFor(itemId,commentId),id=hash(edition+'|'+itemId+'|'+commentId+'|'+r.fingerprint),file=jobFile(user,id),old=read(file);

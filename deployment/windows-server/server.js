@@ -2919,7 +2919,12 @@ const server = http.createServer(async (request, response) => {
       port: PORT,
       time: new Date().toISOString(),
     };
-    sendJson(response, release ? 200 : 503, request.method === "HEAD" ? {} : body);
+    // A credential-free reachability check from the canonical HTTP UI. No job data in this route.
+    const probeOrigin = request.headers.origin;
+    const check = EDITION === 'interior' && request.method === 'HEAD' && copilotSecureRequest(request)
+      && ['http://ieweb01','http://ieweb01:8082'].includes(probeOrigin);
+    sendJson(response, release ? 200 : 503, request.method === "HEAD" ? {} : body,
+      check ? {'Access-Control-Allow-Origin': probeOrigin, Vary:'Origin'} : {});
     return;
   }
 

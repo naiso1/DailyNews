@@ -53,6 +53,10 @@ async function verifyEdition(edition){
     result={id:'1'.repeat(64),scope:'article',status:'done',answer:'対象は'+subject+'です。',sources:q.sources};
    }else{assert.deepEqual(q.sources.map(s=>s.id),edition==='exterior'?['eu1']:['jp1']);code='ACCOUNT_NOT_CONNECTED';}
   }else if(job.operation==='accountStatus')result={connected:false,email:job.user.email};
+  else if(job.operation==='reportSource'){
+    if(job.user.email!=='alice@example.com')code='NOT_FOUND';
+    else result='https://s3.amazonaws.com/prod-tgrag-app-document-bucket/ie-dev/iid-consultant/report.pdf?X-Amz-Signature=fixture#page=4';
+  }
   else if(job.operation==='begin'){const id=crypto.randomUUID();connections.set(id,job.user.email);result={id,status:'signing_in'};}
   else if(['frame','action','cancel'].includes(job.operation)){
    if(connections.get(job.args[0])!==job.user.email)code='NOT_FOUND';
@@ -66,10 +70,26 @@ async function verifyEdition(edition){
  try{
   let started=false;for(let n=0;n<80;n++){try{if((await fetch(base+'/health')).ok){started=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}assert.ok(started,serverErrors);
   assert.match(await (await fetch(base+'/dailynews_config.js')).text(),/"copilotIntranetHttpSignIn":true/);
+  for(const [site,protocol] of [['http://ieweb01','https'],['http://ieweb01:8082','https'],['http://ieweb01','http'],['http://elsewhere.invalid','https']]){
+    const head=await fetch(base+'/health',{method:'HEAD',headers:{Origin:site,'X-Forwarded-Proto':protocol}});
+    const allowed=edition==='interior'&&protocol==='https'&&site!=='http://elsewhere.invalid';
+    assert.equal(head.headers.get('access-control-allow-origin'),allowed?site:null);
+    assert.equal(head.headers.get('access-control-allow-credentials'),null);
+  }
   workerPromise=mockWorker();await new Promise(r=>setTimeout(r,100));
   let r=await fetch(api+'/copilot/connection',{method:'POST',headers:headers(),body:'{}'});assert.equal(r.status,401);
   async function register(email){const r=await fetch(api+'/auth/register',{method:'POST',headers:headers(),body:JSON.stringify({email,displayName:'Test',password:'local-fixture-only-123',clientId:crypto.randomUUID()})});assert.equal(r.status,201);return r.headers.get('set-cookie').split(';')[0];}
   const alice=await register('alice@example.com'),bob=await register('bob@example.com');
+  if(edition==='interior'){
+    const source=api+'/copilot/jobs/'+'1'.repeat(64)+'/report-sources/0';
+    const open=(cookie,proto)=>fetch(source,{redirect:'manual',headers:{...headers(cookie),'X-Forwarded-Proto':proto}});
+    assert.equal((await open(null,'https')).status,401);
+    assert.equal((await open(alice,'http')).status,426);
+    assert.equal((await open(bob,'https')).status,404);
+    const doc=await open(alice,'https');
+    assert.equal(doc.status,303);assert.equal(new URL(doc.headers.get('location')).hash,'#page=4');
+    assert.ok(doc.headers.get('cache-control').includes('no-store'));
+  }
   r=await fetch(api+'/copilot/questions',{method:'POST',headers:headers(alice),body:JSON.stringify({scope:'article',itemId:policyId,question:'何が変わりますか？'})});
   assert.equal(r.status,200);assert.equal((await r.json()).job.answer,'対象は'+subject+'です。');
   const {DatabaseSync}=require('node:sqlite');const fixtureDb=new DatabaseSync(path.join(root,'data/dailynews.sqlite'));

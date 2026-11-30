@@ -100,8 +100,9 @@ async function citation(page,marker){
   if(!match)throw fail('REPORT_SOURCE_UNAVAILABLE');
   return {label,ref:{marker,document:match[1],page:match[2]&&/\.pdf$/i.test(match[1])?Number(match[2]):null}};
 }
-async function savedAnswer(page,prompt,valid,sentAt){
+async function savedAnswer(page,prompt,valid,update,sentAt){
   const url=await conversationFor(page,prompt,sentAt);
+  valid();update({reportConversation:url,status:'checking'});
   await page.goto(url,{waitUntil:'domcontentloaded'});
   const saved=answerBox(page);
   await saved.waitFor({timeout:12000});
@@ -131,7 +132,7 @@ async function savedAnswer(page,prompt,valid,sentAt){
 }
 async function ask(page,email,prompt,valid,update,previousSentAt){
   await openVerified(page,email);
-  if(previousSentAt)return savedAnswer(page,prompt,valid,previousSentAt);
+  if(previousSentAt)return savedAnswer(page,prompt,valid,update,previousSentAt);
   const editor=page.locator('textarea:visible');
   if(await editor.count()!==1||await editor.inputValue()||await page.locator('.prose').count())throw fail('SEND_NOT_READY');
   await editor.fill(prompt);
@@ -150,9 +151,9 @@ async function ask(page,email,prompt,valid,update,previousSentAt){
     if(!/[\p{L}\p{N}]/u.test(text)||normalize(text)===normalize(prompt)||Date.now()-since<4500)continue;
     const markers=[...new Set(await box.locator('sup a:not(.cursor-not-allowed)').allTextContents())].map(x=>x.trim()).filter(x=>/^\[\d+\]$/.test(x));
     if(!markers.length&&Date.now()-since<14000)continue;
-    return savedAnswer(page,prompt,valid,sentAt);
+    return savedAnswer(page,prompt,valid,update,sentAt);
   }
-  return savedAnswer(page,prompt,valid,sentAt);
+  return savedAnswer(page,prompt,valid,update,sentAt);
 }
 function documentUrl(raw,ref){
   try{

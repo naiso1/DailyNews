@@ -45,13 +45,18 @@ worker opens the official company bot in the requesting member's verified work
 browser and checks the email displayed in the RAG account menu before sending.
 It stores the job under the member's connection revision. Questions about an
 article use the title and summary from the published catalog. The answer and
-document names are private. On the canonical HTTP site, each citation opens the
-member's official HTTPS RAG conversation with a text fragment for its original
-citation number. The member selects that number and the document in RAG.
-When DailyNews itself is open over HTTPS, the same-origin source route resolves
+document names are private. Citations in the answer and its source list share
+the same destination. The canonical HTTP site checks HTTPS reachability with a
+credential-free HEAD to the interior health endpoint. When the browser trusts
+the certificate, or DailyNews itself is open over HTTPS, the HTTPS source route resolves
 the citation again and redirects to the original document, with a page fragment
 for numbered PDF references. Signed URLs and document files
-are excluded from persistent storage. The RAG browser session closes after use.
+are excluded from persistent storage. Otherwise citations open the member's
+official HTTPS RAG conversation at the citation number, where the member can
+select the document. The RAG browser session closes after use. Status refreshes
+read a single member-owned job. Confirmed unsent failures support explicit
+retry. A timeout preparing the verified browser can be retried once before
+any attempt to send. A submitted job is only checked in the existing conversation.
 
 Deploy the interior edition and restart the idle `DailyNewsCopilotPersonal`
 worker after updating this integration. The worker uses the checkout's

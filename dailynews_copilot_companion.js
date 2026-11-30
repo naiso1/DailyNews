@@ -33,6 +33,18 @@
   if(typeof module==='object'&&module.exports){module.exports={validId,validJob,terminal,httpUrl,reportSourceUrl,composeQuestion,identity,canRepeat};return;}
   if(new URLSearchParams(location.search).get('copilot')==='classic'||window.dailyNewsCopilotCompanion)return;
   const config=window.DAILYNEWS_CONFIG||{},base=config.apiBase||'/api',path=config.basePath||'';
+  let citationOrigin=location.origin, checkedCitationTransport=false;
+  async function checkCitationTransport(){
+    if(checkedCitationTransport || !['http://ieweb01','http://ieweb01:8082'].includes(location.origin))return;
+    checkedCitationTransport=true;
+    try{
+      const response=await fetch('https://ieweb01/health',{method:'HEAD',mode:'cors',credentials:'omit',
+        cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4000)});
+      if(response.status!==200)return;
+      citationOrigin='https://ieweb01';
+      if(reports)render();
+    }catch{/* Keep the official conversation when this browser cannot establish trusted HTTPS. */}
+  }
   const image=path+'/page_images/copilot_companion_20261118.png';
   const errors={ACCOUNT_NOT_CONNECTED:'本人のCopilotが未接続です。「接続設定」を開いてください。',AUTH_REQUIRED:'Microsoftへの再接続が必要です。「接続設定」を開いてください。',ACCOUNT_MISMATCH:'DailyNewsとMicrosoftのアカウントが一致しません。本人の会社アカウントで接続してください。',ACCOUNT_CHANGED:'ログイン中のアカウントが変わりました。ページを再読み込みしてください。',WORKER_OFFLINE:'Copilot連携用のPCに接続できません。少し待って接続状態を確認してください。',BUSY:'別の質問・接続処理が実行中です。少し待ってからお試しください。',NETWORK_ERROR:'通信を確認できませんでした。質問の自動再送は行いません。',SERVER_UNAVAILABLE:'サーバーの応答を確認できませんでした。質問の自動再送は行いません。',NO_NEWS:'対象のニュースがまだありません。',NO_RELEVANT_NEWS:'この条件に合う記事がありません。対象か質問を変えてお試しください。',INVALID_REQUEST:'質問を1〜1000文字で入力してください。',FOLLOWUP_TOO_LONG:'前の回答と合わせて長くなっています。追加の質問を短くするか、「前の回答を参照」を解除してください。',NO_PRIOR_ANSWER:'前の回答を読み込んでからお試しください。',SEND_NOT_READY:'Copilotの入力画面を準備できませんでした。質問は未送信です。',NOT_FOUND:'対象の記事・質問が見つかりません。',RESULT_UNCONFIRMED:'送信済みの可能性があるため、自動再送を停止しています。',INTERRUPTED:'処理が中断されました。送信済みの場合は自動再送しません。'};
   let member='',epoch=0,records=[],draft='',scope='new',replyTo=null,previewItem=null,openingSource=null;
@@ -40,11 +52,11 @@
   const who=()=>window.dailyNewsAccount?.user;
   let reports=false;
   const isReport=scope=>scope==='report'||scope==='report-article';
-  Object.assign(errors,{REPORT_AUTH_REQUIRED:'技術報告書RAGにサインインできませんでした。本人の会社アカウントで対象BOTを利用できるか確認してください。',
+  Object.assign(errors,{CONNECTION_FAILED:'連携用ブラウザーの接続を完了できませんでした。',REPORT_CONNECT_TIMEOUT:'本人の会社アカウントへの接続準備がタイムアウトしました。',REPORT_AUTH_REQUIRED:'技術報告書RAGにサインインできませんでした。本人の会社アカウントで対象BOTを利用できるか確認してください。',
     REPORT_ACCOUNT_UNVERIFIED:'技術報告書RAGの利用者を照合できませんでした。質問は未送信です。'});
   const key=()=>`dailynews-copilot-companion:${config.id||'interior'}:${member}`;
   const same=stamp=>stamp===epoch&&member&&member===identity(who());
-  const errText=e=>errors[e?.code||e?.message]||'接続を確認できませんでした。「接続状態を確認」から確認してください。';
+  const errText=e=>errors[e?.code||e?.message]||'サーバーから処理結果を取得できませんでした。';
   const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
   const button=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;};
   const avatar=()=>{const img=el('img');img.src=image;img.alt='';return img;};
@@ -52,7 +64,7 @@
   function save(){if(!member)return;try{sessionStorage.setItem(key(),JSON.stringify({draft,scope,reports,reportArticle:reports?previewItem?.id:null,open:opened,scroll,records:records.slice(-20).map(r=>({id:r.job?.id||r.id,input:r.input,display:r.display,uncertain:r.uncertain,error:r.error})),replyTo}));}catch{}}
   // Answers are never stored in browser storage: restore only owner-checked job IDs.
   async function request(route,method='GET',body) {
-    let response,data;try{response=await fetch(base+route,{method,credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},...(body!==undefined?{body:JSON.stringify(body)}:{})});}catch{throw {code:'NETWORK_ERROR'};}
+    let response,data;try{response=await fetch(base+route,{method,credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},...(method==='GET'?{signal:AbortSignal.timeout(25000)}:{}),...(body!==undefined?{body:JSON.stringify(body)}:{})});}catch{throw {code:'NETWORK_ERROR'};}
     try{data=await response.json();}catch{throw {code:'SERVER_UNAVAILABLE'};}
     if(!response.ok)throw {code:data.error?.code||data.error||data.code||(response.status===401?'ACCOUNT_CHANGED':'SERVER_UNAVAILABLE')};return data;
   }
@@ -159,40 +171,71 @@
     if(card)window.setupNewsImageCarousel?.(card,item);
   }
   function sourceLink(source,label){const b=button(label||source.title||source.id,()=>showArticle(source,b),'dncp-source');b.title=source.title||source.id;b.setAttribute('aria-label','記事を開く：'+(source.title||source.id));return b;}
+  function reportLink(job,index,inline){
+    const ref=job.reportRefs[index];
+    const label=[ref.marker,ref.document,ref.page && `· PDF ${ref.page}ページ`].filter(Boolean).join(' ');
+    const href=reportSourceUrl(citationOrigin,base,job,index);
+    if(!href)return el(inline?'span':'small',inline?ref.marker:label);
+    const a=el('a',inline?ref.marker:label,inline?'dncp-report-marker':'dncp-report-source');
+    a.href=href;a.target='_blank';a.rel='noopener noreferrer';
+    if(inline){a.title=label;a.setAttribute('aria-label',label);}
+    return a;
+  }
+  function reportState(job){
+    if(job.status==='error'){
+      const message=errText({code:job.code});
+      return job.sendAttemptCount===0?message+' この質問は未送信です。':message;
+    }
+    return ({queued:'順番を待っています。',connecting:'本人の会社アカウントで接続しています。',sending:'質問を送信しています。',submitted:'送信済みです。技術報告書RAGの回答を待っています。',checking:'公式RAGの会話で回答と出典を確認しています。',needs_review:'送信済みの可能性があります。会話履歴から回答を確認できます。'})[job.status] || '技術報告書を確認しています。';
+  }
   function renderRecord(r){
     const fragment=document.createDocumentFragment(),question=el('div',undefined,'dncp-question');question.append(el('small','あなた'),el('p',r.display||r.job?.question||r.input?.question||'質問'));fragment.append(question);
     const report=isReport(r.job?.scope||r.input?.scope);
     const answer=el('div',undefined,'dncp-answer');answer.append(el('strong',report?'技術報告書RAG':'Copilot'));
     if(r.error){answer.append(el('p',r.error));if(r.uncertain)answer.append(el('small','同じ質問の自動再送は行いません。'));}
     const j=r.job;
+    if(r.readError)answer.append(el('p',r.readError));
+    if(!j&&report&&validJob(r.id))answer.append(button(r.checking?'確認中…':'この回答を更新',()=>void refreshRecord(r),'dncp-text-button'));
     if(j){
       const p=el('p',undefined,'dncp-answer-text');
       const value=j.status==='done'?j.answer:j.status==='needs_review'?'送信結果を確認できませんでした。重複を防ぐため自動再送を停止しています。':j.status==='error'?errText({code:j.code}):j.status==='queued'?'順番を待っています…':'本人のCopilotで回答を取得しています…';
       if(report){
-        p.textContent=!terminal(j)&&j.status!=='queued'?'技術報告書を確認しています…':value;
+        if(j.status==='done'){
+          const refs=new Map((j.reportRefs||[]).map((ref,i)=>[ref.marker,i]));
+          for(const part of String(j.answer||'').split(/(\[[1-9]\d*\])/g)){
+            p.append(refs.has(part)?reportLink(j,refs.get(part),true):document.createTextNode(part));
+          }
+        }else p.textContent=reportState(j);
         answer.append(p);
         const conversation = reportConversationUrl(j.reportConversation);
-        if (location.protocol === 'http:' && j.reportRefs?.length && conversation) {
-          answer.append(el('small','出典を押すと公式RAGの会話が開きます。回答内の同じ引用番号を押し、資料名を選んでください。'));
-        }
-        for (const [index, ref] of (j.reportRefs || []).entries()) {
-          const label = [ref.marker, ref.document, ref.page && `· PDF ${ref.page}ページ`].filter(Boolean).join(' ');
-          const href = reportSourceUrl(location.origin, base, j, index);
-          if (!href) {
-            answer.append(el('small',label));
-            continue;
-          }
-          const link = el('a', label, 'dncp-report-source');
-          link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
-          answer.append(link);
+        if(j.reportRefs?.length){
+          if(!citationOrigin.startsWith('https://')&&conversation)
+            answer.append(el('small','出典は公式RAGの会話で開きます。回答内の同じ引用番号を押し、資料名を選んでください。'));
+          j.reportRefs.forEach((_,index)=>answer.append(reportLink(j,index,false)));
+          void checkCitationTransport();
         }
         if(j.unresolvedReportRefs>0)answer.append(el('small','開けなかった引用は公式RAGの会話で確認できます。'));
         else if(j.status==='done'&&!j.reportRefs?.length)answer.append(el('small','この回答には出典の引用がありません。'));
         if(conversation){
           const link=el('a','公式RAGで会話を開く ↗');link.href=conversation;link.target='_blank';link.rel='noopener noreferrer';answer.append(link);
+        }else if(j.sendAttemptCount>0&&j.status!=='done'){
+          const link=el('a','公式RAGを開く ↗');
+          link.href='https://tg-knowledge-hub.toyoda-gosei.cloud/bot/01M6MJE9D9X51ZEYCTMZ2F069G';
+          link.target='_blank';link.rel='noopener noreferrer';answer.append(link);
         }
         if(j.status==='needs_review')answer.append(button('会話履歴から回答を確認',()=>void recoverReport(r),'dncp-text-button'));
-        if(!terminal(j)||r.error)answer.append(button('回答の状態を確認',()=>void refresh(),'dncp-text-button'));
+        if(j.status==='error'&&j.sendAttemptCount===0&&r.input){
+          const retry=button('未送信の質問をもう一度送る',()=>void retryUnsentReport(r),'dncp-followup');
+          retry.disabled=sending||records.some(x=>x.job&&!terminal(x.job));answer.append(retry);
+        }
+        if(!terminal(j)||r.readError){
+          const check=button(r.checking?'確認中…':'この回答を更新',()=>void refreshRecord(r),'dncp-text-button');
+          check.disabled=Boolean(r.checking);answer.append(check);
+        }
+        if(r.checking||r.checkedAt){
+          const feedback=el('small',r.checking?'最新の回答を確認しています…':r.checkedAt+' 確認');
+          feedback.setAttribute('role','status');answer.append(feedback);
+        }
         fragment.append(answer);return fragment;
       }
       for(const part of String(value||'').split(/(\[(?:(?:jp|us|eu|cn|in|paper)\d+|policy-[a-z0-9-]+)\])/g)){
@@ -216,10 +259,61 @@
       const examples=el('div',undefined,'dncp-examples');for(const [text,target] of [['今日のニュースで私に関係するニュースをピックアップして','new'],['今日のニュースの考察を教えて','new'],[`${config.id==='exterior'?'外装':'内装'}イルミに関するトレンドを教えて`,'all'],['なぜ車に乗ると酔うの？','general']])examples.append(button(text,()=>setDraft(text,target)));welcome.append(examples);transcript.append(welcome);
     }else for(const r of visible)transcript.append(renderRecord(r));
     transcript.scrollTop=scrollToEnd?transcript.scrollHeight:old;scroll=transcript.scrollTop;renderStatus();save();}
-  async function readJob(r,stamp){await verifyMember(stamp);const result=await request('/copilot/jobs/'+r.id);await verifyMember(stamp);if(!same(stamp))return;r.job=result.job;r.error='';}
-  function schedulePoll(){clearTimeout(pollTimer);if(records.some(r=>r.job&&!terminal(r.job)))pollTimer=setTimeout(()=>void poll(),2500);}
-  async function poll(){const stamp=epoch;try{for(const r of records.filter(r=>r.job&&!terminal(r.job))){await readJob(r,stamp);if(!same(stamp))return;}render();}catch(e){if(same(stamp)){notice=errText(e);renderStatus();}}finally{if(same(stamp)&&!notice)schedulePoll();}}
-  async function refresh(){const stamp=epoch;notice='';await checkAccount();if(!same(stamp))return;try{for(const r of records.filter(r=>validJob(r.id))){await readJob(r,stamp);if(!same(stamp))return;}render();schedulePoll();}catch(e){if(same(stamp)){notice=errText(e);renderStatus();}}}
+  function readJob(r,stamp){
+    if(r.loading)return r.loading;
+    r.loading=(async()=>{
+      try{
+        await verifyMember(stamp);
+        const {job}=await request('/copilot/jobs/'+r.id);
+        await verifyMember(stamp);
+        if(!same(stamp))return false;
+        r.job=job;r.error='';r.readError='';r.readCode='';return true;
+      }catch(e){
+        if(same(stamp)){
+          r.readCode=e.code||'NETWORK_ERROR';r.readError=errText(e);
+          if(e.code==='NOT_FOUND')r.job=null;
+        }
+        return false;
+      }finally{r.loading=null;}
+    })();
+    return r.loading;
+  }
+  const awaitingJob=r=>validJob(r.id)&&!terminal(r.job)&&r.readCode!=='NOT_FOUND';
+  function schedulePoll(){
+    clearTimeout(pollTimer);
+    const pending=records.filter(awaitingJob);
+    if(pending.length)pollTimer=setTimeout(()=>void poll(),pending.every(r=>r.readError)?10000:2500);
+  }
+  async function loadRecords(items,stamp){
+    for(const r of [...items].reverse()){
+      await readJob(r,stamp);if(!same(stamp))return;
+      render();
+    }
+    if(same(stamp))schedulePoll();
+  }
+  async function poll(){await loadRecords(records.filter(awaitingJob),epoch);}
+  async function refresh(){const stamp=epoch;notice='';await checkAccount();if(same(stamp))await loadRecords(records.filter(r=>validJob(r.id)),stamp);}
+  async function refreshRecord(r){
+    if(r.checking||!validJob(r.id))return;
+    const stamp=epoch;r.checking=true;render();
+    const ok=await readJob(r,stamp);
+    if(!same(stamp))return;
+    r.checking=false;r.checkedAt=ok?new Date().toLocaleTimeString('ja-JP'):'';
+    render();schedulePoll();
+  }
+  async function retryUnsentReport(r){
+    if(sending||!r.input||!isReport(r.input.scope)||!validJob(r.id))return;
+    const stamp=epoch;sending=true;render();
+    try{
+      // Re-read the owner-checked job before a deliberate retry, even after a lost response.
+      if(!await readJob(r,stamp)||!same(stamp)||r.job?.status!=='error'||r.job.sendAttemptCount!==0)return;
+      const {job}=await request('/copilot/questions','POST',r.input);
+      await verifyMember(stamp);
+      if(!same(stamp))return;
+      r.job=job;r.id=job.id;r.checkedAt='';r.readError='';
+    }catch(e){if(same(stamp))r.readError=errText(e);}
+    finally{if(same(stamp)){sending=false;render();schedulePoll();}}
+  }
   async function recoverReport(record){
     if(sending||!record.input||!same(epoch))return;
     const stamp=epoch;sending=true;renderStatus();
@@ -258,7 +352,7 @@
       else if(draft){reports=false;notice='参照記事を開き直してから質問してください。';draft='';input.value='';}
     }
     records=Array.isArray(saved.records)?saved.records.filter(r=>validJob(r.id)||r.uncertain).slice(-20):[];restoring=true;const savedScroll=scroll;render();if(opened)open();
-    try{await verifyMember(stamp);for(const r of records.filter(r=>validJob(r.id))){await readJob(r,stamp);if(!same(stamp))return;}}
+    try{await verifyMember(stamp);await loadRecords(records.filter(r=>validJob(r.id)),stamp);}
     catch(e){if(same(stamp))notice=errText(e);}finally{if(same(stamp)){restoring=false;replyTo=records.some(r=>r.job?.id===saved.replyTo&&r.job.status==='done')?saved.replyTo:null;render();transcript.scrollTop=savedScroll;scroll=savedScroll;save();schedulePoll();}}
   }
   window.dailyNewsCopilotCompanion={open,askArticle,refreshArticle};
