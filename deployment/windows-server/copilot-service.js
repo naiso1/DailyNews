@@ -4,7 +4,9 @@ const fs = require('node:fs'), path = require('node:path'), crypto = require('no
 const {spawn} = require('node:child_process');
 const {buildCommentPrompt,reportScope} = require('./copilot-context');
 const URL_CHAT = 'https://copilot.cloud.microsoft/chat/';
-const INPUT = '#m365-chat-editor-target-element';
+// The hydrated Copilot home composer keeps its accessible name but drops
+// the ID used on the initial chat screen. Exclude hidden transition elements.
+const INPUT = '#m365-chat-editor-target-element:visible, [contenteditable="true"][role="textbox"][aria-label="Copilot にメッセージしてください"]:visible';
 const hash = text => crypto.createHash('sha256').update(text).digest('hex');
 const fail = code => Object.assign(new Error(code), {safeCode:code});
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -193,8 +195,9 @@ function createService({root,edition,article,comment,question,launchOverride,sha
         const result=await require('./report-sso.cjs').ask(await runtime.context.newPage(),user.email,prompt,valid,update,job.sendAttemptCount?job.sentAt:null);
         valid();update({...result,status:'done',code:null,completedAt:new Date().toISOString()});return;
       }
+      stage='send_ready';
       if(safeConversation(runtime.page.url())||(await runtime.page.locator(INPUT).innerText()).trim()||await runtime.page.locator('[data-testid="markdown-reply"]').count())throw fail('NOT_A_FRESH_CONVERSATION');
-      stage='send_ready';const {send,attempt}=await preparePrompt(runtime.page,prompt);update({editorPrepareAttempts:attempt});
+      const {send,attempt}=await preparePrompt(runtime.page,prompt);update({editorPrepareAttempts:attempt});
       valid();stage='send_click';
       update({status:'sending',sendAttemptCount:1,sentAt:new Date().toISOString()});
       await send.click({timeout:20000});stage='answer';update({status:'submitted'});
@@ -213,7 +216,7 @@ function createService({root,edition,article,comment,question,launchOverride,sha
     }catch(e){
       const connectTimeout=stage==='connecting'&&e.name==='TimeoutError'&&!job.sendAttemptCount;
       const timeoutCode=reportScope(job.scope)?'REPORT_CONNECT_TIMEOUT':'COPILOT_CONNECT_TIMEOUT';
-      const code=e.safeCode||(job.sendAttemptCount?'RESULT_UNCONFIRMED':connectTimeout?timeoutCode:'CONNECTION_FAILED');update({status:job.sendAttemptCount?'needs_review':'error',code,errorStage:stage,errorKind:e.name==='TimeoutError'?'TimeoutError':'Error',preparation:e.preparation});
+      const code=e.safeCode||(job.sendAttemptCount?'RESULT_UNCONFIRMED':stage==='send_ready'?'SEND_NOT_READY':connectTimeout?timeoutCode:'CONNECTION_FAILED');update({status:job.sendAttemptCount?'needs_review':'error',code,errorStage:stage,errorKind:e.name==='TimeoutError'?'TimeoutError':'Error',preparation:e.preparation});
       if(['AUTH_REQUIRED','ACCOUNT_MISMATCH'].includes(code)&&account(user)?.revision===job.revision)saveAccount(user,{...account(user),connected:false});
     }finally{clearTimeout(timer);await runtime?.browser.close().catch(()=>{});if(release)release();running.delete(runningKey(user,job.id));}
   }

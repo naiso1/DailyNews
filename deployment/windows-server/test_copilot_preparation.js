@@ -6,7 +6,13 @@ async function main(){
  let focused=false,overlay=true,pointerAway=false;
  const input={boundingBox:async()=>({x:200,y:200,width:500,height:50}),click:async()=>{assert.equal(overlay,false);focused=true;},innerText:async()=>value};
  const page={url:()=> 'https://copilot.cloud.microsoft/chat/',waitForTimeout:async()=>{},
-  locator:s=>s.includes('markdown')?{count:async()=>0}:input,
+  locator:s=>{
+    if(s.includes('markdown'))return {count:async()=>0};
+    // After sign-in, the home composer has an accessible name but no legacy ID.
+    assert.ok(s.includes('[contenteditable="true"][role="textbox"][aria-label="Copilot にメッセージしてください"]:visible'));
+    assert.ok(s.includes('#m365-chat-editor-target-element:visible'));
+    return input;
+  },
   mouse:{move:async()=>{pointerAway=true;}},
   keyboard:{press:async key=>{if(key==='Escape'){assert.ok(pointerAway);overlay=false;}else{assert.equal(key,'Control+A');assert.ok(focused);}},insertText:async text=>{fills++;value=fills===1?'':text+'\u200b\u200c';}},
   getByRole:()=>({click:async options=>{if(options?.trial)trials++;else clicks++;}})};
