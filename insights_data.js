@@ -27,6 +27,7 @@ window.DAILY_INSIGHTS = [
             ],
             eu: [
                 { id: 2297, img: "images/copilot_interior_2297_8038ea1eb7d29f4d.png", title: "インパネ用着脱式パドル操作ガイド枠", desc: "ステアリングホイールの後ろに4つのモード選択用のパドルがある。開発案として、パドル基部の周囲に誤接触防止用の着脱式ガイド枠を設ける。運転中の無意識な手の動きによる意図しないモード切替を防ぐことを狙う。枠付きと無しの試作品で、模擬操作時の誤トリガー発生率を比較する。 [eu2143]", imagePrompt: "", sourceNewsIds: ["eu2143"], imageProvider: "copilot", imageModel: "" },
+                { id: 2298, img: "images/exabase_interior_2298_51cccfa098a814aa.png", title: "風向きを指先で合わせる十字つまみ", desc: "BMW i3の試乗記事では、エアコン吹き出し口の操作のしづらさが弱点として挙げられた。開発案として、上下・左右の風向きを片手で変えられる十字形のつまみを吹き出し口に設け、正面の位置では指にクリック感が伝わる試作品を作る。指先で操作する向きと正面の位置が分かり、好みの方向に風を合わせる際に手元を見る時間を減らすことを狙う。平らなつまみとの比較試験で、指定した向きに合わせるまでの時間、手元を見た時間、実際の風向きのずれを測る。 [eu2140]", imagePrompt: "", sourceNewsIds: ["eu2140"], imageProvider: "exabase", imageModel: "GPT-image" },
             ],
         }
     },
