@@ -156,5 +156,22 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "2025年初頭にトランプ大統領が導入した自動車関税の影響で、Nissanは米国市場から最廉価車種Versaを撤退させた。この通商措置が安価なSUVや乗用車の販売計画に複雑さを生じさせている。",
       "title": "米国の自動車関税導入により低価格車種の市場撤退が進行"
     }
+  ],
+  "2026-12-01": [
+    {
+      "id": "policy-ext-2026-12-01-1",
+      "img": "https://www.am-online.com/images/resize/1/root/eu-flag-european-union-copyright-free-christian-lue-8yw6tsb8tnc-unsplash.jpg?w=1200",
+      "links": [
+        [
+          "www.am-online.com",
+          "https://www.am-online.com/news/eu-carmakers-warn-of-15bn-tariff-bill-on-uk-bound-vehicles"
+        ]
+      ],
+      "question": "TGの外装部品や車体構造材のサプライチェーンにおいて、このバッテリー調達規則の影響を受ける素材や供給先は存在するか？",
+      "region": "EU/UK",
+      "stage": "施行・適用予定",
+      "summary": "ACEAは、より厳格なバッテリー調達ルールが2027年にEUから英国向けの電動化車両輸出コストに15億ユーロの追加負担をもたらすと警告している。これは通商・現地調達の公的措置に関連する事項である。",
+      "title": "EU-UK間電動車輸出におけるバッテリー調達規則によるコスト増警告"
+    }
   ]
 };
