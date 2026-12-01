@@ -177,13 +177,13 @@ function createService({root,edition,article,comment,question,launchOverride,sha
       while(!release){valid();try{release=acquire();}catch(e){if(e.safeCode!=='BUSY'||Date.now()>waitUntil)throw e;await pause(2000);}}
       valid();const a=account(user);if(!a?.connected)throw fail('AUTH_REQUIRED');
       update({status:'connecting'});
-      if(reportScope(job.scope)){
-        try{runtime=await verifiedMemberBrowser(user,a);}
-        catch(e){
-          if(e.name!=='TimeoutError'||job.sendAttemptCount)throw e;
-          valid();runtime=await verifiedMemberBrowser(user,a);
-        }
-      }else runtime=await verifiedMemberBrowser(user,a);
+      try{runtime=await verifiedMemberBrowser(user,a);}
+      catch(e){
+        // A fresh browser may recover a slow sign-in or profile menu. This block
+        // runs before prompt preparation and must never repeat a Send click.
+        if(e.name!=='TimeoutError'||job.sendAttemptCount)throw e;
+        valid();runtime=await verifiedMemberBrowser(user,a);
+      }
       timer=setTimeout(()=>{void runtime.browser.close().catch(()=>{});},240000);
       valid();
       if(reportScope(job.scope)){
@@ -211,8 +211,9 @@ function createService({root,edition,article,comment,question,launchOverride,sha
       const limit=job.maxAnswerChars || 200;
       update({status:'done',answer:[...answer].length<=limit?answer:[...answer].slice(0,limit-1).join('')+'…',completedAt:new Date().toISOString()});
     }catch(e){
-      const connectTimeout=reportScope(job.scope)&&stage==='connecting'&&e.name==='TimeoutError'&&!job.sendAttemptCount;
-      const code=e.safeCode||(job.sendAttemptCount?'RESULT_UNCONFIRMED':connectTimeout?'REPORT_CONNECT_TIMEOUT':'CONNECTION_FAILED');update({status:job.sendAttemptCount?'needs_review':'error',code,errorStage:stage,errorKind:e.name==='TimeoutError'?'TimeoutError':'Error',preparation:e.preparation});
+      const connectTimeout=stage==='connecting'&&e.name==='TimeoutError'&&!job.sendAttemptCount;
+      const timeoutCode=reportScope(job.scope)?'REPORT_CONNECT_TIMEOUT':'COPILOT_CONNECT_TIMEOUT';
+      const code=e.safeCode||(job.sendAttemptCount?'RESULT_UNCONFIRMED':connectTimeout?timeoutCode:'CONNECTION_FAILED');update({status:job.sendAttemptCount?'needs_review':'error',code,errorStage:stage,errorKind:e.name==='TimeoutError'?'TimeoutError':'Error',preparation:e.preparation});
       if(['AUTH_REQUIRED','ACCOUNT_MISMATCH'].includes(code)&&account(user)?.revision===job.revision)saveAccount(user,{...account(user),connected:false});
     }finally{clearTimeout(timer);await runtime?.browser.close().catch(()=>{});if(release)release();running.delete(runningKey(user,job.id));}
   }

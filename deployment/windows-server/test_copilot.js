@@ -15,17 +15,33 @@ async function main(){
  const member=path.join(root,'private/accounts',hash(alice.email));fs.mkdirSync(member,{recursive:true});
  fs.writeFileSync(path.join(member,'account.json'),JSON.stringify({email:alice.email,revision:'abcdef01',connected:true}));fs.writeFileSync(path.join(member,'abcdef01.bin'),await dpapi(Buffer.from('{"cookies":[],"origins":[]}'),true));
  const catalog={range:{start:'2026-11-17',end:'2026-11-17'},rows:[{id:'jp1',date:'2026-11-17',title:'内装照明',desc:'イルミの要約',url:'https://example.com/article',tags:['イルミ']}]};
- const svc=createService({root:path.join(root,'private'),edition:'interior',article:id=>id==='jp1'?{title:'test',desc:'summary',url:'https://example.com/article'}:null,comment:(id,c)=>id==='jp1'&&c===7?{comment_text:'仕様は？'}:null,question:q=>buildQuestion(q,catalog),launchOverride:mock});
+ let connectionTimeouts=0, browserStarts=0;
+ const svc=createService({root:path.join(root,'private'),edition:'interior',article:id=>id==='jp1'?{title:'test',desc:'summary',url:'https://example.com/article'}:null,comment:(id,c)=>id==='jp1'&&c===7?{comment_text:'仕様は？'}:null,question:q=>buildQuestion(q,catalog),launchOverride:async()=>{
+   browserStarts++;
+   const runtime=await mock();
+   if(connectionTimeouts>0){
+     connectionTimeouts--;
+     runtime.page.goto=async()=>{throw Object.assign(new Error('slow navigation'),{name:'TimeoutError'});};
+   }
+   return runtime;
+ }});
  assert.equal(svc.accountStatus(bob).connected,false);assert.throws(()=>svc.submit(bob,'jp1',7),{safeCode:'ACCOUNT_NOT_CONNECTED'});
  const first=svc.submit(alice,'jp1',7),duplicate=svc.submit(alice,'jp1',7);assert.equal(duplicate.id,first.id);
  assert.throws(()=>svc.getJob(bob,first.id),{safeCode:'NOT_FOUND'});assert.throws(()=>svc.submit(alice,'https://bad',7),{safeCode:'INVALID_REQUEST'});
  let j;for(let n=0;n<45;n++){await new Promise(r=>setTimeout(r,300));j=svc.getJob(alice,first.id);if(j.status==='done')break;}
  assert.equal(j.status,'done');assert.equal(sends,1);assert.ok(j.answer.length<=200);assert.equal(svc.submit(alice,'jp1',7).sendAttemptCount,1);
  const question={scope:'new',question:'今日のニュースで私に関係するニュースをピックアップして'};
+ connectionTimeouts=2;
+ const timedOut=svc.submitQuestion(alice,question);
+ for(let n=0;n<45;n++){await new Promise(r=>setTimeout(r,300));j=svc.getJob(alice,timedOut.id);if(j.status==='error')break;}
+ assert.equal(j.code,'COPILOT_CONNECT_TIMEOUT');assert.equal(j.sendAttemptCount,0);assert.equal(sends,1);
+ assert.equal(browserStarts,3);assert.equal(svc.accountStatus(alice).connected,true);
+ connectionTimeouts=1;
  const query=svc.submitQuestion(alice,question);assert.equal(svc.submitQuestion(alice,question).id,query.id);
+ assert.equal(query.id,timedOut.id);
  assert.throws(()=>svc.getJob(bob,query.id),{safeCode:'NOT_FOUND'});
  for(let n=0;n<45;n++){await new Promise(r=>setTimeout(r,300));j=svc.getJob(alice,query.id);if(j.status==='done')break;}
- assert.equal(j.status,'done');assert.equal(sends,2);assert.equal(j.sources[0].id,'jp1');assert.equal(j.context.used,1);
+ assert.equal(j.status,'done');assert.equal(sends,2);assert.equal(browserStarts,5);assert.equal(j.sources[0].id,'jp1');assert.equal(j.context.used,1);
  assert.equal(svc.submitQuestion(alice,question).sendAttemptCount,1);
  // Simulate an unknown result persisted before a restart. Ordinary submits do
  // not resend it; an explicit retry archives it and deduplicates its token.

@@ -52,7 +52,7 @@
   const who=()=>window.dailyNewsAccount?.user;
   let reports=false;
   const isReport=scope=>scope==='report'||scope==='report-article';
-  Object.assign(errors,{CONNECTION_FAILED:'連携用ブラウザーの接続を完了できませんでした。',REPORT_CONNECT_TIMEOUT:'本人の会社アカウントへの接続準備がタイムアウトしました。',REPORT_AUTH_REQUIRED:'技術報告書RAGにサインインできませんでした。本人の会社アカウントで対象BOTを利用できるか確認してください。',
+  Object.assign(errors,{CONNECTION_FAILED:'連携用ブラウザーの接続を完了できませんでした。',COPILOT_CONNECT_TIMEOUT:'Copilotの接続準備に時間がかかり、質問を開始できませんでした。',REPORT_CONNECT_TIMEOUT:'本人の会社アカウントへの接続準備がタイムアウトしました。',REPORT_AUTH_REQUIRED:'技術報告書RAGにサインインできませんでした。本人の会社アカウントで対象BOTを利用できるか確認してください。',
     REPORT_ACCOUNT_UNVERIFIED:'技術報告書RAGの利用者を照合できませんでした。質問は未送信です。'});
   const key=()=>`dailynews-copilot-companion:${config.id||'interior'}:${member}`;
   const same=stamp=>stamp===epoch&&member&&member===identity(who());
@@ -122,7 +122,7 @@
     input.setAttribute('aria-label',reports?'技術報告書RAGへの質問':'Copilotへの質問');
     input.placeholder=reports?'技術報告書をもとに聞きたいこと…':'気になることを聞いてみる…';
     contextRow.hidden=reports;
-    connection.textContent=!member?'DailyNewsへのログインが必要です':account?.connected?`${who()?.displayName||who()?.name||'本人'}のCopilotに接続済み · 自分だけに表示`:'接続を確認してください';
+    connection.textContent=!member?'DailyNewsへのログインが必要です':account?.connected?`${who()?.displayName||who()?.name||'本人'}のCopilotを使用`:'接続を確認してください';
     status.textContent=notice;status.hidden=!notice;
     articleContext.hidden=(!reports&&scope!=='article')||!previewItem;
     if(reports)connection.textContent=account?.connected?'本人の会社アカウントで技術報告書RAGに質問します':'利用には本人のCopilot接続が必要です';
@@ -181,12 +181,20 @@
     if(inline){a.title=label;a.setAttribute('aria-label',label);}
     return a;
   }
+  function jobError(job){
+    const message=errText({code:job.code});
+    return job.sendAttemptCount===0&&!['SEND_NOT_READY','REPORT_ACCOUNT_UNVERIFIED'].includes(job.code)
+      ?message+' この質問は未送信です。':message;
+  }
   function reportState(job){
-    if(job.status==='error'){
-      const message=errText({code:job.code});
-      return job.sendAttemptCount===0?message+' この質問は未送信です。':message;
-    }
+    if(job.status==='error')return jobError(job);
     return ({queued:'順番を待っています。',connecting:'本人の会社アカウントで接続しています。',sending:'質問を送信しています。',submitted:'送信済みです。技術報告書RAGの回答を待っています。',checking:'公式RAGの会話で回答と出典を確認しています。',needs_review:'送信済みの可能性があります。会話履歴から回答を確認できます。'})[job.status] || '技術報告書を確認しています。';
+  }
+  function addUnsentRetry(answer,r){
+    if(r.job?.status!=='error'||r.job.sendAttemptCount!==0||!r.input)return;
+    const retry=button('未送信の質問をもう一度送る',()=>void retryUnsent(r),'dncp-followup');
+    retry.disabled=sending||restoring||records.some(x=>x.job&&!terminal(x.job));
+    answer.append(retry);
   }
   function renderRecord(r){
     const fragment=document.createDocumentFragment(),question=el('div',undefined,'dncp-question');question.append(el('small','あなた'),el('p',r.display||r.job?.question||r.input?.question||'質問'));fragment.append(question);
@@ -198,7 +206,7 @@
     if(!j&&report&&validJob(r.id))answer.append(button(r.checking?'確認中…':'この回答を更新',()=>void refreshRecord(r),'dncp-text-button'));
     if(j){
       const p=el('p',undefined,'dncp-answer-text');
-      const value=j.status==='done'?j.answer:j.status==='needs_review'?'送信結果を確認できませんでした。重複を防ぐため自動再送を停止しています。':j.status==='error'?errText({code:j.code}):j.status==='queued'?'順番を待っています…':'本人のCopilotで回答を取得しています…';
+      const value=j.status==='done'?j.answer:j.status==='needs_review'?'送信結果を確認できませんでした。重複を防ぐため自動再送を停止しています。':j.status==='error'?jobError(j):j.status==='queued'?'順番を待っています…':'本人のCopilotで回答を取得しています…';
       if(report){
         if(j.status==='done'){
           const refs=new Map((j.reportRefs||[]).map((ref,i)=>[ref.marker,i]));
@@ -224,10 +232,7 @@
           link.target='_blank';link.rel='noopener noreferrer';answer.append(link);
         }
         if(j.status==='needs_review')answer.append(button('会話履歴から回答を確認',()=>void recoverReport(r),'dncp-text-button'));
-        if(j.status==='error'&&j.sendAttemptCount===0&&r.input){
-          const retry=button('未送信の質問をもう一度送る',()=>void retryUnsentReport(r),'dncp-followup');
-          retry.disabled=sending||records.some(x=>x.job&&!terminal(x.job));answer.append(retry);
-        }
+        addUnsentRetry(answer,r);
         if(!terminal(j)||r.readError){
           const check=button(r.checking?'確認中…':'この回答を更新',()=>void refreshRecord(r),'dncp-text-button');
           check.disabled=Boolean(r.checking);answer.append(check);
@@ -242,6 +247,7 @@
         const s=j.sources?.find(s=>validId(s.id)&&`[${s.id}]`===part);
         if(s)p.append(sourceLink(s,(s.title||s.id).slice(0,28)+((s.title||'').length>28?'…':'')));else p.append(document.createTextNode(part));
       }answer.append(p);
+      addUnsentRetry(answer,r);
       if(j.context){const c=j.context;answer.append(el('small',c.scope==='general'?'一般的な質問 · 掲載記事の指定なし':`${c.scope==='new'?'本日のNEW':c.scope==='all'?'掲載ニュース全体':'この記事'} ${c.total}件から${c.used}件の掲載要約を参照（${c.dateFrom||'日付不明'}〜${c.dateTo||'日付不明'}）`));}
       if(j.sources?.length){const candidates=el('details'),summary=el('summary',`参照候補 ${j.sources.length}件`),links=el('div',undefined,'dncp-source-list');for(const s of j.sources)if(validId(s.id))links.append(sourceLink(s));candidates.append(summary,links);answer.append(candidates);}
       const conversation=httpUrl(j.conversationUrl,true);if(conversation){const a=el('a','Copilotで会話を開く ↗');a.href=conversation;a.target='_blank';a.rel='noopener noreferrer';answer.append(a);}
@@ -301,8 +307,8 @@
     r.checking=false;r.checkedAt=ok?new Date().toLocaleTimeString('ja-JP'):'';
     render();schedulePoll();
   }
-  async function retryUnsentReport(r){
-    if(sending||!r.input||!isReport(r.input.scope)||!validJob(r.id))return;
+  async function retryUnsent(r){
+    if(sending||restoring||!r.input||!validJob(r.id)||records.some(x=>x.job&&!terminal(x.job)))return;
     const stamp=epoch;sending=true;render();
     try{
       // Re-read the owner-checked job before a deliberate retry, even after a lost response.
