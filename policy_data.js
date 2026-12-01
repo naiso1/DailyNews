@@ -167,5 +167,22 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "欧州議会の3つの委員会がいわゆる内燃機関禁止の緩和に賛成票を投じており、議会全体での決定は12月に予定されている。この規制変更は2035年の電気自動車販売に影響を与える可能性がある。",
       "title": "欧州議会、内燃機関禁止緩和に向けた委員会採決進む"
     }
+  ],
+  "2026-12-01": [
+    {
+      "id": "policy-2026-12-01-1",
+      "img": "https://www.am-online.com/images/resize/1/root/eu-flag-european-union-copyright-free-christian-lue-8yw6tsb8tnc-unsplash.jpg?w=1200",
+      "links": [
+        [
+          "www.am-online.com",
+          "https://www.am-online.com/news/eu-carmakers-warn-of-15bn-tariff-bill-on-uk-bound-vehicles"
+        ]
+      ],
+      "question": "対象となる「tighter battery sourcing rules」は既に採択された規制か、それとも交渉中の案か？",
+      "region": "EU/UK",
+      "stage": "報道段階",
+      "summary": "ACEAは、バッテリー調達ルールの厳格化により、2027年にEUから英国への電動車両輸出コストに15億ユーロの追加負担が生じる可能性があると警告している。これは報道段階の情報であり、具体的な法令名や施行日は記載されていない。",
+      "title": "EU-UK間電動車輸出におけるバッテリー調達規則強化の費用影響警告"
+    }
   ]
 };
