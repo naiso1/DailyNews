@@ -184,5 +184,52 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "ACEAは、バッテリー調達ルールの厳格化により、2027年にEUから英国への電動車両輸出コストに15億ユーロの追加負担が生じる可能性があると警告している。これは報道段階の情報であり、具体的な法令名や施行日は記載されていない。",
       "title": "EU-UK間電動車輸出におけるバッテリー調達規則強化の費用影響警告"
     }
+  ],
+  "2026-12-02": [
+    {
+      "id": "policy-2026-12-02-1",
+      "img": "https://asianews.network/wp-content/uploads/2026/12/6b0e1d90e4b03ebf7464b385.jpg",
+      "links": [
+        [
+          "asianews.network",
+          "https://asianews.network/eu-import-quotas-seen-hastening-chinese-car-production-in-europe-experts/"
+        ]
+      ],
+      "question": "対象となるハイブリッド車のHSコードや原産地要件がTGの調達先・生産拠点にどう影響するか",
+      "region": "EU",
+      "stage": "施行・適用中",
+      "summary": "欧州委員会は先週、従来式・プラグイン・マイルドハイブリッドを含むハイブリッド乗用車に対し、200日間の輸入割当（quota）を課す暫定的なセーフガード措置を発表した。専門家はこれが欧州での中国製車両生産を加速させる可能性があると指摘している。",
+      "title": "欧州委、ハイブリッド車輸入に200日間の割当制を暫定導入"
+    },
+    {
+      "id": "policy-2026-12-02-2",
+      "img": "https://s.yimg.com/lo/mysterio/api/26f018452b7b9a644704dea58298b23f088601746f193229dff865331bf848e2/lightyear_networkapi/resizefill_w1200;quality_80;format_webp/https://media.zenfs.com/en/reuters.com/e2c346abccc779feee95872b58d258f8.jpg_up.jpg",
+      "links": [
+        [
+          "uk.finance.yahoo.com",
+          "https://uk.finance.yahoo.com/news/renault-fears-30-r5-r4-102312709.html"
+        ]
+      ],
+      "question": "「Made in Europe」要件の最終定義で、TGの欧州内サプライチェーンや部材調達条件がどう変わるか",
+      "region": "EU",
+      "stage": "検討・審議中",
+      "summary": "ルノーグループは水曜日、EUが中国からの安価な輸入から現地メーカーを守る計画により、ブロック内で生産される一部のベストセラーEVが除外されるとして、「Made in Europe」スキーム内の柔軟性を求めた。これは通商政策の適用範囲に関する業界からの要請段階である。",
+      "title": "ルノー、EU「Made in Europe」スキームの柔軟化を要請"
+    },
+    {
+      "id": "policy-2026-12-02-3",
+      "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261202-00010009-carv-000-1-view.jpg",
+      "links": [
+        [
+          "news.yahoo.co.jp",
+          "https://news.yahoo.co.jp/articles/24dddb0ce9922050c5b723a0769ab86ff0489a51"
+        ]
+      ],
+      "question": "2027年の補助金減額や制度変更で、TGのEV/PHEVモデルの販売条件や価格戦略がどう影響を受けるか",
+      "region": "日本",
+      "stage": "施行・適用中",
+      "summary": "2026年11月20日、クリーンエネルギー自動車導入促進補助金（CEV）が予算上限に達し、新規の申請受付を終了するとの発表があった。ただし制度自体は廃止されず、年明けを目途に補正予算が組まれる可能性も示唆されている。",
+      "title": "日本CEV補助金、予算上限到達で新規申請受付終了へ"
+    }
   ]
 };
