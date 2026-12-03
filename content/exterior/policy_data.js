@@ -173,5 +173,51 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "ACEAは、より厳格なバッテリー調達ルールが2027年にEUから英国向けの電動化車両輸出コストに15億ユーロの追加負担をもたらすと警告している。これは通商・現地調達の公的措置に関連する事項である。",
       "title": "EU-UK間電動車輸出におけるバッテリー調達規則によるコスト増警告"
     }
+  ],
+  "2026-12-03": [
+    {
+      "id": "policy-ext-2026-12-03-1",
+      "img": "https://cdn-fastly.thetruthaboutcars.com/syndication-media/2026/12/02/13511/u-s-plots-legislation-banning-sale-of-chinese-vehicles.jpg",
+      "links": [
+        [
+          "www.thetruthaboutcars.com",
+          "https://www.thetruthaboutcars.com/cars/news-blog/u-s-plots-legislation-banning-sale-of-chinese-vehicles-45137299"
+        ]
+      ],
+      "question": "TGの外装部品（灯火・バンパー等）サプライチェーンにおいて、中国製部品の使用や調達先が本法案の適用範囲に抵触するリスクがあるか",
+      "region": "米国",
+      "stage": "検討・審議中",
+      "summary": "米議会では今月後半にConnected Vehicle Security Actが投票される見込みです。同法案は敵対国由来の技術が自動車に搭載されることを禁止する枠組みとして位置づけられています。",
+      "title": "Connected Vehicle Security Actによる中国製車両販売禁止法案の審議予定"
+    },
+    {
+      "id": "policy-ext-2026-12-03-2",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-us/autos/general/trump-s-threat-to-double-canadian-auto-tariffs-to-50-from-january-1-has-ottawa-scrambling-we-have-to-take-seriously-everything/ar-AA2iLAnF"
+        ]
+      ],
+      "question": "TGのカナダ拠点からの外装部品（樹脂・塗装品等）調達コストが関税変更により変動する場合の代替供給先評価基準",
+      "region": "北米（カナダ・米国）",
+      "stage": "報道段階",
+      "summary": "トランプ大統領が2027年1月1日からカナダ向け自動車部品の関税を50%に倍増させる可能性を示唆しています。オタワ政府はこれを真摯に受け止め、ワシントンとの貿易合意形成を模索しています。",
+      "title": "カナダ製自動車部品への関税引き上げ脅威と貿易交渉の動向"
+    },
+    {
+      "id": "policy-ext-2026-12-03-3",
+      "img": "https://hips.hearstapps.com/hmg-prod/images/2019-bmw-x7-1550161348.jpg",
+      "links": [
+        [
+          "www.caranddriver.com",
+          "https://www.caranddriver.com/news/a74591521/bmw-x7-roof-rail-tarrif-fine/"
+        ]
+      ],
+      "question": "TGの外装部品（特に樹脂製フレーム類）における原産地証明書の管理プロセスと、サプライヤーへの監査要件",
+      "region": "米国",
+      "stage": "施行・適用中",
+      "summary": "米司法省は、X7のルーフレールが中国製であることを隠して関税を回避したとしてBMWに2,370万ドルの罰金を科しました。これは原産地表示の虚偽申告に対する公的措置です。",
+      "title": "中国製ルーフレールをメキシコ産と偽装したBMWへの罰金課徴"
+    }
   ]
 };
