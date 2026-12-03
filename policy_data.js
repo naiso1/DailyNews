@@ -231,5 +231,22 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "2026年11月20日、クリーンエネルギー自動車導入促進補助金（CEV）が予算上限に達し、新規の申請受付を終了するとの発表があった。ただし制度自体は廃止されず、年明けを目途に補正予算が組まれる可能性も示唆されている。",
       "title": "日本CEV補助金、予算上限到達で新規申請受付終了へ"
     }
+  ],
+  "2026-12-03": [
+    {
+      "id": "policy-2026-12-03-1",
+      "img": "https://cdn.motor1.com/images/mgl/BXy3E6/s3/renault-5-e-tech.jpg",
+      "links": [
+        [
+          "insideevs.com",
+          "https://insideevs.com/news/817667/eu-made-evs-new-rules/"
+        ]
+      ],
+      "question": "内装部品（TG）の調達先や原産地証明が、この補助金要件においてどのように評価されるか",
+      "region": "EU",
+      "stage": "検討・審議中",
+      "summary": "EUでは、補助金対象となる車両の判定において、組み立て場所だけでなく部品の来源も重要視する規則が提案されている。これにより、フランスで生産されたRenault 5 EVであっても「欧州製」として認められない可能性がある。",
+      "title": "EU補助金規則案における部品原産地要件の導入検討"
+    }
   ]
 };
