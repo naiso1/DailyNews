@@ -1,4 +1,4 @@
-window.NEWS_UPDATED_AT = "2026-12-04 01:34";
+window.NEWS_UPDATED_AT = "2026-12-07 01:56";
 
 window.LOADED_NEWS_DATA = [
 
@@ -268426,6 +268426,788 @@ window.LOADED_NEWS_DATA = [
     
         country: "in",
         img: "https://bl-i.thgim.com/public/incoming/mmg3tp/article71772425.ece/alternates/LANDSCAPE_1200/PTI12_02_2026_000274B.jpg",
+        note: ""
+    },
+    // 2026-12-04 (google検索からExcel sheet2_llm_targets)
+    {
+        id: "jp2407",
+        title: "ワールド、ハイエース用マルチカップホルダーを発売",
+        desc: "ワールドはトヨタ「ハイエース」用のフロントマルチカップホルダーを発売した。純正トレイに両面テープで貼るだけで装着でき、シボ仕上げレザーや黒木目柄など内装素材の選択肢が用意されている。",
+        url: "https://news.yahoo.co.jp/articles/b6d36abbef35ad3efc6a6a8608784970a6c8348d",
+        source: "Auto Messe Web",
+        date: "2026-12-04",
+        tags: ["新素材"],
+    
+        sourceExcerpt: "US＆ハイエースカスタムの老舗ブランドであるワールドから、トヨタ「ハイエース」専用のフロントマルチカップホルダーが発売された。",
+        interiorScore: 90,
+        interiorReason: "The article details a specific aftermarket interior accessory (multi-cup holder)",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261205-00010002-amweb-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2408",
+        title: "FOURING、真空二重構造の増設カップホルダーをCAMPFIREで公開",
+        desc: "韓国FOURINGの増設カップホルダーは、真空二重構造で結露と温度変化を抑える設計を採用している。アーム引き出しで追加収納が可能で、切り替えればスマホや駐車券を置ける小物スペースにもなる。",
+        url: "https://news.yahoo.co.jp/articles/949740c46474f490415c611372e0d819b1547dba",
+        source: "ベストカーWeb",
+        date: "2026-12-04",
+        tags: [],
+    
+        sourceExcerpt: "FOURINGの「保冷・保温対応 増設カップホルダー」は、真空二重構造に加え、ドリンクホルダーの増設やスマホ置きにも対応する多機能カーアクセサリーだ。",
+        interiorScore: 93,
+        interiorReason: "The article details a specific interior accessory (add-on cup holder) with concr",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261204-00000015-bestcar-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2409",
+        title: "ホンダ ステップワゴン特別仕様車に黒加飾とシートヒーター",
+        desc: "ホンダはステップワゴンの特別仕様車「e:HEV SPADA・BLACK EDITION」を発売した。ピアノブラックのステアリングロアーガーニッシュやベルリナブラックのアルミホイールなど黒加飾を採用し、2列目シートヒーターも備える。",
+        url: "https://news.yahoo.co.jp/articles/e365e2978a7d53029b5746443318bb054211da26",
+        source: "くるまのニュース",
+        date: "2026-12-04",
+        tags: ["シート", "EV"],
+    
+        sourceExcerpt: "今回の特別仕様車「e：HEV SPADA・BLACK EDITION」は、ブラッククロームメッキ加飾やベルリナブラックの16インチアルミホイール、ピアノブラックのステアリングロアーガーニッシュなどを採用しました。",
+        interiorScore: 85,
+        interiorReason: "Special edition detailing specific interior trim (piano black steering garnish)",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261205-01150776-kurumans-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "us2202",
+        title: "Renault Twingo、Motor1の2026年ベストデザイン賞を受賞",
+        desc: "Renault Twingoが読者投票で約半数を獲得し、Motor1の2026年ベストデザイン賞に輝いた。内装は鮮やかなカラーリングと細部への配慮が施され、アメリカのエコノミーカーには欠ける個性を備えている。",
+        url: "https://www.motor1.com/news/817855/best-car-design-2026-renault-twingo/",
+        source: "Motor1",
+        date: "2026-12-04",
+        tags: [],
+    
+        sourceExcerpt: "The cabin is just as charming, with plenty of thoughtful touches and",
+        sourceExcerptEnd: "give it character—something sorely lacking in most American economy cars.",
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/G3bpNV/s3/renault-twingo-best-car-design-2026.jpg",
+        note: ""
+    },
+    {
+        id: "us2203",
+        title: "ZF Lifetec、シートベルトに発熱導体を織り込んだヒートベルトの本格量産を開始",
+        desc: "ZF Lifetecは、シートベルトの生地内に発熱導体を直接織り込むことで、シフト操作後に36〜40℃まで温める「Heat Belt」を欧州メーカー向けに量産開始した。同社はこの技術が従来の三点式ベルトと同様の機能と保護性能を維持しつつ、快適性を高めると説明している。",
+        url: "https://www.motor1.com/news/817816/zf-lifetec-heat-belt-production/",
+        source: "Motor1",
+        date: "2026-12-04",
+        tags: ["シート"],
+    
+        sourceExcerpt: "ZF Lifetec traces the Heat Belt back six and a half decades,",
+        sourceExcerptEnd: "before Germany made seat belt use mandatory in January 1976.",
+        interiorScore: 100,
+        interiorReason: "Highly relevant comfort innovation (heated seat belt) with specific material int",
+        imageInterior: true,
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/NG694n/s3/zf-lifetec-heated-seat-belt-series-production.jpg",
+        note: ""
+    },
+    {
+        id: "us2204",
+        title: "ホンダAccord、LX HybridとSE-L追加で内装装備を強化",
+        desc: "2027年型Honda Accordは新グレードのLX Hybrid（$30,995）とSE-Lを追加した。特にSE-Lでは、標準SEに対して本革巻きステアリングホイールやシフトノブ、本革シート、そして4方向パワー調整可能なフロントパッセンジャーシートといった内装装備が強化されている。",
+        url: "https://www.motor1.com/news/817791/2027-honda-accord-lx-hybrid/",
+        source: "Motor1",
+        date: "2026-12-04",
+        tags: ["シート", "新素材"],
+    
+        sourceExcerpt: "The SE-L spends its money on cabin feel: a leather-wrapped steering wheel",
+        sourceExcerptEnd: "SE, features the Civic Sport-L also adds without going hybrid.",
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/YAbmmq/s3/2027-honda-accord-lx-hybrid.jpg",
+        note: ""
+    },
+    {
+        id: "us2205",
+        title: "Gordon Ramsay、Multimatic製Ford GT Mk IVを入手",
+        desc: "Gordon RamsayがMultimatic MotorsportsからFord GT Mk IVを受け取った。同車は800馬力超の3.8L EcoBoost V6を搭載し、公道走行不可のサーキット専用仕様である。",
+        url: "https://www.motor1.com/news/817747/gordon-ramsay-ford-gt-mk/",
+        source: "Motor1",
+        date: "2026-12-04",
+        tags: [],
+    
+        sourceExcerpt: "The celebrity chef took delivery of a Ford GT Mk IV from",
+        sourceExcerptEnd: "being named the new host of the Top Gear revival.",
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/QeGkB0/s3/939629546_18646294153045884_5603559164771595431_n.jpg",
+        note: ""
+    },
+    {
+        id: "us2206",
+        title: "ロールスロイス、千年の歴史を持つ中国紙を内装に採用",
+        desc: "ロールスロイスは、Bespoke部門が安徽省で再構築した1000年以上の歴史を持つChengxintang紙を、5台限定のPrivate Commissionモデルの内装に導入する。この紙は専用ニスや保護処理を経て耐久性を確保し、自由描画やエアブラシによるアートキャンバスとして機能する。",
+        url: "https://www.carscoops.com/2334960/rolls-royce-chinese-paper/",
+        source: "CarScoops",
+        date: "2026-12-04",
+        tags: [],
+    
+        sourceExcerpt: "You won't believe the stunning interior trim Rolls-Royce created using this 1,000-year-old papermaking art",
+        interiorScore: 28,
+        interiorReason: "Highly relevant for luxury interior material planning; details specific engineer",
+        imageInterior: false,
+        country: "us",
+        img: "https://www.carscoops.com/img/gallery/rolls-royce-will-start-using-ancient-chinese-paper-in-its-cars/l-intro-1796315647.jpg",
+        note: ""
+    },
+    {
+        id: "eu2177",
+        title: "Jaecoo 7、英国で販売台数2位に躍進し内装とパワートレインを刷新",
+        desc: "わずか2年前まで知名度が低かったJaecoo 7は現在、英国で第2位のベストセラー車となっている。今回の改良では、欧州のライバル車との競争力を高めるため、内装の細部調整と新しいパワートレインの導入が行われた。",
+        url: "https://www.autocar.co.uk/car-review/jaecoo/7",
+        source: "AUTOCAR UK",
+        date: "2026-12-04",
+        tags: [],
+    
+        interiorScore: 48,
+        interiorReason: "Article focuses on interior tweaks and updates to a best-selling model, providin",
+        imageInterior: false,
+        country: "eu",
+        img: "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/car_review_image_190/public/jaecoo-7-review-2026-332.jpg?itok=z3f3izWt",
+        note: ""
+    },
+    {
+        id: "eu2181",
+        title: "月400ポンドのオープンカー比較、MX-5の本革シートとBoseサウンドシステム",
+        desc: "Mazda MX-5 Exclusive-Lineは、8.8インチタッチスクリーンやBoseサウンドシステムを備え、月276.17ポンドからリース可能。一方、Abarth 500e Convertibleは電動ルーフとスポーツボディキットを採用し、内装にはScorpionモチーフが施されている。",
+        url: "https://www.autoexpress.co.uk/car-hunter/371070/car-hunter-fun-yet-functional-convertibles-ps400-month",
+        source: "Auto Express",
+        date: "2026-12-04",
+        tags: ["AR", "ディスプレイ", "シート", "新素材", "EV"],
+    
+        sourceExcerpt: "Replacing the hatchback’s roof with a canvas top means the Convertible is",
+        sourceExcerptEnd: "than the Mazda, with a 215-litre boot and rear seats.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/12/car-hunter-1942.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2182",
+        title: "Dacia Striker、デニム調素材と独特なダッシュボードで内装を演出",
+        desc: "Dacia Strikerは、テスト車両のシートやダッシュボードにデニム調ファブリックを採用し、ウエットスーツ風の素材や斑点模様のプラスチックトリムを組み合わせている。これらの素材は硬い黒樹脂の内装を打ち破る意図があり、車内の空間感を強調する独自設計となっている。",
+        url: "https://www.autoexpress.co.uk/dacia/striker/371065/new-dacia-striker-2027-review-brilliant-ps25k-estate-almost-has-it-all",
+        source: "Auto Express",
+        date: "2026-12-04",
+        tags: ["シート", "コックピット", "新素材"],
+    
+        sourceExcerpt: "However, there are some unique elements, such as the different dashboard design",
+        sourceExcerptEnd: "our test car which is used on the seats, too.",
+        interiorScore: 64,
+        interiorReason: "The article provides specific details on interior materials (denim-style fabric,",
+        imageInterior: false,
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/12/mg-4794.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "cn2166",
+        title: "Geely Galaxy M8、17.3インチの天井ディスプレイと9.1Lの冷蔵庫を搭載し12月9日に発売",
+        desc: "Geely Galaxy M8は中国市場で19万9,800元から23万5,800元（約3,000ドル〜3,540ドル）の価格帯で発売されています。内装には17.3インチの天井取付スクリーンと9.1リットルの冷蔵庫が備わり、運転席は16点式マッサージ機能を搭載しています。",
+        url: "https://carnewschina.com/2026/12/04/geely-galaxy-m8-will-launch-in-china-on-december-9-with-859-hp/",
+        source: "CarNewsChina - All",
+        date: "2026-12-04",
+        tags: ["ディスプレイ", "シート"],
+    
+        sourceExcerpt: "There are 25 speakers, a 17.3-inch ceiling-mounted screen on the roof, and a built-in 9.1-liter refrigerator.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/12/geely_galaxy_m8-1500x844.jpg",
+        note: ""
+    },
+    {
+        id: "cn2167",
+        title: "BYDのナトリウムイオン蓄電システムがUL 9540A-2026大規模火災試験に初合格",
+        desc: "BYDのナトリウムイオン電池エネルギー貯蔵システムが、UL 9540A-2026大規模火災試験に世界で初めて合格した。隣接キャビネット間隔ゼロの条件下で内部温度1300℃超の燃焼が22時間続いても火災伝播は起きず、ポリアニオン型電池とモジュール化設計による安全性能を実証している。",
+        url: "https://cnevpost.com/2026/12/04/byd-sodium-ion-energy-storage-fire-test/",
+        source: "CnEVPost - All",
+        date: "2026-12-04",
+        tags: ["バッテリー", "安全"],
+    
+        country: "cn",
+        img: "https://cnevpost.com/wp-content/uploads/2026/12/2026120408314449.jpg",
+        note: ""
+    },
+    {
+        id: "cn2168",
+        title: "Link & Co.が7人乗りSUV「900L」を12月12日に正式発表",
+        desc: "Link&Co.の大型PHEV SUV「900L」は、既存の5・6人乗りとは異なる2+2+3の7人乗りレイアウトを採用している。車体サイズは全長5,280mmで、CATLと吉利汽車の合弁事業体が供給する三元系リチウム電池を搭載し、CLTCモードでの航続距離は最大430kmに達する。",
+        url: "https://cnevpost.com/2026/12/04/lynk-co-launch-900l-dec-12/",
+        source: "CnEVPost - All",
+        date: "2026-12-04",
+        tags: ["広州モーターショー2026", "EV", "バッテリー"],
+    
+        eventTags: ["広州モーターショー2026"],
+        country: "cn",
+        img: "https://cnevpost.com/wp-content/uploads/2026/12/2026120406113583.jpg",
+        note: ""
+    },
+    {
+        id: "cn2169",
+        title: "BYDが最高時速120km/hでのL3自動運転試験の認可を取得",
+        desc: "BYDは公道上での最高時速120km/hのレベル3自動運転試験免許を取得した。同社は独自のXuanjiアーキテクチャにより、感知・計算・制御に冗長性を備えたシステム検証が可能だと説明している。なお、Denza N9を用いた試験車両が既に高速道路で走行しているという。",
+        url: "https://insidechinaauto.com/2026/12/04/byd-cleared-to-test-l3-autonomous-driving-at-120km-h-on-public-roads/",
+        source: "Inside China Auto - All",
+        date: "2026-12-04",
+        tags: ["バッテリー"],
+    
+        sourceExcerpt: "BYD has been cleared to test Level 3 conditional autonomous driving at",
+        sourceExcerptEnd: "fleet of L3 test cars is already out on expressways.",
+        country: "cn",
+        img: "https://insidechinaauto.com/wp-content/uploads/2026/12/byd-l3-test-cars-120kmh.jpg",
+        note: ""
+    },
+    {
+        id: "cn2170",
+        title: "東風日産、Venuciaブランドの存続と組織再編を表明",
+        desc: "東風日産は、販売会社の登記抹消に関する報道に対し、これは組織再編の一環であり、Venuciaブランド自体は存続すると説明した。同社は2010年に立ち上げられ、ピーク時には年間14万台以上を販売していたローカルブランドで、今後のアフターサービスや保証も東風日産が引き継ぐ方針だ。",
+        url: "https://insidechinaauto.com/2026/12/04/dongfeng-nissan-says-venucia-brand-continues-as-sales-company-is-wound-up/",
+        source: "Inside China Auto - All",
+        date: "2026-12-04",
+        tags: ["広州モーターショー2026"],
+    
+        eventTags: ["広州モーターショー2026"],
+        sourceExcerpt: "Dongfeng Nissan says the Venucia brand will keep going, after reports that the company set up to sell Venucia cars is being deregistered.",
+        country: "cn",
+        img: "https://insidechinaauto.com/wp-content/uploads/2026/12/venucia-card.jpg",
+        note: ""
+    },
+    {
+        id: "eu2183",
+        title: "Bolt、Pony.aiのL4自動運転システムをルクセンブルクで本格導入",
+        desc: "Boltは11月1日、Pony.aiの第7世代自動運転システムを搭載した5台の車両で、ルクセンブルクの公路上でのレベル4（L4）自動運転サービスを開始した。現在は安全オペレーターが同乗する試験段階だが、将来的には商用ライドの提供や2035年までに10万台規模への拡大を計画している。",
+        url: "https://electriccarsreport.com/2026/12/bolt-launches-level-4-autonomous-driving-operations-in-luxembourg/",
+        source: "Electric Cars Report",
+        date: "2026-12-04",
+        tags: ["AI", "安全"],
+    
+        sourceExcerpt: "The Luxembourg deployment is part of a broader partnership between Bolt, Chinese",
+        sourceExcerptEnd: "Pony.ai and automotive group Stellantis, first announced on June 9.",
+        country: "eu",
+        img: "https://electriccarsreport.com/wp-content/uploads/2026/11/Bolt-Luxembourg.jpg?a3781e&a3781e",
+        note: ""
+    },
+    {
+        id: "eu2184",
+        title: "ZF Lifetec、シートベルトに発熱導体を組み込む世界初の加熱式シートベルトを量産開始",
+        desc: "ZF Lifetecは欧州向けに織物内に発熱導体を統合した「Heat Belt」の量産を開始した。36℃から40℃まで温められ、既存のシートやステアリングホイールの加熱機能と相まって快適性を高める。厚手冬服を着用せずにベルトを密着させることを促し、拘束システムの保護性能維持にも寄与するとしている。",
+        url: "https://www.automotiveinteriorsworld.com/news/safety/zf-lifetec-launches-heated-seatbelt.html",
+        source: "Automotive Interiors World",
+        date: "2026-12-04",
+        tags: ["シート"],
+    
+        sourceExcerpt: "The system complements existing comfort features such as seat and steering wheel heating, helping occupants achieve a comfortable temperature more quickly.",
+        interiorScore: 89,
+        interiorReason: "Launch of a specific comfort component (heated seatbelt) with detailed technical",
+        imageInterior: true,
+        country: "eu",
+        img: "https://www.automotiveinteriorsworld.com/wp-content/uploads/2026/12/ZF_LIFETEC_Heat-Belt-Series-Production_3_2_748px.jpg",
+        note: ""
+    },
+    {
+        id: "eu2185",
+        title: "EPowerLabs、電動パワートレインNVH対策を強化",
+        desc: "電動ドライブユニット単体のNVHテストで高周波ノイズを早期特定するEPowerLabsのアプローチ。温度変化や最大25,000rpmの回転数域を再現し、ギアメッシュや電磁気由来の音源を設計段階で対策可能にする。",
+        url: "https://www.automotivetestingtechnologyinternational.com/industry-opinion/solving-ev-noise-before-the-car-exists.html",
+        source: "Automotive Testing Technology International",
+        date: "2026-12-04",
+        tags: ["EV"],
+    
+        sourceExcerpt: "As electric powertrains expose noises previously masked by combustion engines, NVH testing is moving earlier in development.",
+        interiorScore: 20,
+        interiorReason: "The article focuses on NVH (Noise, Vibration, and Harshness) testing for electri",
+        imageInterior: false,
+        country: "eu",
+        img: "https://www.automotivetestingtechnologyinternational.com/wp-content/uploads/2026/12/EPowerLabs_NVH_article_image_725x406.jpg.jpeg",
+        note: ""
+    },
+    {
+        id: "cn2171",
+        title: "英国11月NEV比率49.7%、Geely登録は前年比589.2%増",
+        desc: "SMMTのデータによると、2026年11月の英国新車登録は前年比5.6%増の159,681台となり、NEV（BEV・PHEV）のシェアは49.7%に拡大した。中国勢ではGeelyが2,433台と前年比589.2%増を記録し、MGやBYDも登録数を伸ばしている。",
+        url: "https://chinaevhome.com/2026/12/04/uk-nev-share-nears-50-in-november-as-geely-registrations-jump-589-2/",
+        source: "ChinaEVHome",
+        date: "2026-12-04",
+        tags: ["EV", "バッテリー"],
+    
+        sourceExcerpt: "BEV registrations hit 54,711 units in November (34.3% of the market) while",
+        sourceExcerptEnd: "were 159,681 units; Geely recorded 2,433 November registrations, up 589.2%.",
+        country: "cn",
+        img: "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/Nov26-car-registrations-social-graphic.png?resize=640%2C320&ssl=1",
+        note: ""
+    },
+    {
+        id: "cn2172",
+        title: "BYDのナトリウムイオン電池システムが、UL9540A-2026の大規模火災試験に初合格",
+        desc: "BYDのナトリウムイオン電池エネルギー貯蔵システムがUL 9540A-2026の大規模火災試験を世界で初めて通過した。キャビネット内で1,300℃超の炎が22時間続いたが、隣接ユニットへの延焼は確認されなかった。",
+        url: "https://chinaevhome.com/2026/12/04/byd-claims-global-first-as-sodium-ion-bess-passes-mandatory-large-scale-fire-test/",
+        source: "ChinaEVHome",
+        date: "2026-12-04",
+        tags: ["バッテリー"],
+    
+        sourceExcerpt: "BYD Energy Storage announced on December 4 that its sodium-ion battery energy storage system had passed the UL 9540A-2026 large-scale fire test.",
+        country: "cn",
+        img: "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/image-95.png?resize=640%2C322&ssl=1",
+        note: ""
+    },
+    {
+        id: "cn2173",
+        title: "Chery iCARに元Luxeed幹部の趙長江氏が就任し、若年層向けのEV戦略を強化",
+        desc: "Cheryは12月4日、旧Luxeed副総裁の趙長江氏をiCARの執行副総経理およびマーケティング部門責任者に任命した。同氏はDenza D9やLuxeed V9の販売拡大に実績を持ち、若年層向けのボクシーなEVモデル群であるV23・V27・V25の市場ポジション明確化と販売台数向上を担う。",
+        url: "https://chinaevhome.com/2026/12/04/former-luxeed-executive-zhao-changjiang-takes-marketing-role-at-chery-joins-icar/",
+        source: "ChinaEVHome",
+        date: "2026-12-04",
+        tags: ["HMI", "AR", "EV"],
+    
+        sourceExcerpt: "iCAR competes in youthful boxy and off-road EV segments but sold only",
+        sourceExcerptEnd: "and V25, risking unclear positioning, scaling challenges and execution gaps.",
+        country: "cn",
+        img: "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/image-86-edited-1024x655.png?resize=640%2C409&ssl=1",
+        note: ""
+    },
+    {
+        id: "cn2174",
+        title: "ドイツEVシェア38%、XPengが前年比244.4%増で中国勢首位",
+        desc: "2026年11月のドイツ市場において、BEVの登録台数は9万9,389台に達し、シェアは38%を記録した。中国勢ではBYDが7,681台、Leapmotorが前年比199%増となる3,128台と大きく伸長している。",
+        url: "https://chinaevhome.com/2026/12/04/germany-ev-share-hits-38-in-nov-as-leapmotor-xpeng-post-triple-digit-growth/",
+        source: "ChinaEVHome",
+        date: "2026-12-04",
+        tags: ["EV", "バッテリー"],
+    
+        sourceExcerpt: "BYD led Chinese brands with 7,681 November registrations and 55,642 year‑to‑date, Leapmotor",
+        sourceExcerptEnd: "3,128 and 1,209 November registrations respectively, showing triple‑digit year‑on‑year gains.",
+        country: "cn",
+        img: "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/image-79.png?resize=640%2C263&ssl=1",
+        note: ""
+    },
+    {
+        id: "in2236",
+        title: "Hyundai Santa Feファセリフト、H-Edge LED採用でティザー公開",
+        desc: "HyundaiはSanta Feのファセリフト版ティザーを公開し、フロントとリアにH-Edge LEDライティングを採用した。内装についてはインフォテインメントやコックピット技術の変更が示唆されているが、具体的な画像や詳細はまだ確認されていない。",
+        url: "https://www.motoroids.com/news/hyundai-santa-fe-facelift-teased-gets-new-h-edge-led-lighting/",
+        source: "Motoroids",
+        date: "2026-12-04",
+        tags: ["コネクテッド", "AI", "コックピット"],
+    
+        sourceExcerpt: "The facelift could bring changes to the infotainment system and cabin technology, but these details are yet to be confirmed.",
+        country: "in",
+        img: "https://www.motoroids.com/wp-content/uploads/2026/12/Hyundai-Santa-Fe-facelift-1.jpg",
+        note: ""
+    },
+    {
+        id: "us2211",
+        title: "2026年型ポルシェ911カレラ4Sカブリオレ、18ウェイアダプティブスポーツシート採用",
+        desc: "Basalt BlackのClubレザー内装に、ヒーター・ベンチレーション付き18ウェイ調整可能なAdaptive Sport Seats Plusを備える。センターコンソールやダッシュボードにもレザーが施され、BoseサラウンドサウンドシステムやPCMナビゲーションを搭載している。",
+        url: "https://bringatrailer.com/listing/2026-porsche-911-carrera-4s-cabriolet-2/",
+        source: "Bringatrailer.com",
+        date: "2026-12-04",
+        tags: ["コネクテッド", "シート", "コックピット", "センターコンソール", "新素材"],
+    
+        sourceExcerpt: "The center air vents have painted slats and a leather surround, and",
+        sourceExcerptEnd: "sun visors, door panels, sills, and Carrera 4S-branded center armrest.",
+        country: "us",
+        img: "https://bringatrailer.com/wp-content/uploads/2026/12/Web_50872_2026_Porsche_911_C4S-12-99519-ICdr1G.jpg",
+        note: ""
+    },
+    // 2026-12-05 (google検索からExcel sheet2_llm_targets)
+    {
+        id: "jp2405",
+        title: "ベンツ新型GLB EV、14インチディスプレイと大型パノラマ採用",
+        desc: "メルセデス・ベンツ日本は2026年12月2日、3列シートSUV「GLB」初の電気自動車となる新型「electric GLB」を発表した。インテリアでは14インチのセンターディスプレイと断熱性能を高めた大型パノラミックルーフを備え、室内空間と快適性を刷新している。",
+        url: "https://news.yahoo.co.jp/articles/b6c09a0f02499e43577c10c7884d5259ecad6e8b",
+        source: "carview!",
+        date: "2026-12-05",
+        tags: ["ディスプレイ", "シート", "EV"],
+    
+        sourceExcerpt: "メルセデス・ベンツ日本は2026年12月2日、3列シートを備えたSUV「GLB」初の電気自動車（BEV）となる新型「electric GLB」を発表し、全国の正規販売店で予約注文の受け付けを開始しました。",
+        interiorScore: 70,
+        interiorReason: "Detailed interior specifications including MBUX Super Screen dimensions (14-inch",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261206-00010000-carv-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2406",
+        title: "WALDとmutaが40系アルファード向けにクルーザーデッキ柄のフロアマットを提案",
+        desc: "WALDはマリンブランドmutaとコラボし、40系アルファード・ヴェルファイア向けにクルーザーのデッキを連想させるパターンのフロアマットを展開する。シートレールを覆い隠すラグマットはセパレート構造でシートの前後調整に対応し、室内をリビング空間のように演出できる。",
+        url: "https://news.yahoo.co.jp/articles/3341f42fa235cd2822a3897165d68de0c7103c18",
+        source: "Auto Messe Web",
+        date: "2026-12-05",
+        tags: ["シート"],
+    
+        sourceExcerpt: "セカンドシート周辺に敷くことで、シートレールを覆い隠し、まるでリビングルームのような落ち着いた空間を演出できる。",
+        interiorScore: 92,
+        interiorReason: "Detailed interior accessory (floor mats) with specific design patterns and funct",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261205-00010007-amweb-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2410",
+        title: "BYD「タイ9」に世界初の量産車向け格納式ステアリングホイール採用",
+        desc: "BYDはステアリングホイールを約10秒でダッシュボード内に格納できるSUV「FCB Ti9」を発売した。ステアバイワイヤ技術と人型ロボット用モーターを採用し、全長5.27mのプラグインハイブリッド車として中国市場で約45,000ユーロ相当から販売されている。",
+        url: "https://news.yahoo.co.jp/articles/e59ad905a9bab6a8cb1d759779673b7bb86a2cde",
+        source: "AUTO BILD JAPAN Web",
+        date: "2026-12-05",
+        tags: ["コックピット", "バッテリー"],
+    
+        sourceExcerpt: "ステアリングホイールは180度回転し、BYDによれば、わずか約10秒でダッシュボード内の収納スペースに姿を消す。",
+        interiorScore: 94,
+        interiorReason: "The article details a specific interior mechanism (retractable steering wheel) t",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261206-00010000-autobild-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2411",
+        title: "メルセデスSクラス、MBUXスーパースクリーンで高級車部門首位に輝く",
+        desc: "メルセデス・ベンツSクラスが4449点で上級車部門1位を獲得した。インテリアでは仕立ての良さやMBUXスーパースクリーン、快適なシートなど内装品質が高く評価されている。",
+        url: "https://news.yahoo.co.jp/articles/d687163837072c3cc9636f68511fa1da1af64e4c",
+        source: "AUTO BILD JAPAN Web",
+        date: "2026-12-05",
+        tags: ["HMI", "ディスプレイ", "シート"],
+    
+        sourceExcerpt: "シュトゥットガルト生まれの高級セダンは、仕立ての良さ（219点）、インフォテインメント（212点）、手に触れる部分の質感（208点）で、クラスの新たな基準を打ち立てる。",
+        interiorScore: 82,
+        interiorReason: "The article highlights the Mercedes S-Class winning a luxury award specifically",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261205-00010003-autobild-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "us2207",
+        title: "1982年型コンパクトカー5車種の内外装比較写真集",
+        desc: "Car and Driverが公開した1982年型のChevrolet Cavalier、Dodge Omni、Honda Accord、Nissan Stanza、Volkswagen Jettaの比較テスト写真集では、各車の内装と外観を多角的に捉えている。",
+        url: "https://www.caranddriver.com/photos/a74534520/1982-chevrolet-dodge-honda-nissan-volkswagen-compact-car-comparison-test-gallery/",
+        source: "Car and Driver",
+        date: "2026-12-05",
+        tags: ["AR", "EV"],
+    
+        sourceExcerpt: "View Interior Photos of the 2027 Nissan Rogue",
+        country: "us",
+        img: "https://hips.hearstapps.com/hmg-prod/images/5c33c101-0387-42fb-975a-67c581ae040c.jpg",
+        note: ""
+    },
+    {
+        id: "us2208",
+        title: "Ford、計器パネルの表示消失で1,130台をリコール",
+        desc: "Fordは2019年型Mustang、Lincoln Nautilus、Navigator計1,130台について、計器パネルのディスプレイが白紙化し車速や警告表示が見えなくなる恐れがあるためリコールを実施する。対策はソフトウェールの再プログラミングで無償対応となる。",
+        url: "https://www.thetruthaboutcars.com/cars/news-blog/ford-recalls-1-130-vehicles-over-blank-gauge-clusters-45137335",
+        source: "The Truth About Cars",
+        date: "2026-12-05",
+        tags: ["ディスプレイ"],
+    
+        interiorScore: 68,
+        interiorReason: "Recall of instrument cluster display failure is directly relevant to HMI reliabi",
+        imageInterior: true,
+        country: "us",
+        img: "https://cdn-fastly.thetruthaboutcars.com/media/2026/12/04/07182/social-45137335.jpg?size=1200x628",
+        note: ""
+    },
+    {
+        id: "eu2176",
+        title: "Mercedes E-Class中古車、6000ポンドから購入可能",
+        desc: "2017〜24年型E-Classの中古価格は6000ポンドから。内装は広々としており、SEグレードにはレザーシートやフルスペックのインフォテインメントシステムが備わる。",
+        url: "https://www.autocar.co.uk/car-news/used-cars/ultimate-used-car-how-buy-mercedes-e-class-%C2%A36k",
+        source: "AUTOCAR UK",
+        date: "2026-12-05",
+        tags: ["コネクテッド", "シート", "新素材"],
+    
+        sourceExcerpt: "SE, our pick for its quiet and comfortable ride, has all you",
+        sourceExcerptEnd: "specced infotainment system, LED headlights, heated leather seats and self-parking.",
+        country: "eu",
+        img: "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/car_review_image_190/public/images/car-reviews/first-drives/legacy/e-class_e400_all_terrain_2019_1119d.jpg?itok=86U1k4LH",
+        note: ""
+    },
+    {
+        id: "in2228",
+        title: "Honda Avancier、7人乗りSUVとして2027年にインドでCBU輸入予定",
+        desc: "Hondaは2027年、AvancierをCBUでインドに投入する。内装には前後席のベンチレーションとマッサージ機能を備えたシート、15.4インチインフォテインメント、12スピーカーのBoseシステムを搭載し、ラグジュアリーな空間を実現している。",
+        url: "https://www.rushlane.com/new-honda-avancier-hybrid-7-seater-india-launch-2027-report-12562872.html",
+        source: "RushLane",
+        date: "2026-12-05",
+        tags: ["コネクテッド", "シート", "音響"],
+    
+        sourceExcerpt: "Inside, Honda Avancier offers a lounge-like experience with plush seats, massage functionality,",
+        sourceExcerptEnd: "Honda CONNECT, smart key card, Honda SENSING ADAS and more.",
+        country: "in",
+        img: "https://www.rushlane.com/wp-content/uploads/2026/11/New-Honda-Avancier-SUV-Debuts-2.jpg",
+        note: ""
+    },
+    {
+        id: "in2229",
+        title: "Mahindra BE 7試作車、3列シートとトリプルスクリーンを備え目撃",
+        desc: "Kolhapurで目撃されたBE 7は、2本スポークステアリングやダッシュボード上のトリプルスクリーンを備える。XEV 9Sに続くBorn Electricラインナップ初の3列7人乗りとして位置づけられ、固定式パノラミックガラスルーフや16スピーカーのHarman Kardonオーディオシステムも確認された。",
+        url: "https://www.rushlane.com/mahindra-be-7-production-ready-interiors-spied-new-details-12562844.html",
+        source: "RushLane",
+        date: "2026-12-05",
+        tags: ["AR", "ディスプレイ", "シート", "コックピット", "EV", "音響"],
+    
+        sourceExcerpt: "Spy shots have confirmed that Mahindra BE 7 will come with the",
+        sourceExcerptEnd: "other attributes that Mahindra has also offered with BE 6.",
+        interiorScore: 80,
+        interiorReason: "Detailed breakdown of interior features including triple screen layout, Harman K",
+        imageInterior: false,
+        country: "in",
+        img: "https://www.rushlane.com/wp-content/uploads/2026/12/new-mahindra-be-7-production-ready-spied.jpg",
+        note: ""
+    },
+    {
+        id: "in2232",
+        title: "Honda Avancier、2027年インド導入へ",
+        desc: "HondaはフラッグシップSUV「Avancier」を2027年にインドへCBU輸入で投入する計画だ。2.0Lハイブリッドと電動AWDを搭載し、パノラミックガラスルーフや12スピーカーBoseオーディオ（Dolby Atmos対応）、第2列シートヒーター/ベンチレーションなど快適装備を備える。",
+        url: "https://www.autopunditz.com/post/honda-avancier-hybrid-suv-india-launch-2027",
+        source: "Auto Punditz",
+        date: "2026-12-05",
+        tags: ["シート", "EV", "音響"],
+    
+        sourceExcerpt: "The Thailand-spec Avancier features six seats, while the India-spec seating configuration remains unconfirmed.",
+        country: "in",
+        img: "https://static.wixstatic.com/media/1da610_9c48631c206345f89e359bf62dc02ccf~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+        note: ""
+    },
+    {
+        id: "in2233",
+        title: "インドMPV市場、Maruti・Toyotaらが電動化と装備強化で競争激化",
+        desc: "インドのMPV市場では、Maruti SuzukiやToyotaが2027年以降に電気自動車やハイブリッドモデルを投入する計画を進めている。新ErtigaやXL6ファセリフトでは安全装備の向上や機能追加が予定されており、既存のガソリン車やCNG車との差別化を図る構えだ。",
+        url: "https://www.autopunditz.com/post/upcoming-mpvs-in-india-2027",
+        source: "Auto Punditz",
+        date: "2026-12-05",
+        tags: ["AR", "EV", "安全"],
+    
+        sourceExcerpt: "While the Maruti Suzuki Ertiga continues to cater to mass-market buyers and",
+        sourceExcerptEnd: "are exploring new opportunities across electric, hybrid and CNG-powered MPVs.",
+        country: "in",
+        img: "https://static.wixstatic.com/media/1da610_2de92da6983d4520b7a17e8ee7f9d1bc~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+        note: ""
+    },
+    {
+        id: "jp2412",
+        title: "アウディ新型A5・Q5・A6にTeams会議対応AI音声アプリ",
+        desc: "アウディはCerence AIとマイクロソフトと協業し、音声操作でTeams会議やメール作成を可能にするアプリ「connected work」を発表した。MMIディスプレイやステアリングホイールのボタンから起動でき、視線を道路に向けたまま業務処理を行える。",
+        url: "https://levolant.jp/2026/12/05/465467/",
+        source: "ル・ボラン",
+        date: "2026-12-05",
+        tags: ["ディスプレイ", "AI"],
+    
+        sourceExcerpt: "「connected work」アプリは、MMIディスプレイまたはステアリングホイールのボタンから音声操作を起動できる。",
+        interiorScore: 97,
+        interiorReason: "The article details a specific HMI and cabin UX feature (voice-controlled Micros",
+        imageInterior: true,
+        country: "jp",
+        img: "https://levolant.jp/wp-content/uploads/2026/11/14d553dabc2a5928b31301ef99f01b11.jpeg",
+        note: ""
+    },
+    {
+        id: "in2234",
+        title: "Honda Avancier、Boseサウンドと通気シートを備える",
+        desc: "Hondaは次期Avancierに大型ディスプレイや12スピーカーのBoseオーディオ（Dolby Atmos対応）を搭載する。さらに2列目にはヒーター付きベンチレーションシートを設け、パノラミックルーフが3列目まで広がる快適なキャビンを実現した。",
+        url: "https://www.motoroids.com/news/honda-avancier-7-seat-hybrid-suv-reportedly-set-for-india-launch-in-2027/",
+        source: "Motoroids",
+        date: "2026-12-05",
+        tags: ["ディスプレイ", "シート", "音響"],
+    
+        sourceExcerpt: "The Avancier has a clean dashboard, with several functions grouped around a large central display.",
+        interiorScore: 82,
+        interiorReason: "Detailed listing of premium cabin features including Bose audio, heated/ventilat",
+        imageInterior: false,
+        country: "in",
+        img: "https://www.motoroids.com/wp-content/uploads/2026/12/4261120_001H.jpg",
+        note: ""
+    },
+    {
+        id: "in2235",
+        title: "Mahindra BE 7、浮遊式センターコンソールとトリプルスクリーン採用",
+        desc: "2027年発売予定のMahindra BE 7は、ダッシュボードから分離した浮遊式のセンターコンソールを採用し、下部に収納スペースを確保している。また、3枚のディスプレイで構成されるトリプルスクリーンや、物理ボタン付きの2本スポークステアリングホイールも確認された。",
+        url: "https://www.motoroids.com/news/new-mahindra-be-7-interior-spied-ahead-of-2027-launch-new-details-emerge/",
+        source: "Motoroids",
+        date: "2026-12-05",
+        tags: ["ディスプレイ", "コックピット", "センターコンソール"],
+    
+        sourceExcerpt: "Two-spoke steering wheel with physical buttons",
+        interiorScore: 93,
+        interiorReason: "The article focuses specifically on the interior design of a new model, detailin",
+        imageInterior: true,
+        country: "in",
+        img: "https://www.motoroids.com/wp-content/uploads/2026/12/Mahindra-BE-7-Interior-Spied-Ahead-of-2027-Launch-New-Details-Emerge-1.jpg",
+        note: ""
+    },
+    {
+        id: "jp2414",
+        title: "東海理化と豊田鉄工、加飾パネルとスイッチを一体化した新仕様を開発",
+        desc: "東海理化と豊田鉄工は、車室内の加飾パネルと操作スイッチを一体化する「ヒドゥン・ライト・エフェクト」に、柔らかな触感を生み出すエストラマー製品「とよとつ」を組み合わせた新仕様を共同開発した。インストルメントパネルやアームレストに加え、ドアトリムなど内装部品への適用拡大を図る。",
+        url: "https://newswitch.jp/p/50999",
+        source: "ニュースイッチ",
+        date: "2026-12-05",
+        tags: [],
+    
+        sourceExcerpt: "東海理化と豊田鉄工（愛知県豊田市）は、車室内の加飾パネルと操作スイッチを一体化した「ヒドゥン・ライト・エフェクト」に、柔らかな触感を生み出すエストラマー製品「とよとつ」を組み合わせた新仕様を共同開発した（写真）。",
+        interiorScore: 95,
+        interiorReason: "Directly addresses interior product planning with specific details on integratin",
+        imageInterior: true,
+        country: "jp",
+        img: "https://images.newswitch.jp/images/89ca337f-0875-40b3-a7c4-f3ec9119b469.jpg",
+        note: ""
+    },
+    // 2026-12-06 (google検索からExcel sheet2_llm_targets)
+    {
+        id: "us2209",
+        title: "ポルシェ718カイマンGTS 4.0、日常の快適性とサーキット性能を両立",
+        desc: "ポルシェ718カイマンGTS 4.0は、自然吸気フラット6エンジンとPASM（アクティブサスペンション管理）により、日常利用時の快適性とサーキットでの走行性能を高い次元で両立している。",
+        url: "https://www.topspeed.com/porsche-718-everyday-comfort-and-weekend-track-talent/",
+        source: "Top Speed",
+        date: "2026-12-06",
+        tags: [],
+    
+        sourceExcerpt: "In an era where sports cars are increasingly divided between comfortable daily",
+        sourceExcerptEnd: "the Porsche 718 Cayman GTS 4.0 strikes an impressive balance.",
+        country: "us",
+        img: "https://static0.topspeedimages.com/wordpress/wp-content/uploads/2025/05/2023-porsche-cayman-gts-3.jpg",
+        note: ""
+    },
+    {
+        id: "us2210",
+        title: "Volvo XC40・C40表示欠陥訴訟、連邦裁判所が却下",
+        desc: "2022〜2024年式XC40とC40でバック時の自動ブレーキ誤作動やダッシュボード表示消灯を巡る訴訟で、連邦裁判所は原告の訴え権欠如などを理由に全請求を却下した。原告側はソフトウェア起因を主張するVolvoを批判したが、現在控訴している。",
+        url: "https://www.carcomplaints.com/news/2026/volvo-rear-auto-brake-lawsuit-dismissed-appealed.shtml",
+        source: "CarComplaints",
+        date: "2026-12-06",
+        tags: ["コックピット"],
+    
+        sourceExcerpt: "December 6, 2026 — A Volvo class action lawsuit alleges 2022-2024 Volvo",
+        sourceExcerptEnd: "with defective rear auto brake and dashboard driver display systems.",
+        country: "us",
+        img: "https://cdn.carcomplaints.com/news/images/volvo-rear-auto-brake-lawsuit-%281%29.jpg",
+        note: ""
+    },
+    {
+        id: "eu2178",
+        title: "MG HSとKia Sportage、3万ポンド以内のPHEV SUV比較",
+        desc: "MG HSは75マイルのEV航続距離を備えるが、インフォテインメントの操作性や文字サイズに不満が残る。一方、Kia Sportageはヒーター付きスポーツシートやデュアルスクリーンなど快適装備が充実している。",
+        url: "https://www.autoexpress.co.uk/car-hunter/371073/used-car-hunter-practical-plug-hybrid-suvs-under-ps30000",
+        source: "Auto Express",
+        date: "2026-12-06",
+        tags: ["ディスプレイ", "コネクテッド", "シート", "EV"],
+    
+        sourceExcerpt: "An extremely high level of kit, including heated sports seats, LED headlights,",
+        sourceExcerptEnd: "active cruise control, will keep the family comfy and entertained.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/12/car-hunter-1946.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2179",
+        title: "Baby DriverのスバルWRXは監督の希望ではトヨタだった",
+        desc: "映画『Baby Driver』では、監督がトヨタ・カローラを希望したもののスタジオの意向でスバルWRXに変更された。スタントドライバー用に後輪駆動へ改造され、3分ほどの短いチェイスシーンで荒々しい運転と音楽の同期が際立つ。",
+        url: "https://www.autoexpress.co.uk/best-cars-vans/371082/best-car-chases-ever-seen-film",
+        source: "Auto Express",
+        date: "2026-12-06",
+        tags: [],
+    
+        sourceExcerpt: "If director Edgar Wright got his way, the red Subaru WRX featured in Baby Driver would have been a Toyota Corolla.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/12/best-car-chases-header-image.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2180",
+        title: "Mazda 6e、高品質な室内装備を備え月額247ポンドで提供",
+        desc: "Mazda 6eは洗練された外観と高品質なキャビンが特徴の電気自動車である。Auto Express Buy A Carサービス経由で、初期費用3,262.24ポンドを支払うことで月額247.27ポンドから利用可能となる。",
+        url: "https://www.autoexpress.co.uk/mazda/6/371074/car-deal-day-sleek-mazda-6e-electric-exec-under-ps250-month",
+        source: "Auto Express",
+        date: "2026-12-06",
+        tags: ["AR", "EV"],
+    
+        sourceExcerpt: "It has sleek, understated looks, it’s packed full of equipment, has an excellent quality cabin and the range figure is competitive.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/07/Mazda%206e%20-%20front%20cornering_oaevez.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "cn2165",
+        title: "広州クラシックカーショーでBYD F3 DMなど初期EVが一堂に会す",
+        desc: "中国の自動車メディア「大車研論」は2026年11月28日、広州国際貿易センターで第8回クラシックカーショウを開催した。会場にはBYD F3 DMや初代Nio ES8、Hongqi CA72など計167台が展示され、中国の初期電動化車両やブランドの歴史を振り返る場となった。",
+        url: "https://carnewschina.com/2026/12/06/guangzhou-auto-show-upside-down-what-classic-cars-were-displayed-there/",
+        source: "CarNewsChina - All",
+        date: "2026-12-06",
+        tags: ["広州モーターショー2026", "EV", "バッテリー"],
+    
+        eventTags: ["広州モーターショー2026"],
+        sourceExcerpt: "The group also brought early models from NEV startups, including a first-generation Nio ES8.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/12/1796475274741-e8a381e589aa-1500x844.jpeg",
+        note: ""
+    },
+    {
+        id: "in2227",
+        title: "Kia、シート下ロボットアームによる自動清掃システム特許",
+        desc: "Kiaは、カメラで汚れを識別し、シート下のロボットアームがスクレーパーやタオルで段階的に清掃するシステムの特許を取得した。非ニュートン流体にも対応し、統合真空機構で仕上げを行う設計となっている。",
+        url: "https://www.rushlane.com/kia-patents-underseat-robotic-arm-automatic-seat-cleaning-12562891.html",
+        source: "RushLane",
+        date: "2026-12-06",
+        tags: ["シート"],
+    
+        sourceExcerpt: "Adding to this list is Kia’s new system that can automatically detect and clean dirty seats.",
+        interiorScore: 90,
+        interiorReason: "Directly addresses seat maintenance and cabin cleanliness with specific mechanic",
+        imageInterior: true,
+        country: "in",
+        img: "https://www.rushlane.com/wp-content/uploads/2026/12/kia-seat-cleaning-robot-patent.jpg",
+        note: ""
+    },
+    {
+        id: "in2230",
+        title: "HyundaiとKiaがインド向けにSUVやハイブリッドなど新車6モデルを準備中",
+        desc: "HyundaiとKiaはインド市場向けに新世代SUV、ハイブリッド車、コンパクトEV、CNG車を組み合わせた計6車種の展開を準備している。",
+        url: "https://gaadiwaadi.com/6-new-hyundai-kia-cars-headed-to-india-suvs-hybrids-evs/",
+        source: "GaadiWaadi",
+        date: "2026-12-06",
+        tags: ["AI", "EV"],
+    
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2026/06/new-gen-hyundai-creta-spied-india.jpg",
+        note: ""
+    },
+    {
+        id: "in2231",
+        title: "ホンダAvancier、インドでは500万〜550万ルピーのフル装備単一グレードで投入予定",
+        desc: "2代目Honda Avancierはタイで発売済みで、2027年にインドなどアジア諸国でも投入される見込みだ。インド市場ではRs.50-55 lakhの価格帯で、フル装備の単一グレード構成が想定されている。",
+        url: "https://gaadiwaadi.com/new-honda-avancier-7-seater-suv-set-for-india-debut-in-2027/",
+        source: "GaadiWaadi",
+        date: "2026-12-06",
+        tags: [],
+    
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2026/12/Honda-Avancier-.jpg",
+        note: ""
+    },
+    {
+        id: "jp2413",
+        title: "アントリン、天井内装材を音響面とする技術で初の共同特許取得",
+        desc: "スペインの自動車内装部品大手アントリンは、米Mobility Audio Innovationsと共同開発した天井一体型車載音響技術で初の共同特許を取得した。独立したスピーカーを使わず天井内装材を振動させて音を放射し、配線削減による軽量化や内装デザインの自由度向上を実現する。",
+        url: "https://note.com/cfm_datalab/n/n9e591b4b9026",
+        source: "note",
+        date: "2026-12-06",
+        tags: ["音響"],
+    
+        sourceExcerpt: "天井内装材を振動させて音を放射することで、独立した従来型スピーカーを使用しない音響システムを構成できる。",
+        interiorScore: 98,
+        interiorReason: "Directly addresses interior material innovation (headliner as acoustic surface),",
+        imageInterior: true,
+        country: "jp",
+        img: "https://assets.st-note.com/production/uploads/images/345410369/rectangle_large_type_2_ddd9de76c7b96be0388f5baa3b3cc3e9.jpg?width=860",
         note: ""
     },
 ];

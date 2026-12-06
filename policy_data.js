@@ -248,5 +248,67 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "EUでは、補助金対象となる車両の判定において、組み立て場所だけでなく部品の来源も重要視する規則が提案されている。これにより、フランスで生産されたRenault 5 EVであっても「欧州製」として認められない可能性がある。",
       "title": "EU補助金規則案における部品原産地要件の導入検討"
     }
+  ],
+  "2026-12-06": [
+    {
+      "id": "policy-2026-12-06-1",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/gf9_1683-1024x683-large-1500x876.jpg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/05/chery-shifts-omoda-and-jaecoo-toward-petrol-suvs-in-germany-after-eu-hybrid-cap/"
+        ]
+      ],
+      "question": "TGの欧州向けハイブリッドモデルの設計要件や部品調達先は、この輸入制限の影響を受けないか",
+      "region": "EU",
+      "stage": "施行・適用中",
+      "summary": "EUの新しいハイブリッド車輸入制限がすでに発効した。これを受けて、Cheryは2027年ドイツ向けSUV戦略をガソリン車へシフトさせたと報じられている。",
+      "title": "EUハイブリッド車輸入制限の発効とCheryの戦略転換"
+    },
+    {
+      "id": "policy-2026-12-06-2",
+      "img": "https://im.rediff.com/1200-630/money/2025/apr/29april-auto.jpg",
+      "links": [
+        [
+          "www.rediff.com",
+          "https://www.rediff.com/business/report/us-tariffs-on-indian-auto-exports-impact-on-bharat-forge-motherson--others/20261204.htm"
+        ]
+      ],
+      "question": "TGの米国向け部品輸出において、関税対象外となる「core components」の定義範囲はどのようになっているか",
+      "region": "US",
+      "stage": "検討・審議中",
+      "summary": "米国は最大25%の関税を提案しており、二輪車やオフハイウェイタイヤが新たなリスクに直面する一方、コアコンポーネントは除外されている。自動車輸出業者には不均衡な影響が生じていると報じられている。",
+      "title": "米国による自動車関連品目への最大25%関税提案"
+    },
+    {
+      "id": "policy-2026-12-06-3",
+      "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261205-00010002-wcartop-000-1-view.jpg",
+      "links": [
+        [
+          "news.yahoo.co.jp",
+          "https://news.yahoo.co.jp/articles/e38b4fc19c4c9d95e707240213690b5fe2fe83c1"
+        ]
+      ],
+      "question": "TGのBEVモデルが東京都ZEV補助金の要件（航続距離、価格帯など）を満たすための設計基準は何か",
+      "region": "日本",
+      "stage": "施行・適用中",
+      "summary": "メルセデス・ベンツ「エレクトリックGLB」が東京都のZEV補助金（70万円）の適用対象となった。これは2026年12月2日の発表時に確認された情報である。",
+      "title": "東京都ZEV補助金のBEV適用事例"
+    },
+    {
+      "id": "policy-2026-12-06-4",
+      "img": "https://electriccarsreport.com/wp-content/uploads/2026/05/Renault-5-e-tech-UK.jpg?a3781e&a3781e",
+      "links": [
+        [
+          "electriccarsreport.com",
+          "https://electriccarsreport.com/2026/12/uk-ev-market-share-record-november-2026/"
+        ]
+      ],
+      "question": "TGの英国向け販売戦略において、ZEV義務化による規制リスクをヘッジするための在庫管理方針は何か",
+      "region": "UK",
+      "stage": "施行・適用中",
+      "summary": "英国ではZEV Mandateの目標達成が困難になりつつあり、メーカーは需要を補うために150億ポンドを費やしてEV需要を補助している。これは市場シェア上昇の背景にある要因として報じられている。",
+      "title": "英国ZEV義務化目標達成困難とメーカー補助支出"
+    }
   ]
 };
