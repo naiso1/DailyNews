@@ -219,5 +219,51 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "米司法省は、X7のルーフレールが中国製であることを隠して関税を回避したとしてBMWに2,370万ドルの罰金を科しました。これは原産地表示の虚偽申告に対する公的措置です。",
       "title": "中国製ルーフレールをメキシコ産と偽装したBMWへの罰金課徴"
     }
+  ],
+  "2026-12-06": [
+    {
+      "id": "policy-ext-2026-12-06-1",
+      "img": "https://s.yimg.com/lo/mysterio/api/6b6afc3fa31954581a0ffc50c6580d74a2f0d5bbc5b9a3466f59c8b91ccbea41/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_auto_wire_articles_747%2F08d22e67cd39a175156095d0d6083b13.jpg",
+      "links": [
+        [
+          "finance.yahoo.com",
+          "https://finance.yahoo.com/economy/policy/articles/white-house-aide-said-trump-203000923.html"
+        ]
+      ],
+      "question": "外装部品の輸入コスト増が現地調達や設計変更を促す圧力として、TGのサプライチェーンにどの程度影響しているか",
+      "region": "米国",
+      "stage": "施行・適用中",
+      "summary": "ホワイトハウスは25%の自動車関税で年間1000億ドル超の歳入を見込んでいた。しかしCBP（米国国境警備局）の記録では、2026会計年度の車・部品における実際の関税収は342億ドルとなっている。",
+      "title": "米国の自動車関税収が財政年度2026で342億ドルに"
+    },
+    {
+      "id": "policy-ext-2026-12-06-2",
+      "img": "https://s.yimg.com/lo/mysterio/api/471036af6af326007e936324cd1527fb5fcfd7e1d3e5304744772dcb3668695f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fbenzinga_79%2F821abf0e0f68ac91575aae48460a8522.jpg",
+      "links": [
+        [
+          "finance.yahoo.com",
+          "https://finance.yahoo.com/economy/policy/articles/trump-threat-double-canadian-auto-160010476.html"
+        ]
+      ],
+      "question": "北米域内の外装部品流通経路や原産地ルール変更が、TGの設計・調達戦略に与える潜在的な影響",
+      "region": "米国・カナダ",
+      "stage": "報道段階",
+      "summary": "トランプ大統領は1月1日からカナダ製車両の関税率を現在の2倍である50%に引き上げる可能性を示唆した。これはカナダの自動車産業に圧力をかける内容であり、報道段階の情報として伝えられている。",
+      "title": "米国のカナダ製自動車関税2倍化（50%）への脅し"
+    },
+    {
+      "id": "policy-ext-2026-12-06-3",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-ca/news/other/trumps-auto-tariffs-cost-importers-us-887-billion-as-total-bill-heads-toward-100-billion/ar-AA2iYmse"
+        ]
+      ],
+      "question": "外装樹脂や塗装材料などの輸入コスト上昇が、TGの現地生産比率向上や代替素材採用に与える影響",
+      "region": "米国",
+      "stage": "施行・適用中",
+      "summary": "トランプ大統領の自動車関連貿易政策により、アメリカ企業は約887億ドルのコストを負担している。総コストは1000億ドルという歴史的な節目に向かっている。",
+      "title": "米国の自動車貿易政策による輸入者負担が887億ドルに接近"
+    }
   ]
 };
