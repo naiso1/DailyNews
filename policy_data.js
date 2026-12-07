@@ -310,5 +310,82 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "英国ではZEV Mandateの目標達成が困難になりつつあり、メーカーは需要を補うために150億ポンドを費やしてEV需要を補助している。これは市場シェア上昇の背景にある要因として報じられている。",
       "title": "英国ZEV義務化目標達成困難とメーカー補助支出"
     }
+  ],
+  "2026-12-07": [
+    {
+      "id": "policy-2026-12-07-1",
+      "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261207-00010002-carv-000-1-view.jpg",
+      "links": [
+        [
+          "news.yahoo.co.jp",
+          "https://news.yahoo.co.jp/articles/342ca59fd6df77a5b1c72943b0bbe2d928dad62e"
+        ]
+      ],
+      "question": "この高率関税が、EU市場向けのTG調達コストやサプライヤー選定基準に具体的にどのような影響を与えているか",
+      "region": "EU",
+      "stage": "施行・適用中",
+      "summary": "EUは2024年に導入した中国製BEV向け追加関税を2026年10月時点でも維持している。従来の10%に最大35.3%を加えた合計税率は最大45.3%となる。",
+      "title": "中国製BEVへの最大45.3%輸入関税の継続適用"
+    },
+    {
+      "id": "policy-2026-12-07-2",
+      "img": "https://www.electrive.com/media/2026/12/volkswagen-id-polo-uk-grossbritannien-england-kennzeichen-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/07/eu-commission-seeks-to-avoid-brexit-tariffs-on-evs/"
+        ]
+      ],
+      "question": "2027年の原産地規則変更が、EU-UK間で流通するTGの部品構成要件やコスト構造にどのような制約をもたらすか",
+      "region": "EU/UK",
+      "stage": "検討・審議中",
+      "summary": "2027年1月1日に発効予定の厳格な原産地規則により、EUとUK間のEV輸出入に10%の関税が発生する可能性がある。欧州委員会はこれを回避するための具体的な提案を策定している。",
+      "title": "EU-UK間のEV向け原産地規則強化と関税回避提案"
+    },
+    {
+      "id": "policy-2026-12-07-3",
+      "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261207-00010001-carv-000-1-view.jpg",
+      "links": [
+        [
+          "news.yahoo.co.jp",
+          "https://news.yahoo.co.jp/articles/c92539be0df4a4a623b70f183afe5924023f9f7f"
+        ]
+      ],
+      "question": "来年度の補助金要件変更や予算縮小が、TGのBEV向け設計仕様や販売戦略にどのような影響を与えるか",
+      "region": "日本",
+      "stage": "施行・適用中",
+      "summary": "経済産業省は2026年10月21日にCEV補助金の補助額見直しを発表した。申請集中により11月中旬時点で残高が約121億円まで減少し、11月20日付で受付が終了している。",
+      "title": "CEV補助金の予算枯渇と来年度見直し方針の表明"
+    },
+    {
+      "id": "policy-2026-12-07-4",
+      "img": "https://www.electrive.com/media/2026/12/advenir-camion-electrique-2027-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/07/new-funding-rules-for-truck-charging-stations-in-france/"
+        ]
+      ],
+      "question": "この補助要件の変更が、TGの欧州向けEVモデルの充電器搭載仕様や販売地域戦略にどう影響するか",
+      "region": "フランス",
+      "stage": "施行・適用中",
+      "summary": "フランスのAdvenir資金提供プログラムは、重量車向け充電インフラへの補助金を再編し、物流拠点限定や最低台数などの既存制限を撤廃した。これにより混合利用サイトや海外領土も対象となった。",
+      "title": "仏Advenirプログラムによる充電インフラ補助要件の緩和"
+    },
+    {
+      "id": "policy-2026-12-07-5",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/2026-chery-factory-header-1024x576-large-1500x838.jpg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/07/chery-faces-south-africa-sales-ban-demand-as-regulators-probe-alleged-23667-vehicle-silent-recall/"
+        ]
+      ],
+      "question": "この安全調査の結果が、TGの南アフリカ市場向けTGの品質保証プロセスや部品調達基準にどのような変更を迫るか",
+      "region": "南アフリカ",
+      "stage": "検討・審議中",
+      "summary": "南アフリカの規制当局は、23,667台のTiggoおよびOmoda SUVにおけるブレーキ関連の無断リコール疑惑を調査中である。これに伴い、販売停止を求める声が上がっている。",
+      "title": "南アフリカ当局によるChery車の無断リコール調査と販売停止要求"
+    }
   ]
 };
