@@ -310,4 +310,4 @@ function createService({root,edition,article,comment,question,launchOverride,sha
   async function close(){closing=true;await Promise.allSettled([...connections.values()].map(closeConnection));}
   return {accountStatus,begin,frame,action,disconnect,cancel,current,getJob,submit,submitQuestion,retry,reportSource,recoverReport,close};
 }
-module.exports={createService,publicJob,safeConversation,identity,dpapi,preparePrompt};
+module.exports={createService,publicJob,safeConversation,identity,dpapi,preparePrompt,composerSelector:INPUT};

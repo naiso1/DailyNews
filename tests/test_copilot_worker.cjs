@@ -15,7 +15,10 @@ function fixture(options={}){
   const page={
     url:()=> 'https://copilot.cloud.microsoft/chat/',
     locator(selector){
-      if(selector.includes('editor-target'))return{isVisible:async()=>true,fill:async()=>state.filled++};
+      if(selector.includes('editor-target')){
+        const visible=!options.home || selector.includes('[contenteditable="true"][role="textbox"][aria-label="Copilot にメッセージしてください"]:visible');
+        return {isVisible:async()=>visible,fill:async()=>{assert.ok(visible,'hydrated home composer must be detected');state.filled++;}};
+      }
       if(selector.includes('生成を停止する'))return{isVisible:async()=>!!options.timeout};
       if(selector.includes('ダウンロード'))return{count:async()=>options.notFresh||state.sent&&!options.timeout?1:0,isVisible:async()=>true,click:async()=>state.download++};
       if(selector.includes('送信'))return{waitFor:async()=>{},click:async()=>{assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'phase.json'))).event,'sending');state.sent++;if(options.clickLost)throw new Error('lost after click');}};
@@ -28,7 +31,7 @@ function fixture(options={}){
 }
 (async()=>{
   assert.throws(()=>validateRequest({}),/INVALID_REQUEST/);
-  const successful=fixture();await generate(successful.page,successful.request);
+  const successful=fixture({home:true});await generate(successful.page,successful.request);
   assert.equal(successful.state.sent,1);assert.equal(successful.state.download,1);
   const receipt=JSON.parse(fs.readFileSync(path.join(successful.dir,'result.json')));
   assert.equal(receipt.provider,'copilot');assert.equal(receipt.imageModel,'');

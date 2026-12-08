@@ -2,6 +2,13 @@
 
 window.DAILYNEWS_RELEASE_HISTORY = [
   {
+    date: "2026-12-08",
+    title: "企画画像の生成をCopilotの新しい入力画面に対応",
+    items: [
+      "内装・外装の企画画像を作る際、Copilotのホーム画面が切り替わった後も入力欄を見つけられるようにしました。",
+    ],
+  },
+  {
     date: "2026-12-01",
     title: "Copilotの接続待ちと未送信の質問を改善",
     items: [

@@ -8,7 +8,7 @@ const AUTH = path.join(RUNTIME, 'auth.bin');
 const ENGINE = path.join(process.env.LOCALAPPDATA || '', 'DailyNewsRuntime/exabase/engine/playwright_engine.js');
 const ENGINE_SHA = '481517dd4230ab85afd490e5b3db491b0f599cd46f4e1e550aacaf8571353d76';
 const URL = 'https://copilot.cloud.microsoft/chat/';
-const INPUT = '#m365-chat-editor-target-element';
+const {composerSelector: INPUT} = require('../../windows-server/copilot-service');
 const DOWNLOAD = 'button[aria-label="ダウンロード"]';
 const fail = code => Object.assign(new Error(code), {safeCode:code});
 const emit = v => process.stdout.write(JSON.stringify(v)+'\n');
