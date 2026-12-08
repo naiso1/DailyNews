@@ -387,5 +387,52 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "南アフリカの規制当局は、23,667台のTiggoおよびOmoda SUVにおけるブレーキ関連の無断リコール疑惑を調査中である。これに伴い、販売停止を求める声が上がっている。",
       "title": "南アフリカ当局によるChery車の無断リコール調査と販売停止要求"
     }
+  ],
+  "2026-12-08": [
+    {
+      "id": "policy-2026-12-08-1",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/638d50fba31057c4b4b10695-large-1500x833.jpeg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/08/us-chinese-car-ban-could-also-hit-mercedes-benz-volvo-and-other-western-brands/"
+        ]
+      ],
+      "question": "TGの調達先やソフトウェア供給網に該当する中国系要素が含まれるか",
+      "region": "米国",
+      "stage": "報道段階",
+      "summary": "米国の中国製車両を対象とした禁止措置が、所有権・ソフトウェア・技術的関連を通じてMercedes-BenzやVolvoに影響を与える可能性がある。報道では具体的な法令名や適用日は示されていない。",
+      "title": "米国の中国車規制が欧州系ブランドに波及する可能性"
+    },
+    {
+      "id": "policy-2026-12-08-2",
+      "img": "https://www.electrive.com/media/2026/07/ladestation-ivy-charging-kanada-400x267.jpeg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/08/canada-will-not-reduce-ev-incentives-in-2027-after-all/"
+        ]
+      ],
+      "question": "TGのカナダ向けモデルがEVAPの対象要件を満たすか",
+      "region": "カナダ",
+      "stage": "施行・適用中",
+      "summary": "カナダ政府は、2026年2月に開始されたElectric Vehicle Affordability Program (EVAP)の補助金を2027年に削減せず維持する方針を示した。対象は電気自動車だけでなくプラグインハイブリッド車にも及ぶとされる。",
+      "title": "カナダ政府がEV購入補助金の維持を表明"
+    },
+    {
+      "id": "policy-2026-12-08-3",
+      "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261208-00010008-carv-000-1-view.jpg",
+      "links": [
+        [
+          "news.yahoo.co.jp",
+          "https://news.yahoo.co.jp/articles/66c7f3d7e4de1187e81999e86c977577011f3137"
+        ]
+      ],
+      "question": "TGの日本向けBEV/PHEV販売計画が補助金終了の影響を受けるか",
+      "region": "日本",
+      "stage": "施行・適用中",
+      "summary": "次世代自動車振興センターは、令和7年度補正予算によるクリーンエネルギー自動車導入促進補助金（CEV補助金）の申請受付を2026年11月20日に終了した。これは予算枯渇に伴う措置であり、今後の見直しや復活は経済産業省の発表待ちとなっている。",
+      "title": "日本のCEV補助金の申請受付が終了"
+    }
   ]
 };
