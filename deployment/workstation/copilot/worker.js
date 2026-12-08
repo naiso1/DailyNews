@@ -186,4 +186,4 @@ async function main(){
   finally{clearTimeout(timer);if(browser)await browser.close().catch(()=>{});release();}
 }
 if(require.main===module)main().catch(e=>{emit({status:'ERROR',code:e.safeCode||'COPILOT_UNAVAILABLE'});process.exitCode=1;});
-module.exports={validateRequest,generate};
+module.exports={validateRequest,generate,runtime,lock};

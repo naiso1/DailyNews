@@ -96,6 +96,25 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to create the release archive."
     }
+    # Only department-visible citation labels travel to IEWEB01. Never package
+    # the workstation catalog, private browser profile or retrieval receipts.
+    $catalog = Join-Path $env:LOCALAPPDATA 'DailyNewsRuntime\report-ideas\catalog.json'
+    if (Test-Path -LiteralPath $catalog) {
+        $methodMap = @{}
+        $entries = @((Get-Content -Raw -Encoding UTF8 -LiteralPath $catalog | ConvertFrom-Json))
+        $newPages = Join-Path (Split-Path $catalog) 'new-pages.json'
+        if (Test-Path -LiteralPath $newPages) {
+            $entries += @((Get-Content -Raw -Encoding UTF8 -LiteralPath $newPages | ConvertFrom-Json))
+        }
+        foreach ($entry in $entries) {
+            if ($entry.verified -ne $true -or $entry.key -cnotmatch '^[0-9a-f]{32}$' -or [int]$entry.page -lt 1) { continue }
+            $methodMap[$entry.key] = @{document=[string]$entry.document; page=[int]$entry.page; finding=[string]$entry.finding}
+        }
+        $manifestName = 'idea-report-methods.json'
+        [IO.File]::WriteAllText((Join-Path $temporaryDirectory $manifestName), (ConvertTo-Json $methodMap -Depth 4), (New-Object Text.UTF8Encoding($false)))
+        & tar.exe -rf $archive -C $temporaryDirectory $manifestName
+        if ($LASTEXITCODE -ne 0) { throw "Could not package report references." }
+    }
 }
 finally {
     Pop-Location

@@ -80,6 +80,12 @@ if (-not (Test-Path -LiteralPath $releasePath)) {
             }
         }
 
+        $reportFile = Join-Path $staging 'idea-report-methods.json'
+        if (Test-Path -LiteralPath $reportFile) {
+            $reportDir = Join-Path $root 'data\idea-report-methods'
+            New-Item -ItemType Directory -Path $reportDir -Force | Out-Null
+            Move-Item -LiteralPath $reportFile -Destination (Join-Path $reportDir "$ReleaseId.json") -Force
+        }
         Copy-Item -LiteralPath $sourceHtml -Destination (Join-Path $staging "index.html")
         [IO.File]::WriteAllText(
             (Join-Path $staging "release.json"),

@@ -16,7 +16,7 @@ from ニュース収集.currency_guard import CurrencyUnitError, repair_indian_p
 from dailynews.editions import get_edition
 from dailynews import exterior as exterior_rules
 from dailynews import exterior_papers
-from dailynews import idea_quality
+from dailynews import idea_quality, report_ideas
 from dailynews.prose import normalize_prose_whitespace
 from dailynews.exterior_tags import generate_tags as generate_exterior_tags
 from dailynews.event_tags import derive as derive_event_tags
@@ -2232,6 +2232,19 @@ def main():
             idea_quality.attach_verified_excerpts(items, highlight_cache)
             idea_source_cache = EDITION.root / "runtime" / EDITION.id / "idea-source-cache.json"
             idea_quality.enrich_originals(items, idea_source_cache)
+            report_choice = None
+            if (EDITION.id == "interior" and not args.dry_run and report_ideas.eligible(insight_date_label)
+                    and urlparse(args.llm_endpoint).hostname in {"127.0.0.1", "localhost", "::1"}):
+                try:
+                    recent_issues = re.split(r'\n\s*date:\s*"', insights_text, maxsplit=3)[1:3]
+                    recent_keys = re.findall(r'reportKey:\s*"([0-9a-f]{32})"', "".join(recent_issues))
+                    anchors = {country: [item for item in group if not _non_passenger_vehicle_kind(item)]
+                               for country, group in grouped.items()}
+                    report_choice = report_ideas.select(insight_date_label, anchors, report_ideas.catalog(), recent_keys)
+                    if not report_choice:
+                        print("[REPORT_IDEA] No verified method matched this issue.")
+                except (OSError, KeyError, TypeError, ValueError) as error:
+                    print(f"[REPORT_IDEA] Reference catalog unavailable: {type(error).__name__}")
             prompt_template = read_text_any(PROMPT_PATH) if PROMPT_PATH.exists() else ""
             analysis_out = {}
             ideas_out = {}
@@ -2338,6 +2351,18 @@ def main():
                         analysis_out[key] = analysis_final
                     quality_sources = [group[0] for group in select_idea_anchor_groups(grouped[key], need_count=len(grouped[key]))]
                     quality_sources = list({it["newsId"]: it for it in quality_sources}.values())
+                    if report_choice and key == report_choice[0]:
+                        _, anchor, method = report_choice
+                        try:
+                            idea_quality.enrich_originals([anchor], idea_source_cache, fetch_missing=True)
+                            retained_ideas = report_ideas.propose(
+                                insight_date_label, key, anchor, method, history_ideas,
+                                lambda prompt: call_llm(args.llm_endpoint, args.idea_model or EDITION.config.get("idea_generation", {}).get("model", args.llm_model), prompt, max_tokens=2600, temperature=0.2),
+                                extract_json_block, dedupe_ideas)
+                            if retained_ideas and anchor["newsId"] not in {s["newsId"] for s in quality_sources}:
+                                quality_sources.append(anchor)
+                        except Exception as error:
+                            print(f"[REPORT_IDEA] Ordinary ideas retained: {type(error).__name__}")
                     deduped, quality_report = idea_quality.generate_country(
                         EDITION.id, insight_date_label, key, quality_sources, history_ideas, retained_ideas,
                         lambda prompt: call_llm(args.llm_endpoint, args.idea_model or EDITION.config.get("idea_generation", {}).get("model", args.llm_model), prompt, max_tokens=2600, temperature=0.2),
@@ -2407,8 +2432,11 @@ def main():
                         if EDITION.id == "exterior":
                             entry_lines.append(f'                {{ id: {max_id}, img: "", title: "{title}", desc: "{desc}", sourceNewsIds: {source_ids_js} }},')
                         else:
+                            proof = ""
+                            if idea.get("reportKey"):
+                                proof = ", reportKey: " + json.dumps(idea["reportKey"]) + ", reportTrial: " + json.dumps(idea["verification"], ensure_ascii=False)
                             entry_lines.append(
-                                f"                {{ id: {max_id}, img: \"{PLACEHOLDER_IMG}\", title: \"{title}\", desc: \"{desc}\", imagePrompt: \"{image_prompt}\", sourceNewsIds: {source_ids_js} }},"
+                                f"                {{ id: {max_id}, img: \"{PLACEHOLDER_IMG}\", title: \"{title}\", desc: \"{desc}\", imagePrompt: \"{image_prompt}\", sourceNewsIds: {source_ids_js}{proof} }},"
                             )
                     entry_lines.append("            ],")
                 entry_lines.append("        }")

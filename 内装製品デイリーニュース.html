@@ -1323,6 +1323,13 @@ header.site-header {
             padding: 4px;
             line-height: 1.3;
         }
+        .idea-report { margin-top: .85rem; padding-top: .7rem; border-top: 1px solid #344857; color: #c9d9df; line-height: 1.65; overflow-wrap: anywhere; }
+        .idea-report summary { cursor: pointer; color: #99dfd0; font-weight: 700; }
+        .idea-report summary small { margin-left: .5em; font-weight: normal; color: #b8c8ce; }
+        .idea-report dl { border-left: 2px solid #609e91; margin: .5rem 0; padding-left: .8rem; }
+        .idea-report dt { margin-top: .5rem; font-weight: bold; }
+        .idea-report dd, .idea-report p { margin: .2rem 0; }
+        .idea-report p { font-size: .85rem; }
     </style>
     <style>
         #githubPagesMigration {
@@ -2596,6 +2603,15 @@ header.site-header {
             return "AI生成イメージ";
         }
 
+        let ideaReportMethods = {};
+        function renderIdeaReport(idea) {
+            const report = ideaReportMethods[idea.reportKey];
+            if (!report || !Number.isInteger(report.page) || !idea.reportTrial) return "";
+            return `<details class="idea-report"><summary>技術報告書の根拠 <small>PDF ${report.page}ページ</small></summary>
+                <dl><dt>報告書で確認したこと</dt><dd>${escapeHtml(report.finding)}</dd>
+                <dt>この企画で確かめること</dt><dd>${escapeHtml(idea.reportTrial)}</dd></dl>
+                <p>出典　${escapeHtml(report.document)}　p.${report.page}</p></details>`;
+        }
         function renderIdeaImage(idea) {
             const config = window.DAILYNEWS_CONFIG;
             const existingExteriorImage = config.id === "exterior"
@@ -3225,6 +3241,13 @@ header.site-header {
                     } catch (e) {
                         console.warn("Data scripts failed to load", e);
                     }
+                }
+                if (window.DAILYNEWS_CONFIG.id === "interior" && (window.DAILY_INSIGHTS || []).some(day =>
+                    Object.values(day.ideas || {}).some(ideas => Array.isArray(ideas) && ideas.some(idea => idea.reportKey)))) {
+                    try {
+                        const response = await fetch("/api/idea-report-methods", {credentials:"same-origin", cache:"no-store", signal:AbortSignal.timeout(4000)});
+                        if (response.ok) ideaReportMethods = await response.json();
+                    } catch { /* The news and its source articles remain available. */ }
                 }
                 if (window.DAILYNEWS_CONFIG.id === "exterior") {
                     await window.__publicationStatusReady;
@@ -4274,6 +4297,7 @@ header.site-header {
                                             </div>
                                         </div>
                                     </div>
+                                    ${renderIdeaReport(idea)}
                                 </div>
                             `;
                         });

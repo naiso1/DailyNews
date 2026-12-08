@@ -2515,6 +2515,15 @@ async function handleApi(request, response, requestUrl) {
     return;
   }
 
+  if (!IS_EXTERIOR && request.method === "GET" && requestUrl.pathname === "/api/idea-report-methods") {
+    if (!requireUser(request, response)) return;
+    const release = activeRelease();
+    const file = release && path.join(DATA_DIR, "idea-report-methods", release.releaseId + ".json");
+    const methods = file && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+    sendJson(response, 200, methods, {"Cache-Control":"private, no-store"});
+    return;
+  }
+
   if (request.method === "GET" && requestUrl.pathname === "/api/admin/weekly-reports") {
     if (!requireAdmin(request, response)) return;
     const reportFile = path.join(DATA_DIR, "weekly-reports.json");

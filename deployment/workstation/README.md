@@ -117,3 +117,10 @@ migration archives until the first scheduled production run has been verified.
 
 Do not run `google_search_script.py --help` for inspection: it has historical
 top-level collection side effects. Use AST-based tests instead.
+## 内装版のニュースと技術報告書を組み合わせた企画
+
+2026-12-08掲載日以降が対象。既存の日次処理で1号につき最大1案を候補にする。報告書の評価方法が記事と合い、比較試験・出典・既存の企画審査を通った場合に既存の企画枠へ入る。直近2号で使った方法を続けて採用しない。実行ログの `[REPORT_IDEA]` で判定を確認できる。
+
+無人検索には発行担当のWindowsアカウントで `node deployment/workstation/report-ideas.cjs --login` を実行し、専用Edgeで公式BOTにサインインする。`--check` は質問を送らず本人接続を確認する。個人用のCopilotの接続とは独立している。未接続時はページを確認済みの知見を参照する。適合する根拠がなければ通常の企画生成を続ける。
+
+ワークステーションの `%LOCALAPPDATA%\DailyNewsRuntime\report-ideas` に担当者設定、確認済みの知見と検索記録を保存する。PDF照合は日次実行用Pythonの `pypdf` を利用する（同フォルダーの `pdf-lib` にも配置可）。新しい資料は、公式引用で開いたPDFページに根拠の原文が存在し、その内容をローカルモデルで点検できたときだけ使う。Gitと画像生成に渡すのは一般化した着眼点から作った企画。報告書の出典と方法説明は内装版サーバーの認証付き経路で表示する。

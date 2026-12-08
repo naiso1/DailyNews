@@ -183,4 +183,4 @@ async function openSource(page,email,job,index,valid){
   valid();if(!signed)throw fail('REPORT_SOURCE_UNAVAILABLE');
   return signed;
 }
-module.exports={ask,openSource,documentUrl};
+module.exports={ask,openVerified,openSource,documentUrl};
