@@ -282,5 +282,22 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "EUは2024年に導入した中国製BEV向け追加関税を2026年10月時点で維持しており、合計税率は最大45.3%に達しています。これは中国政府の補助金による競争条件の歪みを防ぐための措置です。",
       "title": "中国製BEVへの追加関税（最大45.3%）の継続適用"
     }
+  ],
+  "2026-12-08": [
+    {
+      "id": "policy-ext-2026-12-08-1",
+      "img": "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/car_review_image_190/public/images/car-reviews/first-drives/legacy/ford_capri_explorer_0.jpg?itok=_tBAFWR2",
+      "links": [
+        [
+          "www.autocar.co.uk",
+          "https://www.autocar.co.uk/car-news/business/ford-blames-europes-ev-regulations-cologne-factory-closure"
+        ]
+      ],
+      "question": "TGの欧州向け外装部品供給において、EV比率上昇に伴う車体設計変更や生産拠点移転が、現地の調達条件や納期にどのような影響を与えるか",
+      "region": "EU",
+      "stage": "施行・適用中",
+      "summary": "Ford欧州責任者は、2028年のコルン工場閉鎖について、現在の需要水準では利益を出せないEU規制当局によるEV販売目標を理由に挙げた。報道では、同社が収益化のためにあらゆる手段を検討したとされている。",
+      "title": "EUのEV販売目標がコルン工場閉鎖要因と指摘"
+    }
   ]
 };
