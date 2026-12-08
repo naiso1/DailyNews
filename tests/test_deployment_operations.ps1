@@ -51,4 +51,29 @@ Assert ($global:DailyNewsTest_stops -eq 2 -and $global:DailyNewsTest_starts -eq 
 $global:DailyNewsTest_action.Arguments = '"C:\other-application\server.js"'
 Assert-Throws { & $restart -Edition exterior } 'Unexpected action'
 Assert ($global:DailyNewsTest_stops -eq 2 -and $global:DailyNewsTest_starts -eq 2) 'An unrelated task was stopped.'
+& {
+    $global:DailyNewsTest_action.Arguments = '"C:\Users\Administrator\Desktop\DailyNewsExterior\app\start-exterior.ps1"'
+    . $restart -Edition exterior | Out-Null
+    $entryJs = 'C:\Users\Administrator\Desktop\DailyNewsExterior\app\server.js'
+    $mockTask = [pscustomobject]@{State=3}
+    $mockTask | Add-Member ScriptMethod GetInstances { param($flags) return [pscustomobject]@{ Count=0 } }
+    $listener = [pscustomobject]@{LocalPort=8084; LocalAddress='127.0.0.1'; OwningProcess=2345}
+    $process = [pscustomobject]@{Handle=1; HasExited=$false; Stopped=$false}
+    $process | Add-Member ScriptMethod Kill { $this.Stopped=$true }
+    $process | Add-Member ScriptMethod WaitForExit { param($ms) return $this.Stopped }
+    $process | Add-Member ScriptMethod Dispose {}
+    $nodeExe = 'C:\Program Files\nodejs\node.exe'
+    $info = [pscustomobject]@{ExecutablePath=$nodeExe; CommandLine='"C:\Program Files\nodejs\node.exe" C:\other\server.js'}
+    function Get-NetTCPConnection { param($State,$ErrorAction) return $listener }
+    function Get-Process { param($Id,$ErrorAction) Assert ($Id -eq $listener.OwningProcess) 'Wrong PID'; return $process }
+    function Get-CimInstance { param($ClassName,$Filter,$ErrorAction) return $info }
+    Assert-Throws { Stop-DetachedExteriorListener $mockTask $entryJs 8084 } 'not the installed exterior server'
+    Assert (!$process.Stopped) 'Unrelated port owner was stopped'
+    $mockTask.State = 4
+    Assert-Throws { Stop-DetachedExteriorListener $mockTask $entryJs 8084 } 'running instance'
+    $mockTask.State = 3
+    $info.CommandLine = '"' + $nodeExe + '" ' + $entryJs
+    Stop-DetachedExteriorListener $mockTask $entryJs 8084
+    Assert $process.Stopped 'Detached exterior listener remained running'
+}
 Write-Output 'PASS: remote success/error/timeout cleanup and edition-specific restart guards'
