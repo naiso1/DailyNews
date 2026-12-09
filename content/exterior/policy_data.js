@@ -299,5 +299,66 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "Ford欧州責任者は、2028年のコルン工場閉鎖について、現在の需要水準では利益を出せないEU規制当局によるEV販売目標を理由に挙げた。報道では、同社が収益化のためにあらゆる手段を検討したとされている。",
       "title": "EUのEV販売目標がコルン工場閉鎖要因と指摘"
     }
+  ],
+  "2026-12-09": [
+    {
+      "id": "policy-ext-2026-12-09-1",
+      "img": "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/image-136.png?resize=640%2C421&ssl=1",
+      "links": [
+        [
+          "chinaevhome.com",
+          "https://chinaevhome.com/2026/12/09/china-proposes-mandatory-ev-crash-safety-rule-with-60-minute-no-fire-standard/"
+        ]
+      ],
+      "question": "この新基準は外装樹脂やバンパー設計に直接影響するか、またサプライヤーへの技術要件として具体的に何が追加されるか",
+      "region": "中国",
+      "stage": "検討・審議中",
+      "summary": "中国工業情報化部（MIIT）は、衝突後のEVバッテリーについて60分間の発火・爆発禁止を義務付ける規制強化案を提案した。バッテリーパックの固定位置維持や電解液漏れ防止など、熱暴走対策の基準が引き上げられる内容である。",
+      "title": "中国MIIT、衝突後60分間発火禁止のEVバッテリー安全基準案を提案"
+    },
+    {
+      "id": "policy-ext-2026-12-09-2",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-ca/news/other/canada-and-us-near-compromise-on-auto-tariffs-as-trump-s-threatened-50-levy-approaches-sources-say/ar-AA2j9Fli"
+        ]
+      ],
+      "question": "関税妥協案が成立した場合、北米向け外装部品の調達コストや現地生産要件に変更が生じるか",
+      "region": "北米",
+      "stage": "報道段階",
+      "summary": "カナダと米国は自動車関税に関する妥協案に向けて動きつつあると報じられている。トランプ氏が脅していた50%の課税が目前に迫る中、両国の交渉が進展している可能性がある。",
+      "title": "カナダと米国、自動車関税の妥協案に接近との報道"
+    },
+    {
+      "id": "policy-ext-2026-12-09-3",
+      "img": "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/image-133.png?resize=640%2C732&ssl=1",
+      "links": [
+        [
+          "chinaevhome.com",
+          "https://chinaevhome.com/2026/12/09/byd-launches-ti7-in-mexico-as-eu-design-ban-leaves-americas-sales-unaffected/"
+        ]
+      ],
+      "question": "EUのデザイン規制が具体的にどの外装要素（ドアハンドル、バンパー形状など）を対象としているか、また北米市場への波及影響はあるか",
+      "region": "欧州・北米",
+      "stage": "施行・適用中",
+      "summary": "EUでの法的摩擦（デザイン規制）を回避するため、BYDはプラグインハイブリッド車Ti7をメキシコ市場へ出荷した。EU外市場を活用して販売基盤を維持する戦略である。",
+      "title": "EUのデザイン規制によりBYDがメキシコ向けにTi7を輸出開始"
+    },
+    {
+      "id": "policy-ext-2026-12-09-4",
+      "img": "https://www.electrive.com/media/2019/01/luxemburg-luxembourg-symbolbild-400x200.png",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/09/cvc-recipients-in-luxembourg-receive-e300-monthly-leasing-subsidy-for-electric-cars/"
+        ]
+      ],
+      "question": "この補助金要件に外装仕様（例：特定カラーや樹脂部品の使用）に関する条件が含まれるか",
+      "region": "欧州（ルクセンブルク）",
+      "stage": "施行・適用予定",
+      "summary": "ルクセンブルクは2027年1月1日から低所得者世帯向けのEVソーシャルリース制度を導入し、月額300ユーロの補助金を提供すると発表した。環境大臣Serge Wilmesが推進する政策である。",
+      "title": "ルクセンブルク、2027年1月からEVリース月額300ユーロ補助金を導入予定"
+    }
   ]
 };
