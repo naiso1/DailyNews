@@ -434,5 +434,52 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "次世代自動車振興センターは、令和7年度補正予算によるクリーンエネルギー自動車導入促進補助金（CEV補助金）の申請受付を2026年11月20日に終了した。これは予算枯渇に伴う措置であり、今後の見直しや復活は経済産業省の発表待ちとなっている。",
       "title": "日本のCEV補助金の申請受付が終了"
     }
+  ],
+  "2026-12-09": [
+    {
+      "id": "policy-2026-12-09-1",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/assembly-workers-install-the-battery-pack-for-a-new-energy-vehicle_almamy_td7pe4-1400x921-1.jpg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/09/chinas-2028-ev-crash-rules-require-60-minute-fire-free-batteries-and-target-high-voltage-arcs/"
+        ]
+      ],
+      "question": "TGの電池モジュール設計や配線構造で、この60分耐性およびアーク対策をクリアするための具体的な技術的変更点は何か",
+      "region": "中国",
+      "stage": "検討・審議中",
+      "summary": "中国は2028年適用を想定したEV衝突安全規則案において、国際基準に準拠した60分の電池火災耐性を求めている。また、高電圧電気アークに対する厳しい新たな検査項目を追加している。",
+      "title": "中国の2028年EV衝突安全規則案で電池火災耐性60分と高電圧アーク対策が要求"
+    },
+    {
+      "id": "policy-2026-12-09-2",
+      "img": "https://www.electrive.com/media/2019/01/luxemburg-luxembourg-symbolbild-400x200.png",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/09/cvc-recipients-in-luxembourg-receive-e300-monthly-leasing-subsidy-for-electric-cars/"
+        ]
+      ],
+      "question": "TGが対象とするモデルやリース条件において、この補助金要件を満たすための車両仕様や販売チャネルの変更は必要か",
+      "region": "ルクセンブルク",
+      "stage": "施行・適用予定",
+      "summary": "ルクセンブルクは2027年1月1日から、低所得世帯向けのEVソーシャル・リーシングプログラムを導入する。これにより月額300ユーロの補助金が提供される予定である。",
+      "title": "ルクセンブルクで2027年1月よりEVリース向け月額300ユーロの補助金制度開始"
+    },
+    {
+      "id": "policy-2026-12-09-3",
+      "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261209-00010003-wcartop-000-1-view.jpg",
+      "links": [
+        [
+          "news.yahoo.co.jp",
+          "https://news.yahoo.co.jp/articles/67eb5bd40eb5c49a6b5583a6688122c6b2b804ac"
+        ]
+      ],
+      "question": "TGの北米向けEV戦略において、この補助金終了後の価格設定や販売計画はどのように調整されているか",
+      "region": "米国",
+      "stage": "施行・適用中",
+      "summary": "米国では連邦政府の新車向けクリーンビークル税額控除が2025年9月末をもって終了した。これにより、駆け込み需要の反動などで市場環境に変化が生じている。",
+      "title": "米国の新車向けクリーンビークル税額控除（最大7,500ドル）が2025年9月末に終了"
+    }
   ]
 };
