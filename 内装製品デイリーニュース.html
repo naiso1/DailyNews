@@ -1812,6 +1812,7 @@ header.site-header {
         // New????????????New?????
         function isNewContent(itemOrDate) {
             if (itemOrDate && typeof itemOrDate === "object" && itemOrDate.duplicateOf) return false;
+            if (itemOrDate?.country === "policy") return !itemOrDate.isPolicyHighlight && isNewContent(itemOrDate.date);
             // Reviewed additions can join an issue without rewriting the source date.
             const supplementDate = itemOrDate?.supplementIssueDate;
             if (/^\d{4}-\d{2}-\d{2}$/.test(supplementDate || "") && NEW_DATE_RANGE.start && NEW_DATE_RANGE.end
@@ -1875,8 +1876,12 @@ header.site-header {
             return NEWS_DATA.filter(isNewsListItem);
         }
 
+        function worldNewsData() {
+            return NEWS_DATA.concat(policyStories());
+        }
+
         function getNewCounts(data) {
-            const counts = { world: 0, jp: 0, cn: 0, in: 0, us: 0, eu: 0, paper: 0 };
+            const counts = { world: 0, jp: 0, cn: 0, in: 0, us: 0, eu: 0, paper: 0, policy: 0 };
             if (!data) return counts;
             data.forEach(item => {
                 if (!isNewsListItem(item)) return;
@@ -1888,10 +1893,8 @@ header.site-header {
         }
 
         function updateNewCountBadges() {
-            const counts = getNewCounts(NEWS_DATA);
-            counts.policy = Object.entries(window.DAILYNEWS_POLICY_ISSUES || {})
-                .filter(([day]) => day >= NEW_DATE_RANGE.start && day <= NEW_DATE_RANGE.end)
-                .reduce((sum, [, cards]) => sum + cards.length, 0);
+            const items = worldNewsData();
+            const counts = getNewCounts(items);
             document.querySelectorAll("#countryFilters .new-count").forEach(el => {
                 const country = el.dataset.country;
                 const count = counts[country] || 0;
@@ -1905,7 +1908,7 @@ header.site-header {
             });
 
             const tagCounts = { all: counts.world };
-            NEWS_DATA.forEach(item => {
+            items.forEach(item => {
                 if (!isNewsListItem(item)) return;
                 if (!isNewContent(item)) return;
                 [...new Set(item.tags || [])].forEach(tag => {
@@ -2357,6 +2360,7 @@ header.site-header {
         const COUNTRY_NAMES = { jp: "日本", cn: "中国", in: "インド", us: "米国", eu: "欧州", paper: "論文", policy: "法規・政策" };
         const TREND_TOPIC_NAMES = { design: "デザイン", market: "市場", regulation: "規制", materials: "材料", competitor: "競合" };
         function newsCategoryLabel(item) {
+            if (item.country === "policy") return "法規・政策";
             if (window.DAILYNEWS_CONFIG.id !== "exterior") return "";
             if (item.contentCategory !== "trend") return "製品・技術";
             return "トレンド・マーケット" + (TREND_TOPIC_NAMES[item.trendTopic] ? ` / ${TREND_TOPIC_NAMES[item.trendTopic]}` : "");
@@ -3260,16 +3264,15 @@ header.site-header {
                     normalizeIsNewFlags(NEWS_DATA);
                     loadFavorites();
                     if (favoriteIds.size) {
-                        const validNews = new Set(NEWS_DATA.map(n => n.id));
+                        const validNews = new Set(worldNewsData().map(n => n.id));
                         const validIdeas = new Set(buildIdeaIndex().keys());
                         const filtered = [...favoriteIds].filter(id => validNews.has(id) || validIdeas.has(id));
                         favoriteIds = new Set(filtered);
                         saveFavorites();
                     }
                     updateFavoritesToggle();
-                    document.getElementById("totalCount").textContent = visibleNewsData().length;
                     updateNewCountBadges();
-                    const newCounts = getNewCounts(NEWS_DATA);
+                    const newCounts = getNewCounts(worldNewsData());
                     if (newCounts.world > visibleLimit) {
                         visibleLimit = newCounts.world;
                     }
@@ -3284,7 +3287,7 @@ header.site-header {
 
                 const tagFilters = document.getElementById("tagFilters");
                 const baseTags = window.DAILYNEWS_CONFIG.id === "exterior" ? EXTERIOR_TAG_RULES.map(rule => rule.tag) : ALL_TAGS;
-                const displayTags = [...new Set([...window.DailyNewsEventTags.labels, ...baseTags, ...NEWS_DATA.flatMap(n => n.tags || [])])];
+                const displayTags = [...new Set([...window.DailyNewsEventTags.labels, ...baseTags, ...worldNewsData().flatMap(n => n.tags || [])])];
                 displayTags.forEach(tag => {
                     const chip = document.createElement("span");
                     chip.className = "chip";
@@ -3306,7 +3309,7 @@ header.site-header {
                     });
                 }
 
-                document.getElementById("totalCount").textContent = visibleNewsData().length;
+                document.getElementById("totalCount").textContent = worldNewsData().filter(isNewsListItem).length;
                 updateNewCountBadges();
 
                 restoreFilterStateFromURL({ render: false });
@@ -3700,7 +3703,7 @@ header.site-header {
                 <div class="thumb">${renderPolicyImage(image)}
                     <span class="country-badge">${COUNTRY_FLAGS.policy} ${escapeHtml(card.region)}</span>
                     <span class="relevance-badge">${escapeHtml(card.stage)}</span>
-                    ${showNew && isNewContent(card.date) ? '<span class="new-badge">New</span>' : ''}
+                    ${showNew && isNewContent(card) ? '<span class="new-badge">New</span>' : ''}
                     ${photo ? `<a class="policy-photo-credit" href="${escapeHtml(photo)}" target="_blank" rel="noopener noreferrer">参考画像 · ${escapeHtml(new URL(photo).hostname.replace(/^www\./, ""))}</a>` : ''}
                 </div>
                 <div class="content">
@@ -3774,8 +3777,17 @@ header.site-header {
                 from = "";
             }
             const policyView = activeCountries.has("policy");
+            const policySection = document.getElementById("policySection");
+            if (policySection.hidden === policyView) {
+                // Only the visible list owns the article's ID and comment controls.
+                const previousList = policyView ? document.getElementById("newsGrid") : policySection;
+                previousList.querySelectorAll(".policy-story").forEach(card => {
+                    card._disposeNewsImageCarousel?.();
+                    card.remove();
+                });
+            }
             document.body.classList.toggle("policy-view", policyView);
-            document.getElementById("policySection").hidden = !policyView;
+            policySection.hidden = !policyView;
             if (policyView) {
                 if (!preserveCards) renderPolicyNews(from, to, searchText);
                 updateRankingVisibility();
@@ -3786,7 +3798,7 @@ header.site-header {
             }
 
             // 1. Filter
-            const listData = favoritesOnly && activeCountries.has("world") ? NEWS_DATA.concat(policyStories()) : NEWS_DATA;
+            const listData = activeCountries.has("world") ? worldNewsData() : NEWS_DATA;
             let filteredData = listData.filter(n => {
                 if (!isNewsListItem(n)) return false;
                 // Country Filter
@@ -3794,7 +3806,8 @@ header.site-header {
                 if (favoritesOnly && !isFavorite(n.id)) return false;
                 if (newOnly && !isNewContent(n)) return false;
 
-                const searchable = (n.id + " " + n.title + " " + n.desc + " " + (n.summary || "") + " " + (n.note || "") + " " + n.tags.join(" ") + " " + newsCategoryLabel(n)).toLowerCase();
+                const searchable = [n.id, n.title, n.desc, n.summary, n.note, ...n.tags, newsCategoryLabel(n),
+                    n.region, n.stage, n.question].join(" ").toLowerCase();
 
                 // Tag Filter (tag text can match title/desc as well)
                 if (!activeTags.has("all")) {
@@ -3813,7 +3826,7 @@ header.site-header {
             });
 
             const hasActiveFilter = Boolean(searchText || from || to || !activeTags.has("all") || !activeCountries.has("world") || favoritesOnly || newOnly);
-            const availableNews = visibleNewsData();
+            const availableNews = listData.filter(isNewsListItem);
             if (!hasActiveFilter && filteredData.length === 0 && availableNews.length > 0) {
                 filteredData = [...availableNews];
             }
@@ -3971,7 +3984,7 @@ header.site-header {
 
         window.refreshNewsVisibility = () => {
             window.dailyNewsCopilotCompanion?.refreshArticle?.();
-            document.getElementById("totalCount").textContent = visibleNewsData().length;
+            document.getElementById("totalCount").textContent = worldNewsData().filter(isNewsListItem).length;
             updateNewCountBadges();
             refreshNewsWithoutInterruptingComments();
         };
@@ -3983,7 +3996,8 @@ header.site-header {
             params.delete("copilot");
             const latestDate = getLatestDate(NEWS_DATA);
             const exteriorNoNew = window.DAILYNEWS_CONFIG.id === "exterior"
-                && (!window.EXTERIOR_PUBLICATION_STATUS || window.EXTERIOR_PUBLICATION_STATUS.selected_count === 0);
+                && (!window.EXTERIOR_PUBLICATION_STATUS || window.EXTERIOR_PUBLICATION_STATUS.selected_count === 0)
+                && !getNewCounts(worldNewsData()).policy;
             const oneDayOverride = window.DAILYNEWS_CONFIG.id === "exterior" ? null : INITIAL_DATE_RANGE_OVERRIDES[getTodayKey()];
             const defaultFrom = exteriorNoNew ? "" : (oneDayOverride?.start || NEW_DATE_RANGE.start || latestDate || getTodayKey());
             const defaultTo = oneDayOverride?.end || NEW_DATE_RANGE.end || latestDate || getTodayKey();
@@ -4012,7 +4026,7 @@ header.site-header {
             const requestedInsightsLimit = Number(params.get("insights"));
             visibleLimit = Number.isFinite(requestedLimit) && requestedLimit >= 30
                 ? requestedLimit
-                : Math.max(30, newOnly ? getNewCounts(NEWS_DATA).world : 30);
+                : Math.max(30, newOnly ? getNewCounts(worldNewsData()).world : 30);
             insightsVisibleLimit = Number.isFinite(requestedInsightsLimit) && requestedInsightsLimit >= 1
                 ? requestedInsightsLimit
                 : 1;

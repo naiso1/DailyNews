@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '..', '内装製品デイリーニュース.html'), 'utf8');
-const elements = Object.fromEntries(['dateFrom', 'dateTo', 'dateBasis', 'searchInput', 'sortOrder', 'contentCategory', 'policySection', 'policyResults', 'policyPeriod', 'policyHighlightResults', 'policyLoadMoreBtn']
+const elements = Object.fromEntries(['dateFrom', 'dateTo', 'dateBasis', 'searchInput', 'sortOrder', 'newsGrid', 'contentCategory', 'policySection', 'policyResults', 'policyPeriod', 'policyHighlightResults', 'policyLoadMoreBtn']
   .map(id => [id, {value: '', hidden: false, querySelectorAll: () => [], classList: {toggle() {}}}]));
 const location = {pathname: '/exterior/', search: ''};
 const history = {state: {}, pushState(state, title, url) {
@@ -29,28 +29,22 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'dailynews_policy.js'
 for (const name of ['getTodayKey', 'getLatestDate', 'setNewDateRangeFromNews', 'getDateFilterBasis',
   'getNewsFilterDate', 'matchesNewsDateRange', 'isShowingDefaultNewRange', 'isNewContent',
   'isGloballyHidden', 'getNewCounts', 'applyFilters', 'restoreFilterStateFromURL', 'updateURL',
-  'isNewsListItem', 'getNewsLookup', 'resolveNewsItem', 'renderPolicyNews', 'policyStories',
+  'isNewsListItem', 'getNewsLookup', 'resolveNewsItem', 'renderPolicyNews', 'policyStories', 'worldNewsData',
   'renderPolicyStory', 'renderPolicyImage', 'safeNewsSourceUrl', 'escapeHtml', 'updateLoadMoreButton',
   'captureFilterState', 'restoreRankingState', 'handleCountryClick', 'handleTagClick', 'loadMore']) {
   const start = html.indexOf(`        function ${name}(`);
   assert(start >= 0, name);
   const end = html.indexOf('\n        }', start) + '\n        }'.length;
-  vm.runInContext(html.slice(start, end), context);
+  let source = html.slice(start, end);
+  if (name === 'applyFilters') source = source.slice(0, source.indexOf('const hasActiveFilter =')) + 'captureFiltered(filteredData); }';
+  vm.runInContext(source, context);
 }
 
 // Stop the production filter immediately before sorting/rendering; exercise its real predicate.
-const stopAfterFilter = new Error('filter captured');
-const realApplyFilters = context.applyFilters;
 let filtered = [];
-context.applyFilters = () => {
-  try { realApplyFilters(); } catch (error) { if (error !== stopAfterFilter) throw error; }
-};
+context.captureFiltered = rows => { filtered = Array.from(rows); };
 function installNews(rows) {
   context.NEWS_DATA = rows;
-  Object.defineProperty(rows, 'filter', {configurable: true, value(predicate) {
-    filtered = Array.prototype.filter.call(this, predicate);
-    throw stopAfterFilter;
-  }});
 }
 function show() { context.applyFilters(); return filtered.map(item => item.id); }
 function open(search = '') { location.search = search; context.restoreFilterStateFromURL({render: false}); }
@@ -170,6 +164,21 @@ assert(!show().includes(supplement.id), 'exterior source filter excludes earlier
 open('?dateBasis=source&from=2026-08-01&to=2026-08-01');
 assert.deepEqual(show(), [supplement.id]);
 context.window.DAILYNEWS_POLICY_ISSUES = {'2026-09-17': [{region:'米国',stage:'改正案',title:'外装灯火の試験',summary:'外装の説明',question:'条件は？',links:[['出典','https://example.test/lamps']]}]};
+for (const edition of ['interior', 'exterior']) {
+  context.window.DAILYNEWS_CONFIG.id = edition;
+  const id = 'policy-2026-09-17-1';
+  open();
+  assert(show().includes(id), 'world New includes a daily policy in either edition');
+  assert.equal(context.getNewCounts(context.worldNewsData()).policy, 1);
+  open('?countries=jp');
+  assert(!show().includes(id), 'country feeds keep their regional articles');
+  open('?q=改正案');
+  assert.deepEqual(show(), [id], 'world search can use the policy stage');
+  context.window.interactionsData = {[id]: {hidden: true}};
+  assert(!show().includes(id));
+  assert.equal(context.getNewCounts(context.worldNewsData()).policy, 0);
+  context.window.interactionsData = {};
+}
 open('?countries=policy&from=2026-09-17&to=2026-09-17');
 show();
 assert(context.activeCountries.has('policy'));

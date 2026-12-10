@@ -27,10 +27,23 @@ def check(browser, origin, edition):
     page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
     page.route("https://cdn.motor1.com/**", lambda route: route.fulfill(
         content_type="image/webp", path=ROOT / "page_images/policy_cover.webp"))
+    page.goto(base + "/")
+    world_cards = page.locator("#newsGrid .policy-story")
+    expect(world_cards).to_have_count(3)
+    expect(page.locator("#newsGrid .card")).to_have_count(4)
+    expect(page.locator('.new-count[data-country="world"]')).to_have_text("New 4")
+    expect(page.locator('.new-count[data-country="policy"]')).to_have_text("New 3")
+    world_id = world_cards.first.get_attribute("data-news-id")
+    page.locator(".release-history-confirm").click()
+    page.locator("#policyChip").click()
+    expect(page.locator("#card-" + world_id)).to_have_count(1)
+    expect(page.locator("#policyResults #card-" + world_id)).to_be_visible()
+    page.locator('#countryFilters [data-country="world"]').first.click()
+    expect(page.locator("#card-" + world_id)).to_have_count(1)
+    expect(page.locator("#newsGrid #card-" + world_id)).to_be_visible()
     page.goto(base + "/?countries=policy")
     expect(page.locator("#policyHighlightResults article")).to_have_count(5)
     expect(page.locator("#policyResults article")).to_have_count(3)
-    page.locator(".release-history-confirm").click()
     expect(page.locator("#policyChip .policy-icon")).to_be_visible()
     expect(page.locator("#policyResults .new-badge")).to_have_count(3)
     expect(page.locator("#policyHighlightResults .new-badge")).to_have_count(0)
@@ -144,7 +157,7 @@ def check(browser, origin, edition):
         expect(overlay).to_be_visible()
         expect(overlay.locator(".release-history-list")).to_contain_text("過去の注目法規")
         expect(overlay.locator(".release-history-list")).to_contain_text("外装版に「法規・政策」を追加")
-        expect(overlay.locator(".release-history-entry").first).to_contain_text("法規・政策でも過去の日別記事を表示")
+        expect(overlay.locator(".release-history-list")).to_contain_text("世界版のニュース一覧に法規・政策を追加")
         assert overlay.evaluate("el => el.scrollWidth <= el.clientWidth")
         overlay.locator(".release-history-confirm").click()
     ctx.close()
@@ -172,13 +185,14 @@ def verify(edition):
         policy_file.write_text(prefix + json.dumps({"2026-11-24": [older], "2026-11-25": cards}) + ";", encoding="utf-8")
         (release / "publication_status.json").write_text(json.dumps({
             "edition_id": "exterior", "status": "published", "processed_through": "2026-11-25",
-            "target_dates": ["2026-11-25"], "selected_count": 1,
+            "target_dates": ["2026-11-25"], "issue_date": "2026-11-25", "selected_count": 1, "selected_news_ids": ["jp1"],
+            "lookback_start": "2026-11-19", "source_dates": ["2026-11-25"], "supplemental_count": 0,
         }), encoding="ascii")
         html = (ROOT / "内装製品デイリーニュース.html").read_text(encoding="utf-8")
         html = re.sub(r'const NEW_DATE_RANGE_OVERRIDE = .*?;', 'const NEW_DATE_RANGE_OVERRIDE = { start: "2026-11-25", end: "2026-11-25" };', html)
         (release / "index.html").write_text(html, encoding="utf-8")
         (release / "news_data.js").write_text(
-            'window.LOADED_NEWS_DATA=[{id:"jp1",country:"jp",title:"記事",desc:"確認",date:"2026-11-24",tags:[],isNew:true}];',
+            'window.LOADED_NEWS_DATA=[{id:"jp1",country:"jp",title:"記事",desc:"確認",date:"2026-11-25",tags:[],isNew:true}];',
             encoding="utf-8")
         (release / "insights_data.js").write_text("window.DAILY_INSIGHTS=[];", encoding="ascii")
         with socket.socket() as sock:

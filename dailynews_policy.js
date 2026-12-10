@@ -20,7 +20,8 @@ window.DailyNewsPolicy = (() => {
     const daily = Object.entries(issues || {}).flatMap(([date, cards]) =>
       cards.map((card, i) => ({ ...card, date, id: card.id || `policy-${date}-${i + 1}` })));
     const next = new Map();
-    for (const card of daily.concat(highlights?.cards || [])) {
+    const archive = (highlights?.cards || []).map(card => ({ ...card, isPolicyHighlight: true }));
+    for (const card of daily.concat(archive)) {
       if (!/^policy-[a-z0-9][a-z0-9-]{0,92}$/.test(card.id)) continue;
       const [source, url] = card.links?.[0] || [];
       const text = [card.title, card.summary, card.question].join(" ");
