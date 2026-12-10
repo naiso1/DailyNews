@@ -10,6 +10,7 @@ import json
 import re
 from pathlib import Path
 from .article_text import trim_article_noise
+from . import idea_novelty
 from .idea_components import COMPONENT_PATTERNS, COMPONENT_TOPICS
 
 VERSION = "2026-10-06-v1"
@@ -283,13 +284,14 @@ sourceNewsIdsは実際の根拠のIDのみ、sourceQuotesはその原文の連�
 """
 
 
-def generate_country(edition, date, country, sources, history, retained, call, decode, dedupe, *, max_attempts=4, source_loader=None, rescue_attempts=0):
+def generate_country(edition, date, country, sources, history, retained, call, decode, dedupe, *, max_attempts=4, source_loader=None, rescue_attempts=0, novelty_history=None, current_issue=()):
     kept = [i for i in retained if is_reviewed(i, sources)][:2]
     rejected, attempts, repairs = [], 0, 0
     tried_ids = set()
     unavailable_ids = set()
     rescue_count, source_attempts = 0, []
     supplement_ids = set()
+    deferred = []
     for attempt in range(max_attempts + max(0, min(rescue_attempts, 2))):
         if len(kept) == 2 or not sources:
             break
@@ -338,6 +340,8 @@ def generate_country(edition, date, country, sources, history, retained, call, d
         source_attempts.append({"stage": "supplement" if rescue else "initial", "sourceNewsIds": [s["newsId"] for s in chosen]})
         try:
             prompt = generation_prompt(edition, date, country, chosen, history, kept, rejected)
+            if novelty_history is not None:
+                prompt += idea_novelty.guidance(chosen, kept + novelty_history)
             if rescue:
                 prompt += "\n不足分の補充段階。根拠は上記の1記事に限定する。完成済み案とは異なる部位または働きを一つ選び、原文の事実と未検証の開発案を分ける。記事にない既存の固定方法や不具合を補わない。原文の部品を使った比較用試作品として提案し、変更が価値につながる仕組みと、その価値を直接比べる指標を書く。安全や強度が関わる保持部の変更では成立性の確認も含める。\n"
                 component_text = focus_evidence(chosen[0], edition)
@@ -375,9 +379,28 @@ def generate_country(edition, date, country, sources, history, retained, call, d
                 if not unique:
                     rejected.append({"title": idea["title"], "reason": "過去案・完成済み案に類似、または対象外", "candidate": idea})
                 elif len(kept) < 2:
+                    if novelty_history is not None:
+                        reason = idea_novelty.conflict(idea, kept + novelty_history, call, decode)
+                        if reason:
+                            rejected.append({"title": idea["title"], "reason": reason})
+                            continue
+                        repeated = idea_novelty.repeated_method(idea, [*current_issue, *kept])
+                        if repeated:
+                            deferred.append(idea)
+                            rejected.append({"title": idea["title"], "reason": f"当号に「{repeated}」が複数ある。他の仕組みを優先して再検討する"})
+                            continue
                     kept.append(idea)
         except Exception as error:
             rejected.append({"reason": "企画生成を完了できない: " + type(error).__name__})
+    for idea in deferred:
+        if len(kept) >= 2:
+            break
+        # The historical comparison already passed. Check siblings added since.
+        try:
+            if dedupe([idea], kept, 1) and not idea_novelty.conflict(idea, kept, call, decode):
+                kept.append(idea)
+        except Exception as error:
+            rejected.append({"title": idea["title"], "reason": "補充候補を再照合できない: " + type(error).__name__})
     # Digests are bound to each idea's cited sources, independent of pool order.
     return kept, {"qualityVersion": VERSION, "country": country, "attempts": attempts, "repairAttempts": repairs,
                   "rescueAttempts": rescue_count, "sourceAttempts": source_attempts,

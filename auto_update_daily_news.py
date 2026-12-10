@@ -2232,17 +2232,21 @@ def main():
             idea_quality.attach_verified_excerpts(items, highlight_cache)
             idea_source_cache = EDITION.root / "runtime" / EDITION.id / "idea-source-cache.json"
             idea_quality.enrich_originals(items, idea_source_cache)
-            report_choice = None
+            recent_issues = re.split(r'(?=\n[ \t]*date:\s*")', insights_text, maxsplit=6)[1:6]
+            past_ideas = [idea for issue in recent_issues for country in grouped
+                          for idea in extract_recent_ideas_by_country(issue, country)]
+            recent_keys = set(re.findall(r'reportKey:\s*"([0-9a-f]{32})"', "".join(recent_issues[:2])))
+            report_choices, accepted_report_keys = [], set()
+            report_status = "disabled"
             if (EDITION.id == "interior" and not args.dry_run and report_ideas.eligible(insight_date_label)
                     and urlparse(args.llm_endpoint).hostname in {"127.0.0.1", "localhost", "::1"}):
                 try:
-                    recent_issues = re.split(r'\n\s*date:\s*"', insights_text, maxsplit=3)[1:3]
-                    recent_keys = re.findall(r'reportKey:\s*"([0-9a-f]{32})"', "".join(recent_issues))
                     anchors = {country: [item for item in group if not _non_passenger_vehicle_kind(item)]
                                for country, group in grouped.items()}
-                    report_choice = report_ideas.select(insight_date_label, anchors, report_ideas.catalog(), recent_keys)
-                    if not report_choice:
-                        print("[REPORT_IDEA] No verified method matched this issue.")
+                    report_status = report_ideas.session_status()
+                    report_choices = report_ideas.select_choices(insight_date_label, anchors, report_ideas.catalog(),
+                                                                 recent_keys, live=report_status == "authenticated")
+                    print(f"[REPORT_IDEA] session={report_status} candidates={len(report_choices)}")
                 except (OSError, KeyError, TypeError, ValueError) as error:
                     print(f"[REPORT_IDEA] Reference catalog unavailable: {type(error).__name__}")
             prompt_template = read_text_any(PROMPT_PATH) if PROMPT_PATH.exists() else ""
@@ -2253,6 +2257,14 @@ def main():
             use_checkpoint = EDITION.id == "exterior" and not args.replace_ideas_only
             checkpoint = (read_exterior_checkpoint(insight_date_label) if use_checkpoint and not args.replace_insights
                           else {"edition_id": "exterior", "date": insight_date_label, "countries": {}})
+            # On resume, a later region may already have accepted ideas. Include
+            # them in today's comparison before filling an earlier region.
+            if use_checkpoint:
+                for region, saved in checkpoint["countries"].items():
+                    group = grouped.get(region)
+                    if group and isinstance(saved, dict) and saved.get("fingerprint") == exterior_checkpoint_fingerprint(insight_date_label, group):
+                        ideas_out[region] = [idea for idea in validated_exterior_ideas(saved.get("ideas", []), group)
+                                             if idea_quality.is_reviewed(idea, group)]
             for key in ["jp", "cn", "in", "us", "eu"]:
                 if not grouped.get(key):
                     continue
@@ -2266,8 +2278,7 @@ def main():
                             and previous.get("fingerprint") == exterior_checkpoint_fingerprint(insight_date_label, grouped[key])):
                         if exterior_analysis_complete(previous.get("analysis"), grouped[key]):
                             retained_analysis = previous["analysis"]
-                        retained_ideas = [idea for idea in validated_exterior_ideas(previous.get("ideas", []), grouped[key])
-                                          if idea_quality.is_reviewed(idea, grouped[key])]
+                        retained_ideas = ideas_out.get(key, [])
                         analysis_out[key] = retained_analysis
                         ideas_out[key] = retained_ideas
                         checkpoint_exterior_progress(checkpoint, insight_date_label, key, grouped[key],
@@ -2278,6 +2289,8 @@ def main():
                         print(f"[IDEAS] {key}: resumed partial checkpoint "
                               f"(analysis={bool(retained_analysis)}, ideas={len(retained_ideas)}/2)")
                 history_ideas = extract_recent_ideas_by_country(insights_text, key, limit=60)
+                current_issue = [idea for region, ideas in ideas_out.items() if region != key for idea in ideas]
+                novelty_history = current_issue + past_ideas
                 idea_anchor_groups = select_idea_anchor_groups(grouped[key], need_count=2)
                 llm_text = ""
                 if args.replace_ideas_only or retained_analysis:
@@ -2351,14 +2364,20 @@ def main():
                         analysis_out[key] = analysis_final
                     quality_sources = [group[0] for group in select_idea_anchor_groups(grouped[key], need_count=len(grouped[key]))]
                     quality_sources = list({it["newsId"]: it for it in quality_sources}.values())
-                    if report_choice and key == report_choice[0]:
-                        _, anchor, method = report_choice
+                    for region, anchor, method in report_choices:
+                        if len(accepted_report_keys) >= 2 or retained_ideas:
+                            break
+                        if key != region:
+                            continue
                         try:
                             idea_quality.enrich_originals([anchor], idea_source_cache, fetch_missing=True)
                             retained_ideas = report_ideas.propose(
                                 insight_date_label, key, anchor, method, history_ideas,
                                 lambda prompt: call_llm(args.llm_endpoint, args.idea_model or EDITION.config.get("idea_generation", {}).get("model", args.llm_model), prompt, max_tokens=2600, temperature=0.2),
-                                extract_json_block, dedupe_ideas)
+                                extract_json_block, dedupe_ideas, live=report_status == "authenticated",
+                                used_keys=recent_keys | accepted_report_keys, novelty_history=novelty_history)
+                            print(f"[REPORT_IDEA] region={key} article={anchor['newsId']} accepted={len(retained_ideas)}")
+                            accepted_report_keys.update(idea["reportKey"] for idea in retained_ideas)
                             if retained_ideas and anchor["newsId"] not in {s["newsId"] for s in quality_sources}:
                                 quality_sources.append(anchor)
                         except Exception as error:
@@ -2369,6 +2388,8 @@ def main():
                         extract_json_block, dedupe_ideas,
                         source_loader=lambda chosen: idea_quality.enrich_originals(chosen, idea_source_cache, fetch_missing=True),
                         rescue_attempts=2,
+                        novelty_history=novelty_history,
+                        current_issue=current_issue,
                     )
                     if not args.dry_run:
                         from dailynews.exabase import atomic_json, read_json

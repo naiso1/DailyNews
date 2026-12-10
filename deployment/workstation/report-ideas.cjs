@@ -59,23 +59,31 @@ async function main() {
     };
     const value = await reports.ask(page,email,prompt,()=>{},update,previous.sentAt);
     const result = {status:'done', refs:value.reportRefs.map(({document,page})=>({document,page}))};
-    if (verifyPassage && result.refs.length === 1 && Number.isSafeInteger(result.refs[0].page)) {
+    if (verifyPassage) {
       const quoted = [...value.answer.matchAll(/「([^「」]{12,160})」/gu)].map(match=>match[1]);
-      if (quoted.length) {
+      result.evidence = [];
+      for (const [index, ref] of result.refs.slice(0,3).entries()) {
+        if (!quoted.length || !Number.isSafeInteger(ref.page) || ref.page < 1 || !/\.pdf$/i.test(ref.document)) continue;
         const tab = await context.newPage();
-        const url = await reports.openSource(tab,email,value,0,()=>{});
-        const res = await context.request.get(url, {maxRedirects:0,timeout:20000});
-        if (res.ok() && Number(res.headers()['content-length'] || 0) <= 32*1024*1024) {
-          const bytes = await res.body();
-          if (bytes.length <= 32*1024*1024) {
-            const extracted = spawnSync(path.join(dir,'../venv/Scripts/python.exe'),
-              ['-B',path.join(__dirname,'report-page-text.py'),String(result.refs[0].page)],
-              {input:bytes,timeout:20000,maxBuffer:1e6,windowsHide:true});
-            const normalize = s => s.normalize('NFKC').replace(/\s+/gu,'');
-            const content = extracted.status === 0 ? normalize(extracted.stdout.toString('utf8')) : '';
-            result.passage = quoted.find(s=>content.includes(normalize(s))) || '';
+        try {
+          const url = await reports.openSource(tab,email,value,index,()=>{});
+          const res = await context.request.get(url, {maxRedirects:0,timeout:20000});
+          if (res.ok() && Number(res.headers()['content-length'] || 0) <= 32*1024*1024) {
+            const bytes = await res.body();
+            if (bytes.length <= 32*1024*1024) {
+              const extracted = spawnSync(path.join(dir,'../venv/Scripts/python.exe'),
+                ['-B',path.join(__dirname,'report-page-text.py'),String(ref.page)],
+                {input:bytes,timeout:20000,maxBuffer:1e6,windowsHide:true});
+              const normalize = s => s.normalize('NFKC').replace(/\s+/gu,'');
+              const content = extracted.status === 0 ? normalize(extracted.stdout.toString('utf8')) : '';
+              for (const passage of quoted.filter(s=>content.includes(normalize(s)))) {
+                result.evidence.push({...ref,passage});
+              }
+            }
           }
-        }
+        } catch (error) {
+          if (error.safeCode === 'REPORT_AUTH_REQUIRED') throw error;
+        } finally { await tab.close(); }
       }
     }
     writeReceipt(receipt,result);
