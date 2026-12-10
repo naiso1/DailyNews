@@ -481,5 +481,81 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "米国では連邦政府の新車向けクリーンビークル税額控除が2025年9月末をもって終了した。これにより、駆け込み需要の反動などで市場環境に変化が生じている。",
       "title": "米国の新車向けクリーンビークル税額控除（最大7,500ドル）が2025年9月末に終了"
     }
+  ],
+  "2026-12-10": [
+    {
+      "id": "policy-2026-12-10-1",
+      "img": "https://cdn.motor1.com/images/mgl/L3M8EW/s3/do-americans-want-chinese-cars.jpg",
+      "links": [
+        [
+          "www.motor1.com",
+          "https://www.motor1.com/news/818295/house-chinese-car-ban-bill/"
+        ]
+      ],
+      "question": "中国資本関与のあるサプライヤー由来の内装部品やコネクテッド機能への適用範囲と除外規定は何か",
+      "region": "米国",
+      "stage": "採択・成立",
+      "summary": "米下院は中国関連の車両、ソフトウェア、ハードウェアを米国市場から排除する法案を可決した。同法案は上院に送付されており、最終成立には上院の承認が必要である。",
+      "title": "米下院、中国関連車両・ソフトウェア禁止法案を可決"
+    },
+    {
+      "id": "policy-2026-12-10-2",
+      "links": [
+        [
+          "auto.economictimes.indiatimes.com",
+          "https://auto.economictimes.indiatimes.com/news/industry/eu-looks-to-delay-post-brexit-electric-car-tariffs/136617037"
+        ]
+      ],
+      "question": "関税免除延長が内装部品の調達原価や生産拠点選定に与える影響はどの程度か",
+      "region": "EU・英国",
+      "stage": "検討・審議中",
+      "summary": "欧州連合（EU）は、英国との間で取引される電気自動車に対する10%の関税からの免除期間を延長する提案を行った。これは現地化進捗が遅れている中でのコスト圧力緩和を目的としている。",
+      "title": "EU、英国向けEV関税免除の延長を提案"
+    },
+    {
+      "id": "policy-2026-12-10-3",
+      "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/default.jpg",
+      "links": [
+        [
+          "news.yahoo.co.jp",
+          "https://news.yahoo.co.jp/articles/922217ddb03e56f654999602d9cedeed6ecf27ca"
+        ]
+      ],
+      "question": "補助金停止や変動が内装オプション装備率やモデルミックスに与える影響はどの程度か",
+      "region": "日本",
+      "stage": "施行・適用中",
+      "summary": "日本政府は1月に電気自動車（EV）購入の補助金上限額を引き上げた。しかし11月に予算が底をつき、年度末を待たずして補助金の支給が停止された。",
+      "title": "日本政府、EV購入補助金上限額を引き上げ"
+    },
+    {
+      "id": "policy-2026-12-10-4",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/marble-cream-1536x1102-large-1.jpg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/10/geely-turns-malaysias-proton-into-a-tariff-shield-against-mexicos-50-china-car-duty/"
+        ]
+      ],
+      "question": "メキシコ向け輸出の内装部品調達先や原産地規則への影響はどの程度か",
+      "region": "メキシコ・マレーシア",
+      "stage": "施行・適用中",
+      "summary": "メキシコは中国で製造された自動車に対する関税を引き上げた。これを受け、吉利（Geely）はマレーシアでの生産戦略を拡大し、2027年までに6車種の輸出を計画している。",
+      "title": "メキシコ、中国製車両に対する関税引き上げ"
+    },
+    {
+      "id": "policy-2026-12-10-5",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/e59bbee78987-51.png",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/10/chinese-ev-makers-could-be-the-first-victims-of-washingtons-tightened-chip-control/"
+        ]
+      ],
+      "question": "半導体規制が内装制御ユニットやコネクテッド機能の部品供給に与える影響はどの程度か",
+      "region": "米国・中国",
+      "stage": "施行・適用中",
+      "summary": "米国の新たな半導体ルールにより、中国の自社開発ドライビングチップはファウンドリでの製造を待たされる状況にある。これは中国の電気自動車（EV）メーカーに直接的な影響を与える可能性がある。",
+      "title": "米国の半導体規制強化が中国EVメーカーに影響"
+    }
   ]
 };
