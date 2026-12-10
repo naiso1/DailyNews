@@ -360,5 +360,79 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "ルクセンブルクは2027年1月1日から低所得者世帯向けのEVソーシャルリース制度を導入し、月額300ユーロの補助金を提供すると発表した。環境大臣Serge Wilmesが推進する政策である。",
       "title": "ルクセンブルク、2027年1月からEVリース月額300ユーロ補助金を導入予定"
     }
+  ],
+  "2026-12-10": [
+    {
+      "id": "policy-ext-2026-12-10-1",
+      "img": "https://www.electrive.com/media/2024/06/zeekr-001-produktion-production-china-2024-01-min-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/10/us-house-of-representatives-votes-for-sweeping-ban-on-chinese-cars/"
+        ]
+      ],
+      "question": "中国資本の関与が外装部品サプライヤーの調達基準や認証要件に影響を与える可能性はあるか",
+      "region": "米国",
+      "stage": "採択・成立",
+      "summary": "米下院は中国・ロシア等の関与がある車両を米国市場から恒久的に排除する法案を可決した。上院での承認が保留されており、最終成立には至っていない。",
+      "title": "米下院、中国関連車両の輸入禁止法案を可決"
+    },
+    {
+      "id": "policy-ext-2026-12-10-2",
+      "links": [
+        [
+          "auto.economictimes.indiatimes.com",
+          "https://auto.economictimes.indiatimes.com/news/industry/eu-looks-to-delay-post-brexit-electric-car-tariffs/136617037"
+        ]
+      ],
+      "question": "関税免除の延長が外装樹脂や塗装部品の越境調達コストに与える影響はどの程度か",
+      "region": "EU・英国",
+      "stage": "検討・審議中",
+      "summary": "EUは英国との間で取引される電気自動車に対する10%の関税免除期間を延長する提案を行った。現地生産の遅れに伴うコスト圧力を緩和することを目的としている。",
+      "title": "EU、英国向けEV関税免除の延長を提案"
+    },
+    {
+      "id": "policy-ext-2026-12-10-3",
+      "links": [
+        [
+          "www.bloomberg.com",
+          "https://www.bloomberg.com/news/articles/2026-12-10/india-offers-to-scrap-tariffs-on-some-canadian-auto-parts"
+        ]
+      ],
+      "question": "対象となる「some imports」に外装用樹脂やガラスが含まれる可能性はあるか",
+      "region": "インド・カナダ",
+      "stage": "検討・審議中",
+      "summary": "インドは自由貿易協定交渉の一環として、カナダからの自動車部品輸入に対する一部関税の撤廃を提案した。両国間の通商協議の中で検討されている段階である。",
+      "title": "インド、カナダ産自動車部品への関税撤廃を提案"
+    },
+    {
+      "id": "policy-ext-2026-12-10-4",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-ca/autos/general/canada-and-us-discuss-auto-tariff-quota-that-would-allow-limited-canadian-vehicle-imports-at-lower-rates/ar-AA2jhWCg"
+        ]
+      ],
+      "question": "割当枠の対象となる車両に外装部品の現地調達要件が課されるか",
+      "region": "カナダ・米国",
+      "stage": "検討・審議中",
+      "summary": "カナダと米国は、カナダ製車両の輸入を低税率で許可する関税割当（クォータ）制度の可能性を探っている。カナダの自動車メーカーへの財政的圧力を緩和することを目的としている。",
+      "title": "米加、自動車関税割当制度の妥協案を検討"
+    },
+    {
+      "id": "policy-ext-2026-12-10-5",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/marble-cream-1536x1102-large-1.jpg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/10/geely-turns-malaysias-proton-into-a-tariff-shield-against-mexicos-50-china-car-duty/"
+        ]
+      ],
+      "question": "Proton経由で流通する車両の外装部品（バンパー等）はどの国で調達されているか",
+      "region": "マレーシア・メキシコ",
+      "stage": "施行・適用中",
+      "summary": "吉利はメキシコが中国製自動車に課す50%の関税を回避するため、マレーシアのProtonを経由した生産・販売戦略を採用している。既存の通商措置に対する企業の対応事例である。",
+      "title": "吉利、Proton経由でメキシコの中国車関税回避"
+    }
   ]
 };
