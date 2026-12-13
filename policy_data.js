@@ -557,5 +557,66 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "米国の新たな半導体ルールにより、中国の自社開発ドライビングチップはファウンドリでの製造を待たされる状況にある。これは中国の電気自動車（EV）メーカーに直接的な影響を与える可能性がある。",
       "title": "米国の半導体規制強化が中国EVメーカーに影響"
     }
+  ],
+  "2026-12-13": [
+    {
+      "id": "policy-2026-12-13-1",
+      "img": "https://images.autoexpress.co.uk/autoexpress/2026/11/new-jaecoo-7-luxury-front-cornering.jpg?w=845&fit=scale&auto=format,compress",
+      "links": [
+        [
+          "www.autoexpress.co.uk",
+          "https://www.autoexpress.co.uk/news/371145/chinese-car-prices-could-rise-ukeu-trade-deal-tariffs-edge-closer"
+        ]
+      ],
+      "question": "TGの欧州向け部品供給において、「Made in Europe」要件が原産地規則や調達先選定に具体的にどのような制約を課すか",
+      "region": "EU/UK",
+      "stage": "報道段階",
+      "summary": "英国政府がEUとの間で、英国製車を「Made in Europe」スキームに含め大陸での優遇措置を得る合意に近いと報道されている。この交渉は中国車の価格上昇要因とも関連付けられている。",
+      "title": "英EU貿易協定で「Made in Europe」枠組みへの参入と中国車関税の関連性"
+    },
+    {
+      "id": "policy-2026-12-13-2",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/gwm-horizontal-isf-0046-large-1438x900.jpg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/11/byd-and-gwm-challenged-by-brazil-automakers-and-unions-over-vehicle-kits-before-2027-tariff/"
+        ]
+      ],
+      "question": "ブラジル向けTGの調達戦略において、2027年1月以前の部品在庫積み増しや現地組立への移行がコスト面で妥当か",
+      "region": "ブラジル",
+      "stage": "施行・適用予定",
+      "summary": "ブラジルでは2027年1月から自動車部品等の輸入関税が35%に上昇する予定である。国内メーカーや労働組合はBYDとGWMに対し、関税引き上げ前に車両キット（CKD）を輸入したことを巡り異議申し立てを行っている。",
+      "title": "ブラジルで2027年1月に輸入関税が35%へ引き上げ、CKDキットを巡る異議申し立て"
+    },
+    {
+      "id": "policy-2026-12-13-3",
+      "img": "https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4022234013122026000000-1.jpg?auto=compress&bg=FFFF&crop=focalpoint&fit=crop&fm=jpg&fp-x=0.08&fp-y=0.09&h=630&upscale=false&w=1200&s=6d80a090271088b16f381c79f9c88dce",
+      "links": [
+        [
+          "www.nikkei.com",
+          "https://www.nikkei.com/article/DGXZQOUA130N10T11C26A2000000/"
+        ]
+      ],
+      "question": "補助額減額がTGの日本市場向けEVモデルの価格設定や販売目標達成への影響",
+      "region": "日本",
+      "stage": "検討・審議中",
+      "summary": "日本政府はEV等の普及支援策であるCEV補助金を、2027年1月に登録する新車から再開する方向で検討している。2027年度予算確保を前提に、補助額はこれまでの最大130万円からEVの場合最高額78万円へ引き下げる見通しだ。",
+      "title": "CEV補助金の2027年1月からの再開と補助額引き下げの検討"
+    },
+    {
+      "id": "policy-2026-12-13-4",
+      "links": [
+        [
+          "www.zeebiz.com",
+          "https://www.zeebiz.com/india/news-road-transport-ministry-motor-vehicle-rules-amendments-cng-hydrogen-two-wheeler-safety-406930"
+        ]
+      ],
+      "question": "CNG転換の拡大がTGの燃料タンクや配管系部品の需要構造に与える変化",
+      "region": "インド",
+      "stage": "検討・審議中",
+      "summary": "インド道路運輸高速道路省は、1989年中央自動車規則への改正を提案している。主な提案には、旧型BS-VIディーゼル車のCNGへの変更を許可する内容が含まれている。",
+      "title": "インドでCNG転換や水素エンジンを含む自動車規則改正案の提案"
+    }
   ]
 };
