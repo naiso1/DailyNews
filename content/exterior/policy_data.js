@@ -434,5 +434,66 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "吉利はメキシコが中国製自動車に課す50%の関税を回避するため、マレーシアのProtonを経由した生産・販売戦略を採用している。既存の通商措置に対する企業の対応事例である。",
       "title": "吉利、Proton経由でメキシコの中国車関税回避"
     }
+  ],
+  "2026-12-13": [
+    {
+      "id": "policy-ext-2026-12-13-1",
+      "img": "https://cdn.bmwblog.com/wp-content/uploads/2025/09/2028-bmw-x1-ix1-NB5-spy-photos-05-830x553.jpg",
+      "links": [
+        [
+          "www.bmwblog.com",
+          "https://www.bmwblog.com/2026/12/11/2028-bmw-ix1-door-handles-china/"
+        ]
+      ],
+      "question": "中国の1月1日施行規則で具体的に禁止または制限されるドアハンドルの形状・機構要件は何か",
+      "region": "中国",
+      "stage": "施行・適用予定",
+      "summary": "2027年登場予定のNB5 iX1は、中国で1月1日に施行されるフラッシュドアハンドルに関する規制を前に、従来のフラッシュハンドルから離脱する可能性が報じられている。報道では、スウェーデンなどで確認されたプロトタイプがiX3と同様のフラッシュハンドルを備えていたとされている。",
+      "title": "中国のフラッシュドアハンドル規制への対応動向"
+    },
+    {
+      "id": "policy-ext-2026-12-13-2",
+      "img": "https://hips.hearstapps.com/hmg-prod/images/5e6456d7-ef7b-4c31-b7ce-c9d66e871034.jpg",
+      "links": [
+        [
+          "www.caranddriver.com",
+          "https://www.caranddriver.com/news/a74668585/us-house-bill-to-ban-chinese-cars/"
+        ]
+      ],
+      "question": "法案が上院で成立した場合、TGの北米向け完成車輸出計画や現地調達要件にどのような影響が生じるか",
+      "region": "米国",
+      "stage": "採択・成立",
+      "summary": "米下院は2026年12月10日、Connected Vehicle Security Act of 2026を全会一致で可決した。同法案は現行のConnected Vehicles Ruleを拡大し、少なくとも2042年まで中国製車両の米国市場への輸入を禁止する内容である。",
+      "title": "米下院で中国製車両輸入禁止法案が可決"
+    },
+    {
+      "id": "policy-ext-2026-12-13-3",
+      "img": "https://s.yimg.com/lo/mysterio/api/cf83fa4f831f1dc9b7fcc8035131e907b409aee1d742c29f98aacd84ecae60bd/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fdallas_morning_news_articles_211%2F74cb36a29077a5ad148be71d68e3671d.jpg",
+      "links": [
+        [
+          "autos.yahoo.com",
+          "https://autos.yahoo.com/policy-and-environment/articles/texas-drivers-could-see-headlight-130000385.html"
+        ]
+      ],
+      "question": "NHTSAの新技術審査でTGの外装灯火設計に適用される可能性のある具体的基準変更は何か",
+      "region": "米国",
+      "stage": "検討・審議中",
+      "summary": "NHTSAは新しい照明技術について調査を進めているが、テキサス州を含む現行地域では既存のヘッドライト規制を遵守する必要がある。報道では、眩しいヘッドライトが北テキサスのドライバー間で問題視されている背景が示されている。",
+      "title": "NHTSAによる新型ヘッドライト技術の審査開始"
+    },
+    {
+      "id": "policy-ext-2026-12-13-4",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-ca/news/other/canada-and-india-reach-trade-agreement-covering-auto-parts-while-india-keeps-finished-vehicles-protected-from-tariff-cuts/ar-AA2jqH65"
+        ]
+      ],
+      "question": "合意で対象となる外装部品（樹脂・塗装等）の具体的HSコードや原産地要件は何か",
+      "region": "カナダ・インド",
+      "stage": "採択・成立",
+      "summary": "カナダとインドは自動車部品の貿易を含む主要な通商合意に達した。一方、完成車については関税削減から除外され、国内産業保護が維持される方針である。",
+      "title": "カナダとインドの自動車部品貿易協定合意"
+    }
   ]
 };
