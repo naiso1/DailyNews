@@ -618,5 +618,37 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "インド道路運輸高速道路省は、1989年中央自動車規則への改正を提案している。主な提案には、旧型BS-VIディーゼル車のCNGへの変更を許可する内容が含まれている。",
       "title": "インドでCNG転換や水素エンジンを含む自動車規則改正案の提案"
     }
+  ],
+  "2026-12-14": [
+    {
+      "id": "policy-2026-12-14-1",
+      "img": "https://www.electrive.com/media/2026/10/import-chery-fahrzeuge-grossbritannien-zoll-400x267.jpeg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/14/uk-likely-to-set-new-guardrails-around-automotive-policy/"
+        ]
+      ],
+      "question": "英国独自の関税引き上げが実施された場合、EUとの調和により英国市場向けの内装部品調達コストや生産拠点の配置にどのような影響が生じるか",
+      "region": "英国",
+      "stage": "報道段階",
+      "summary": "メディア報道によると、英国はEUの「Made in Europe」プログラムに整合させるため、中国からの電気自動車に対する関税を引き上げるパッケージがほぼ最終化している。ただし、これは報道段階であり正式な公布や施行日は確認されていない。",
+      "title": "英政府、中国製EVへの関税引き上げを含む自動車政策パッケージを準備中と報道"
+    },
+    {
+      "id": "policy-2026-12-14-2",
+      "img": "https://gaadiwaadi.com/wp-content/uploads/2026/12/India_Canada_Automotive_Exports.jpg",
+      "links": [
+        [
+          "gaadiwaadi.com",
+          "https://gaadiwaadi.com/india-canada-trade-deal-no-duty-on-indian-auto-parts-but-how-about-car-imports/"
+        ]
+      ],
+      "question": "印加間の部品貿易自由化が進展した場合、両国間での内装部品の調達ネットワーク再編や、完成車の輸入規制とのバランスでTGの設計標準にどのような制約が生じるか",
+      "region": "インド・カナダ",
+      "stage": "施行・適用中",
+      "summary": "インドとカナダは9ヶ月の交渉を経て貿易協定を締結し、インド産自動車部品に対するカナダ側の関税免除（duty-free access）を含む。ただし、同協定では完成車（automobiles）はインド側の関税譲渡から除外されている。",
+      "title": "印加貿易協定でインド製自動車部品のカナダ向け関税撤廃が合意"
+    }
   ]
 };
