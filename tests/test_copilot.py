@@ -82,6 +82,26 @@ class CopilotTests(unittest.TestCase):
         self.assertTrue(first[2] and second[2])
         worker.assert_called_once()
 
+    def test_confirmed_image_failure_falls_back_without_resending_copilot(self):
+        submissions = []
+        def reject_first(root, request, timeout):
+            self.assertNotIn(request['key'], submissions)
+            submissions.append(request['key'])
+            if len(submissions) == 1:
+                exabase.atomic_json(Path(request['outputDir']) / 'phase.json',
+                                    {'event': 'generation_failed', 'key': request['key']})
+                raise exabase.ImageJobError('GENERATION_FAILED')
+            return self.worker(root, request, timeout)
+        worker = Mock(side_effect=reject_first)
+        with self.assertRaisesRegex(exabase.ImageJobError, 'GENERATION_FAILED'):
+            copilot.generate_one(self.edition, self.idea, self.sources, worker=worker)
+        primary = lambda edition, **kwargs: copilot.generate_for_edition(edition, worker=worker, **kwargs)
+        report = idea_images.optional_images(self.edition, copilot_runner=primary,
+                                             exabase_runner=self.fallback, api_generator=self.api)
+        self.assertEqual(report['providers'], {'copilot': 1, 'exabase': 1})
+        self.assertEqual(worker.call_count, 2)
+        self.api.assert_not_called()
+
     def test_auth_before_send_is_retryable_and_private_diagnostics_do_not_escape(self):
         failing = Mock(side_effect=exabase.ImageJobError('AUTH_REQUIRED'))
         with self.assertRaisesRegex(exabase.ImageJobError, 'AUTH_REQUIRED'):

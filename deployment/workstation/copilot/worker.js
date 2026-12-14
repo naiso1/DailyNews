@@ -8,8 +8,10 @@ const AUTH = path.join(RUNTIME, 'auth.bin');
 const ENGINE = path.join(process.env.LOCALAPPDATA || '', 'DailyNewsRuntime/exabase/engine/playwright_engine.js');
 const ENGINE_SHA = '481517dd4230ab85afd490e5b3db491b0f599cd46f4e1e550aacaf8571353d76';
 const URL = 'https://copilot.cloud.microsoft/chat/';
-const {composerSelector: INPUT} = require('../../windows-server/copilot-service');
+const {composerSelector: INPUT, safeConversation} = require('../../windows-server/copilot-service');
 const DOWNLOAD = 'button[aria-label="ダウンロード"]';
+const MARKDOWN_REPLY = '[data-testid="markdown-reply"]';
+const IMAGE_FAILURE = '申し訳ありません。画像の生成中にエラーが発生しました。少し時間をおいて、もう一度お試しください。';
 const fail = code => Object.assign(new Error(code), {safeCode:code});
 const emit = v => process.stdout.write(JSON.stringify(v)+'\n');
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
@@ -78,11 +80,13 @@ async function generate(page, request){
   const phase=path.join(dir,'phase.json');
   if(fs.existsSync(phase)){
     const previous=JSON.parse(fs.readFileSync(phase,'utf8'));
+    if(previous.event==='generation_failed'&&previous.key===request.key)throw fail('GENERATION_FAILED');
     if(['sending','submitted','done'].includes(previous.event))throw fail('NEEDS_REVIEW');
   }
   await sleep(1500);
   const download=page.locator(DOWNLOAD);
-  if(await download.count())throw fail('NOT_A_FRESH_CONVERSATION');
+  if (safeConversation(page.url()) || await download.count() || await page.locator(MARKDOWN_REPLY).count())
+    throw fail('NOT_A_FRESH_CONVERSATION');
   await page.locator(INPUT).fill(request.prompt,{timeout:10000});
   const send=page.locator('button[aria-label="送信"]');
   await send.waitFor({state:'visible',timeout:10000});
@@ -96,6 +100,14 @@ async function generate(page, request){
     const available=await download.count()===1 && await download.isVisible();
     const large=await page.evaluate(()=>[...(document.querySelector('main,[role="main"]')||document.body).querySelectorAll('img')]
       .filter(i=>i.complete&&i.naturalWidth>=256&&i.naturalHeight>=256).length);
+    if (!stopping && !large && !await download.count()) {
+      const reply = page.locator('[data-testid="lastChatMessage"] ' + MARKDOWN_REPLY);
+      if (await reply.count() === 1 && (await reply.innerText()).trim() === IMAGE_FAILURE
+          && await page.getByText(request.prompt, {exact:true}).count() === 1) {
+        mark('generation_failed');
+        throw fail('GENERATION_FAILED');
+      }
+    }
     if(available&&large&&!stopping){if(stable===null)stable=performance.now();if(performance.now()-stable>=2500){done=true;break;}}
     else stable=null;
     await sleep(1000);

@@ -100,6 +100,9 @@ def generate_one(edition, idea, sources, timeout=180, worker=run_worker):
         return image, key, True
     if unresolved(edition, idea):
         raise exabase.ImageJobError("NEEDS_REVIEW")
+    phase = exabase.read_json(directory / "phase.json", {})
+    if phase.get("event") == "generation_failed" and phase.get("key") == key:
+        raise exabase.ImageJobError("GENERATION_FAILED")
     manifest = {"provider": "copilot", "edition_id": edition.id, "idea_id": idea.id, "date": idea.date,
                 "sourceNewsIds": idea.sources, "key": key, "state": "prepared", "created_at": time.time()}
     exabase.atomic_json(manifest_file, manifest)
@@ -152,7 +155,7 @@ def generate_for_edition(edition, *, date=None, worker=run_worker, deadline=None
             except exabase.ImageJobError as error:
                 report["errors"].append({"idea_id": idea.id, "provider": "copilot", "code": str(error),
                                          "uncertain": unresolved(edition, idea)})
-                if str(error) not in {"INVALID_SOURCE_IDS", "NEEDS_REVIEW"}:
+                if str(error) not in {"INVALID_SOURCE_IDS", "NEEDS_REVIEW", "GENERATION_FAILED"}:
                     break  # Do not spend a full timeout on every remaining idea.
         if report["errors"]:
             report["status"] = "partial" if report["images"] else "unavailable"
