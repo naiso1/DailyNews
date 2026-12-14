@@ -481,17 +481,16 @@ header.site-header {
 .analysis-view-switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(125, 241, 194, 0.1); }
 .analysis-expand { margin-left: auto; }
 .analysis-toolbar :focus-visible, .analysis-chart:focus-visible, .analysis-table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.analysis-chart { display: block; min-height: 320px; overflow-x: auto; overflow-y: hidden; }
+.analysis-chart { display: block; min-width: 0; min-height: 320px; }
 .analysis-chart[hidden], .analysis-table-wrap[hidden], .analysis-chart-help[hidden] { display: none; }
-.access-line-chart { display: block; max-width: none; }
-.access-chart-axis { display: block; position: sticky; left: 0; max-width: none; background: #111b28; pointer-events: none; }
+.access-line-chart { display: block; width: 100%; }
 .access-line-grid { stroke: rgba(154, 164, 184, 0.16); stroke-width: 1; }
 .access-line-axis-label { fill: #b9c6d7; font-size: 13px; }
 .access-line-value { fill: var(--text); font-size: 13px; font-weight: 700; }
 .access-line-area { fill: url(#accessAreaGradient); }
 .access-line-path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 4px 7px rgba(125, 241, 194, 0.28)); }
 .access-line-point { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
-.access-line-point:hover { fill: var(--accent); }
+.access-day:hover .access-line-point { opacity: 1; fill: var(--accent); }
 .analysis-chart-help { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
 .analysis-table-wrap { max-height: 400px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
 .analysis-panel.expanded .analysis-table-wrap { max-height: max(280px, calc(100dvh - 310px)); }
@@ -1582,7 +1581,7 @@ header.site-header {
                     </div>
                     <button class="analysis-expand" id="accessAnalyticsExpand" type="button" aria-pressed="false">大きく表示</button>
                 </div>
-                <div class="analysis-chart" id="accessChart" tabindex="0" role="region" aria-label="日別アクセスのグラフ。左右にスクロールできます" aria-describedby="accessChartHelp">
+                <div class="analysis-chart" id="accessChart" tabindex="0" role="region" aria-label="日別アクセスのグラフ" aria-describedby="accessChartHelp">
                     <div class="chart-empty">データを取得中...</div>
                 </div>
                 <p class="analysis-chart-help" id="accessChartHelp">点にマウスを重ねると件数を確認できます。正確な日別の数値は「表」で確認できます。</p>

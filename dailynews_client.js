@@ -368,19 +368,20 @@ function renderAccessChart(data) {
   const peak = Math.max(...series.map((item) => item.value), 1);
   const tickStep = Math.max(1, Math.ceil(peak / 4));
   const max = tickStep * 4;
-  // Match the SVG's displayed size to its coordinate system. Fitting a long
-  // history into width:100% shrinks the entire chart, including text and height.
-  const width = Math.max(chart.clientWidth || 900, (series.length - 1) * 32 + 90);
+  const width = chart.clientWidth;
+  if (!width) return; // Opening the panel measures it again.
   const expanded = document.getElementById("accessAnalytics")?.classList.contains("expanded");
   const height = expanded ? Math.max(320, Math.min(520, window.innerHeight - 340)) : 320;
-  const padding = { top: 28, right: 30, bottom: 40, left: 60 };
-  const plotWidth = width - padding.left - padding.right;
+  const padding = { top: 28, right: 14, bottom: 40, left: 18 + max.toLocaleString().length * 9 };
+  const plotWidth = Math.max(1, width - padding.left - padding.right);
   const plotHeight = height - padding.top - padding.bottom;
   const xFor = (index) => padding.left + (series.length === 1 ? plotWidth / 2 : (index / (series.length - 1)) * plotWidth);
   const yFor = (value) => padding.top + plotHeight - (value / max) * plotHeight;
   const points = series.map((item, index) => `${xFor(index).toFixed(1)},${yFor(item.value).toFixed(1)}`).join(" ");
   const areaPoints = `${padding.left},${padding.top + plotHeight} ${points} ${padding.left + plotWidth},${padding.top + plotHeight}`;
-  const labelStep = Math.max(1, Math.ceil(64 / (plotWidth / Math.max(1, series.length - 1))));
+  const labelIntervals = Math.min(series.length - 1, Math.max(1, Math.floor(plotWidth / 65)));
+  const labelIndices = new Set([0]);
+  for (let i = 1; i <= labelIntervals; i++) labelIndices.add(Math.round(i * (series.length - 1) / labelIntervals));
 
   const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
     const y = padding.top + plotHeight - ratio * plotHeight;
@@ -390,14 +391,22 @@ function renderAccessChart(data) {
     `<text class="access-line-axis-label" x="${padding.left - 8}" y="${padding.top + plotHeight - ratio * plotHeight + 4}" text-anchor="end">${Math.round(max * ratio).toLocaleString()}</text>`).join("");
 
   const xLabels = series.map((item, index) => {
-    if ((series.length - 1 - index) % labelStep !== 0) return "";
+    if (!labelIndices.has(index)) return "";
     return `<text class="access-line-axis-label" x="${xFor(index)}" y="${height - 12}" text-anchor="${index === 0 ? "start" : index === series.length - 1 ? "end" : "middle"}">${item.label}</text>`;
   }).join("");
 
-  const pointNodes = series.map((item, index) => `
-    <circle class="access-line-point" cx="${xFor(index)}" cy="${yFor(item.value)}" r="4">
+  const spacing = plotWidth / Math.max(1, series.length - 1);
+  const pointNodes = series.map((item, index) => {
+    const x = xFor(index);
+    const left = Math.max(padding.left, x - spacing / 2);
+    const right = Math.min(padding.left + plotWidth, x + spacing / 2);
+    return `<g class="access-day">
       <title>${item.key}（${item.dow}）: ${Number(item.value).toLocaleString()} 件</title>
-    </circle>${series.length <= 7 ? `<text class="access-line-value" x="${xFor(index)}" y="${yFor(item.value) - 12}" text-anchor="${index === 0 ? "start" : index === series.length - 1 ? "end" : "middle"}">${Number(item.value).toLocaleString()}</text>` : ""}`).join("");
+      <rect x="${left}" y="${padding.top}" width="${right-left}" height="${plotHeight}" fill="transparent"></rect>
+      <circle class="access-line-point" cx="${x}" cy="${yFor(item.value)}" r="4" opacity="${spacing >= 12 || series.length === 1 ? 1 : 0}"></circle>
+      ${series.length <= 7 ? `<text class="access-line-value" x="${x}" y="${yFor(item.value) - 12}" text-anchor="${index === 0 ? "start" : index === series.length - 1 ? "end" : "middle"}">${Number(item.value).toLocaleString()}</text>` : ""}
+    </g>`;
+  }).join("");
 
   chart.innerHTML = `
     <svg class="access-line-chart" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="日別アクセス数の折れ線グラフ。${series.length}日分。日別の数値は表で確認できます。">
@@ -408,13 +417,13 @@ function renderAccessChart(data) {
         </linearGradient>
       </defs>
       ${gridLines}
+      ${yLabels}
       <polygon class="access-line-area" points="${areaPoints}"></polygon>
       <polyline class="access-line-path" points="${points}"></polyline>
       ${pointNodes}
       ${xLabels}
-    </svg>
-    <svg class="access-chart-axis" width="${padding.left - 1}" height="${height}" style="margin-top:-${height}px" aria-hidden="true">${yLabels}</svg>`;
-  if (help) help.textContent = `${width > chart.clientWidth + 1 ? "横にスクロールして各日を確認できます。" : ""}点にマウスを重ねると件数を確認できます。日別の数値は「表」でも確認できます。`;
+    </svg>`;
+  if (help) help.textContent = "グラフにマウスを重ねると、その日の件数を確認できます。日別の数値は「表」でも確認できます。";
 }
 
 function loadLocalInteractions() {
@@ -769,7 +778,6 @@ function setupAccessAnalyticsToggle() {
   const close = document.getElementById("accessAnalyticsClose");
   if (!toggle || !panel || toggle.__dailyNewsBound) return;
   toggle.__dailyNewsBound = true;
-  let firstOpen = true;
   const setOpen = (open) => {
     panel.classList.toggle("hidden", !open);
     panel.setAttribute("aria-hidden", open ? "false" : "true");
@@ -777,11 +785,6 @@ function setupAccessAnalyticsToggle() {
     document.body.style.overflow = open ? "hidden" : "";
     if (open) {
       renderAccessChart(accessStatsCache || loadLocalAccessStats());
-      if (firstOpen) {
-        const chart = document.getElementById("accessChart");
-        if (chart) chart.scrollLeft = chart.scrollWidth;
-        firstOpen = false;
-      }
       close?.focus();
     } else {
       toggle.focus();
@@ -809,9 +812,6 @@ function setupAccessAnalyticsToggle() {
   document.getElementById("accessChartPeriod")?.addEventListener("change", (event) => {
     accessAnalyticsView.period = event.target.value;
     renderAccessChart();
-    // Start long periods at the latest recorded days.
-    const chart = document.getElementById("accessChart");
-    if (chart) chart.scrollLeft = chart.scrollWidth;
     const table = document.getElementById("accessTable");
     if (table) table.scrollTop = 0;
   });
