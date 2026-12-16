@@ -542,5 +542,66 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "インドと米国の暫定貿易協定により、自動車部品の関税が軽減されることが報じられている。これは外装樹脂や金属パネルなどの輸入コストに影響しうるため、両国間での部品調達戦略の見直し検討が必要である。",
       "title": "インド-米国暫定貿易協定による自動車部品関税軽減の報道"
     }
+  ],
+  "2026-12-16": [
+    {
+      "id": "policy-ext-2026-12-16-1",
+      "img": "https://asset.autocarindia.com/static/news/images/20261216_165133_13e7ed30.jpg",
+      "links": [
+        [
+          "www.autocarindia.com",
+          "https://www.autocarindia.com/industry/india-eu-fta-signed-car-import-duties-to-come-down-441604"
+        ]
+      ],
+      "question": "TGのインド向け外装部品供給網において、EU原産車の輸入枠拡大が現地調達要件やサプライヤー選定に与える影響をどう評価すべきか",
+      "region": "インド",
+      "stage": "採択・成立",
+      "summary": "インドとEUのFTAにより、欧州製内燃機関車の年間輸入枠が当初10万台から10年で16万台へ拡大する。電気自動車（EV）への関税譲歩は協定発効後の第5年から適用される予定である。",
+      "title": "インド-EU FTAで欧州製ICE車輸入枠が設定され、EV関税優遇は5年目から開始"
+    },
+    {
+      "id": "policy-ext-2026-12-16-2",
+      "img": "https://im.rediff.com/news/2026/jan/17india-eu-fta1.jpg?fr=money",
+      "links": [
+        [
+          "money.rediff.com",
+          "https://money.rediff.com/news/market/india-to-cut-eu-luxury-car-import-duty-to-10-under-fta/60195620261216"
+        ]
+      ],
+      "question": "TGのインド向け外装樹脂・塗装仕様が、関税引き下げに伴うプレミアム車種の生産拡大や仕様変更に対応できるか",
+      "region": "インド",
+      "stage": "施行・適用予定",
+      "summary": "新FTAの下で、BMWやMercedes-Benzなどの欧州プレミアム車種の輸入関税が段階的に110%から10%へ削減される。これによりインド市場での車両価格競争力が向上し、販売台数の増加が見込まれる。",
+      "title": "EUプレミアム車種の輸入関税が段階的に110%から10%へ引き下げ"
+    },
+    {
+      "id": "policy-ext-2026-12-16-3",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-in/autos/general/indian-auto-component-exporters-may-face-further-us-tariffs-amid-excess-capacity-probe-acma/ar-AA2jGPx9"
+        ]
+      ],
+      "question": "TGの米国向け外装部品サプライチェーンにおいて、インド発部品の関税上昇がコスト構造や代替調達先に与える影響をどう試算すべきか",
+      "region": "米国・インド",
+      "stage": "検討・審議中",
+      "summary": "米国が構造的な過剰生産能力を調査しており、インドの自動車部品輸出業者は最大10%またはそれ以上の追加関税に直面する可能性がある。ACMA（全インド自動車部品製造者協会）がこのリスクを警告している。",
+      "title": "米国の構造的過剰生産調査により、インド製自動車部品に最大10%の追加関税の可能性"
+    },
+    {
+      "id": "policy-ext-2026-12-16-4",
+      "img": "https://www.electrive.com/media/2024/11/grossbritannien-uk-flagge-flag-pixabay-400x267.jpeg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/15/uk-government-could-reduce-2030-ev-sales-target-by-30-per-cent/"
+        ]
+      ],
+      "question": "TGの英国向け外装設計において、ICE車の継続需要が想定される場合、灯火・視認性規格やバンパー仕様の長期ロードマップをどう調整すべきか",
+      "region": "英国",
+      "stage": "報道段階",
+      "summary": "BBCの報道によると、英国政府はゼロ排出車（ZEV）規制を緩和し、2030年までの電気自動車販売比率要件を現在の80%から過半数程度に引き下げる可能性がある。これは政府の公式決定ではなく報道段階の情報である。",
+      "title": "英国が2030年のEV販売目標を80%から約50%へ引き下げる可能性"
+    }
   ]
 };
