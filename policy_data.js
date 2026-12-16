@@ -726,5 +726,37 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "インドでは2027年1月1日以降、認可証料や更新料、Form 29Cおよび29CAの提出費用を含む中古車ディーラー向けの手数料が改定される。これは車両登録・移転手続きに関する行政コストの変更である。",
       "title": "インド、中古車ディーラー手数料の改定を2027年1月1日から適用予定"
     }
+  ],
+  "2026-12-16": [
+    {
+      "id": "policy-2026-12-16-1",
+      "img": "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1vt6ffh4hf3pogwa7ry/0/bmw-car.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1",
+      "links": [
+        [
+          "english.mathrubhumi.com",
+          "https://english.mathrubhumi.com/auto/india-to-cut-duty-on-eu-luxury-cars-fta-ptia18coyxb"
+        ]
+      ],
+      "question": "TGの調達先や生産拠点において、この関税変更がコスト構造に与える影響はどの程度か",
+      "region": "インド・EU",
+      "stage": "施行・適用予定",
+      "summary": "インドとEUが締結した自由貿易協定により、欧州製高級車の輸入関税が110%から10%へ段階的に引き下げられる。これにより、完成車および部品の輸入条件が変わる可能性がある。",
+      "title": "インド-EU FTAによる欧州車輸入関税の段階的引き下げ"
+    },
+    {
+      "id": "policy-2026-12-16-2",
+      "img": "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/car_review_image_190/public/images/car-reviews/first-drives/legacy/dsc_2200.jpg?itok=BLqfVtB7",
+      "links": [
+        [
+          "www.autocar.co.uk",
+          "https://www.autocar.co.uk/car-news/new-cars/car-makers-unite-urgent-call-lower-ev-targets-christmas"
+        ]
+      ],
+      "question": "TGの英国向け製品ミックスや電動化ロードマップにおいて、この規制変更が設計・生産計画に与える影響はどの程度か",
+      "region": "英国",
+      "stage": "検討・審議中",
+      "summary": "英国の主要自動車メーカーは、政府に対しクリスマスまでに電気自動車販売目標（ZEVマンドート）の「実質的な」改革を発表するよう求めている。これは規制要件の変更を巡る業界からの圧力である。",
+      "title": "英国ZEVマンドートの改革を求める自動車業界の要請"
+    }
   ]
 };
