@@ -650,5 +650,81 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "インドとカナダは9ヶ月の交渉を経て貿易協定を締結し、インド産自動車部品に対するカナダ側の関税免除（duty-free access）を含む。ただし、同協定では完成車（automobiles）はインド側の関税譲渡から除外されている。",
       "title": "印加貿易協定でインド製自動車部品のカナダ向け関税撤廃が合意"
     }
+  ],
+  "2026-12-15": [
+    {
+      "id": "policy-2026-12-15-1",
+      "img": "https://cdn.motor1.com/images/mgl/8A0Nlv/s3/audi-a6-avant-3.0-tdi-mhev-plus-quattro-2026-im-test.jpg",
+      "links": [
+        [
+          "www.motor1.com",
+          "https://www.motor1.com/news/818945/eu-parliament-relaxation-combustion-engine-out/"
+        ]
+      ],
+      "question": "TGの欧州向け内装設計において、内燃機関搭載モデルの継続生産を前提とした部品供給計画の見直しが必要か",
+      "region": "EU",
+      "stage": "採択・成立",
+      "summary": "欧州議会はストラスブールにおいて、内燃機関車の段階的廃止計画から大きく転換する方針に投票した。これにより2035年以降の新規ガソリン車およびディーゼル車の販売が可能になる道筋が整えられたと報じられている。",
+      "title": "欧州議会、2035年以降のガソリン車販売を可能にする方向で投票"
+    },
+    {
+      "id": "policy-2026-12-15-2",
+      "img": "https://www.electrive.com/media/2024/11/grossbritannien-uk-flagge-flag-pixabay-400x267.jpeg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/15/uk-government-could-reduce-2030-ev-sales-target-by-30-per-cent/"
+        ]
+      ],
+      "question": "TGの英国向け製品ロードマップにおいて、内燃機関搭載車の需要見通しを再評価すべきか",
+      "region": "UK",
+      "stage": "報道段階",
+      "summary": "BBCは、英国のゼロ排出車（ZEV）義務化要件が緩和され、2030年の新車販売におけるEV比率の目標が現在の80%から半数強に引き下げられる可能性があるとの情報を伝えている。これは政府による正式な決定ではなく報道段階の情報である。",
+      "title": "BBC、英国の2030年EV販売目標が80%から約50%へ緩和される可能性を報道"
+    },
+    {
+      "id": "policy-2026-12-15-3",
+      "img": "https://cdn.motor1.com/images/mgl/xqOJvv/s3/buick-gl8-lu-shang.jpg",
+      "links": [
+        [
+          "www.motor1.com",
+          "https://www.motor1.com/news/818824/china-gm-chinese-vehicle-ban/"
+        ]
+      ],
+      "question": "TGの北米向けサプライチェーンにおいて、中国原産部品や素材の使用制限が調達コストに与える影響はどの程度か",
+      "region": "US",
+      "stage": "採択・成立",
+      "summary": "米下院は中国製車両を米国市場から排除する法案を可決した。この措置に対しGMなどの米自動車メーカー代表が当局と会談し、業界団体も国家安全保障上の重要な一歩として支持を表明している。",
+      "title": "米下院、中国製車両の米国市場への輸入禁止法案を可決"
+    },
+    {
+      "id": "policy-2026-12-15-4",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-in/news/other/nitin-gadkari-rules-out-driverless-cars-in-india/ar-AA2jBnvC"
+        ]
+      ],
+      "question": "TGのインド向け内装設計において、高度な自動運転機能への対応を優先すべきか、それとも従来型の人間中心設計に注力すべきか",
+      "region": "India",
+      "stage": "検討・審議中",
+      "summary": "ニティン・ガドカリ運輸相は、数百万人のドライバーの生計に関わるリスクを理由に、在任中にインドでの無人車（自動運転車）を導入しない方針を示した。これは政策決定というより、現職大臣による公的な見解表明である。",
+      "title": "インド運輸相、雇用保護を理由に自動運転車の導入を見送る方針を示す"
+    },
+    {
+      "id": "policy-2026-12-15-5",
+      "img": "https://img.jagranjosh.com/images/2026/12/15/template/image/stakeholderjio---2026-12-15T153828.761-1797329372360.webp",
+      "links": [
+        [
+          "www.jagranjosh.com",
+          "https://www.jagranjosh.com/general-knowledge/vehicle-new-mandatory-rules-car-selling-from-january-1-2027-6-month-deadline-key-changes-car-bike-owners-must-know-1820014836-1"
+        ]
+      ],
+      "question": "TGのインド現地法人において、中古車市場向けのサービス業務や顧客サポートのコスト構造に影響が出るか",
+      "region": "India",
+      "stage": "施行・適用予定",
+      "summary": "インドでは2027年1月1日以降、認可証料や更新料、Form 29Cおよび29CAの提出費用を含む中古車ディーラー向けの手数料が改定される。これは車両登録・移転手続きに関する行政コストの変更である。",
+      "title": "インド、中古車ディーラー手数料の改定を2027年1月1日から適用予定"
+    }
   ]
 };
