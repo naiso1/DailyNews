@@ -495,5 +495,52 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "カナダとインドは自動車部品の貿易を含む主要な通商合意に達した。一方、完成車については関税削減から除外され、国内産業保護が維持される方針である。",
       "title": "カナダとインドの自動車部品貿易協定合意"
     }
+  ],
+  "2026-12-15": [
+    {
+      "id": "policy-ext-2026-12-15-1",
+      "img": "https://cdn-fastly.thetruthaboutcars.com/syndication-media/2026/12/14/14111/question-of-the-day-do-you-want-a-chinese-vehicle.jpg",
+      "links": [
+        [
+          "www.thetruthaboutcars.com",
+          "https://www.thetruthaboutcars.com/cars/news-blog/question-of-the-day-do-you-want-a-chinese-vehicle-45137464"
+        ]
+      ],
+      "question": "TGの外装部品サプライヤーネットワークにおいて、中国原産の部品または中国経由の物流ルートが含まれていないか",
+      "region": "米国",
+      "stage": "検討・審議中",
+      "summary": "安全保障上の懸念を理由とする中国製車両の米国への輸入を禁じる法案は、下院を通過し現在上院で審議されている。この措置は完成車の流通に影響を与える可能性があるため、外装部品の調達先や供給網が対象地域に依存していないか確認が必要である。",
+      "title": "中国製車両の輸入禁止法案が上院に送付"
+    },
+    {
+      "id": "policy-ext-2026-12-15-2",
+      "img": "https://electrek.co/wp-content/uploads/sites/3/2025/04/Ford-free-EV-chargers-offer-UK.jpeg?quality=82&strip=all&w=1400",
+      "links": [
+        [
+          "electrek.co",
+          "https://electrek.co/2026/12/14/ev-sales-oil-costs-and-temperatures-are-spiking-so-uk-govt-pushes-more-gas/"
+        ]
+      ],
+      "question": "TGの英国向け車種において、規制緩和に伴うEV専用外装仕様（例：充電ポートカバー形状、熱管理用ダクト）の見直しが必要か",
+      "region": "英国",
+      "stage": "検討・審議中",
+      "summary": "英国政府は、電気自動車（EV）に関する既存のルールを緩和することを検討している。この政策変更は車両の動力源構成に影響しうるため、外装設計におけるバッテリー冷却システムや排気系関連の外装部品要件への影響を確認する必要がある。",
+      "title": "英国政府がEV規制の緩和を検討"
+    },
+    {
+      "id": "policy-ext-2026-12-15-3",
+      "img": "https://media.assettype.com/deccanherald%2F2026-12-15%2Fmhxpo2oc%2Ffile88wm544ubdflxo6s1o9v.jpg?rect=0%2C20%2C1200%2C630&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+      "links": [
+        [
+          "www.deccanherald.com",
+          "https://www.deccanherald.com/business/india-us-interim-trade-deal-could-boost-aerospace-auto-supply-chain-ambitions-4255752"
+        ]
+      ],
+      "question": "TGのインド・米国間の外装部品（バンパー、ドアハンドル等）サプライチェーンにおいて、関税軽減によるコスト構造の変化をどう評価するか",
+      "region": "インド・米国",
+      "stage": "報道段階",
+      "summary": "インドと米国の暫定貿易協定により、自動車部品の関税が軽減されることが報じられている。これは外装樹脂や金属パネルなどの輸入コストに影響しうるため、両国間での部品調達戦略の見直し検討が必要である。",
+      "title": "インド-米国暫定貿易協定による自動車部品関税軽減の報道"
+    }
   ]
 };
