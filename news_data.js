@@ -1,4 +1,4 @@
-window.NEWS_UPDATED_AT = "2026-12-17 01:40";
+window.NEWS_UPDATED_AT = "2026-12-18 01:41";
 
 window.LOADED_NEWS_DATA = [
 
@@ -275406,6 +275406,753 @@ window.LOADED_NEWS_DATA = [
         imageInterior: false,
         country: "in",
         img: "https://stimg2.cardekho.com/images/carNewsimages/userimages/37122/1797434516734/General.jpg",
+        note: ""
+    },
+    // 2026-12-17 (google検索からExcel sheet2_llm_targets)
+    {
+        id: "jp2495",
+        title: "HKS、東京オートサロンでヤマハ発動機と車内サウンドチューニングを初公開",
+        desc: "HKSは2027年1月開催の東京オートサロンにて、ヤマハ発動機の「αlive AD」技術を活用した車内サウンドチューニングを初披露する。GRヤリスやBRZなどの車両で、走行状態に応じた音響設計を実体験できる展示を行う予定である。",
+        url: "https://news.yahoo.co.jp/articles/a0cbe5a814ad815ee89d9654817622819aa79c17",
+        source: "レスポンス",
+        date: "2026-12-17",
+        tags: ["音響"],
+    
+        sourceExcerpt: "ヤマハの走行サウンドデザイン技術「αlive AD」を活用し、トヨタ『GRヤリス』（Gen2）と『GR86』／スバル『BRZ』のHKSチューニング車両を題材に作り込んだ車内サウンドをスピーカーやヘッドホンで試聴、サウンドチューニングのあり・なしで聴き比べられる（※実車の展示はない）。",
+        interiorScore: 90,
+        interiorReason: "The article details a specific 'in-cabin sound tuning' project using Yamaha's al",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-00000028-rps-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2496",
+        title: "CRI・ミドルウェア、CES 2027でデジタルメーターと車載音響技術を米国初展示",
+        desc: "CRI・ミドルウェアは、車両向けデジタルメーター「CRI Glassco」と車載サウンド技術「CRI ADX Automotive」をCES 2027に出展する。音と映像を活用した車載HMI開発向けソリューションを紹介し、米国で初展示する。会期は2027年1月6～9日、会場はラスベガス。",
+        url: "https://news.yahoo.co.jp/articles/2e252b0fa09db9e63ba65ff5551b5c07e3f6fe20",
+        source: "レスポンス",
+        date: "2026-12-17",
+        tags: ["HMI", "音響"],
+    
+        sourceExcerpt: "展示製品は、車両向けデジタルメーターソリューション「CRI Glassco」と、車両向けサウンドソリューション「CRI ADX Automotive」。",
+        interiorScore: 83,
+        interiorReason: "Focuses on digital meter and in-vehicle sound solutions for HMI development, whi",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-00000020-rps-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2497",
+        title: "新型スカイライン9ATと6MT仕様車が一般初公開、日産が東京オートサロン2027に出展",
+        desc: "日産は東京オートサロン2027に7モデル9台を出展する。フェアレディZの特別カスタム車にはレトロな趣の本革専用シートカバーを装備。エルグランドのコンセプト車には2列目固定式アームレストを備える。新型スカイラインの9AT・6MT仕様車も一般初公開する。",
+        url: "https://news.yahoo.co.jp/articles/df4da8dff750ee74f9111ba516b8b56d19b694d2",
+        source: "レスポンス",
+        date: "2026-12-17",
+        tags: ["シート", "新素材", "カスタマイズ"],
+    
+        sourceExcerpt: "このほか、『エルグランド』にディーラーオプションや専用リヤスポイラーなどを装備した「ELGRAND ACCESSORY CONCEPT」、2",
+        sourceExcerptEnd: "、『キックス』をベースにアウトドア向けパーツを装着した「KICKS ROCK CREEK WILDPLAY」を展示する。",
+        interiorScore: 90,
+        interiorReason: "The article mentions specific interior accessories and concepts (leather seat co",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-00000019-rps-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2498",
+        title: "車載オーディオの音質改善、市販メインユニット選びで重視すべき接続機能",
+        desc: "純正メインユニットの音質性能や音響設定が改善の制約になると筆者は指摘。市販品への交換を推奨し、Bluetooth対応を必須条件とする。高音質伝送に対応するLDAC、スマホの画面を映せるHDMI入力、音楽再生に有利なApple CarPlayやAndroid Autoも選定時の確認項目に挙げた。",
+        url: "https://news.yahoo.co.jp/articles/ed4133816b257ec95a06376525d8d4fd19dc32df",
+        source: "レスポンス",
+        date: "2026-12-17",
+        tags: ["AR", "音響"],
+    
+        sourceExcerpt: "ちなみに、愛用の「スマホ」が高音質な「Bluetooth」コーデックである「LDAC（エルダック）」に対応していたら、「市販メインユニット」もそれに対応しているものを選ぶと良い。",
+        interiorScore: 94,
+        interiorReason: "The article provides a detailed guide on selecting aftermarket head units (main",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-00000018-rps-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2499",
+        title: "マツダCX-60／CX-80が改良へ、足回りの見直しで乗り心地改善とグレード再編",
+        desc: "マツダのCX-60とCX-80は、足回りの改良による乗り心地の改善を予定する。CX-60は2列、CX-80は3列シートのSUV。販売店情報によると、両車でグレード構成を見直し、外装色を変更。CX-60ではガソリン車の廃止も予定されている。",
+        url: "https://news.yahoo.co.jp/articles/cf1369bf66f3c84d3e676daec78a7c7d9cb591ea",
+        source: "carview!",
+        date: "2026-12-17",
+        tags: ["シート"],
+    
+        sourceExcerpt: "【画像】改良前に「CX-60／CX-80」の内外装を写真で確認する（38枚）同社のラージ商品群の第1弾として2022年9月に国内販売が開始され、現行モデルではガソリン車、ディーゼル車、マイルドハイブリッド車、プラグインハイブリッド車（PHEV）の4種類のパワートレインが用意されています。",
+        interiorScore: 82,
+        interiorReason: "The news focuses on exterior design changes (colors, chrome), powertrain updates",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-00010009-carv-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2500",
+        title: "マックスウィン1DIN010が再入荷、Bluetooth5.0とFLAC対応で音質向上",
+        desc: "マックスウィンの車載オーディオ「1DIN010」が再入荷した。Bluetooth 5.0によるスマホ音声再生に加え、USBや最大128GBのSDカード、FLAC形式にも対応。操作キーのLEDは7色から選択でき、車内の雰囲気に合わせられる。4スピーカー接続に対応し、最大出力は4ch×45W。",
+        url: "https://news.yahoo.co.jp/articles/ca8a6b943c3ec4c7b12394071d9c8441fd6febc5",
+        source: "MotorFan",
+        date: "2026-12-17",
+        tags: ["AI", "音響"],
+    
+        sourceExcerpt: "【1DIN010】Bluetooth：Ver.5.0対応メディア：USBメモリー、SDカード（128GBまで）対応ファイル：MP3/WMA/WAV/FLAC入力端子：ミニプラグ（φ3.5）、USBスロット、SDカードスロット音声最大出力：4×45W※製品の詳細は公式HPでご確認ください。",
+        interiorScore: 86,
+        interiorReason: "The article details a specific in-cabin audio accessory (Maxwin 1DIN010) with co",
+        imageInterior: true,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-01701075-motorfan-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2501",
+        title: "日産が東京オートサロン2027に9台出展、エルグランドの快適装備や専用シートを披露",
+        desc: "エルグランドの参考出品車には、新発売の電子シェードや後席用エンターテインメントシステムを搭載。AUTECH仕様のシートコンセプトでは、2列目に固定式アームレストを一体化し、曲面に沿った表皮と精緻なステッチで上質感を追求する。フェアレディZにはレトロ調の本革専用シートカバーを採用する。",
+        url: "https://news.yahoo.co.jp/articles/f45765f231f5cd4153e5281a38cebbc4a12ffc1f",
+        source: "MotorFan",
+        date: "2026-12-17",
+        tags: ["シート", "新素材"],
+    
+        sourceExcerpt: "エルグランドAUTECHプレミアムシートコンセプト（参考出品）「プレミアムスポーティ」をコンセプトに、上質さや作り込みの丁寧さなどにこだわったカスタムカーブランド「AUTECH」。",
+        interiorScore: 90,
+        interiorReason: "The article details specific interior product concepts and accessories for the N",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-01706149-motorfan-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2502",
+        title: "ホンダアクセス、ヴェゼル専用パッケージに単一素材設計のフロアマットを設定",
+        desc: "ヴェゼルe:HEVトレイルスポーツ専用の純正アクセサリーを12月18日に発売。内装用フロアカーペットマットはブラック基調にオレンジのロゴプレートを配し、消臭・抗菌加工とエクステンションマットを備える。リサイクルしやすい単一素材のモノマテリアル設計を採用し、価格は6万1600円（税込、取付工賃別）。",
+        url: "https://news.yahoo.co.jp/articles/6fbf84a50873f61fdd8f80f083dc03ef9cb3efb0",
+        source: "WEB CARTOP",
+        date: "2026-12-17",
+        tags: ["新素材", "EV"],
+    
+        sourceExcerpt: "消臭・抗菌加工やエクステンションマットを備えるだけでなく、リサイクルしやすい単一素材構成の「モノマテリアル設計」を採用している点にも注目だ。",
+        interiorScore: 90,
+        interiorReason: "The article details a specific OEM interior accessory (floor carpet) with concre",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-00010001-wcartop-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "jp2503",
+        title: "日産、新型スカイラインの水平基調コックピットと6速MT車を東京オートサロンで初披露",
+        desc: "新型スカイラインはメーター、12.3インチナビ、空調操作部を水平基調に配置し、6速MT車はシフト操作性を優先。エルグランドの参考出品車には電子シェードや後席エンターテインメントシステム、別車両には固定式アームレスト付き2列目シートを装備。東京オートサロン2027で展示する。",
+        url: "https://news.yahoo.co.jp/articles/722a7308ea2713e41ee93e3bebbceeff4f824e28",
+        source: "くるまのニュース",
+        date: "2026-12-17",
+        tags: ["コネクテッド", "シート", "コックピット"],
+    
+        sourceExcerpt: "もう1台の「ELGRAND AUTECH PREMIUM SEAT Concept」は、2列目シートに固定式のアームレストを設けています。",
+        interiorScore: 90,
+        interiorReason: "Detailed description of the new Skyline's horizontal cockpit layout (meter, 12.3",
+        imageInterior: false,
+        country: "jp",
+        img: "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20261217-01157129-kurumans-000-1-view.jpg",
+        note: ""
+    },
+    {
+        id: "us2292",
+        title: "キャデラックCelestiq、生産台数を非公開にする手造り高級EVの個別仕様",
+        desc: "キャデラックの高級EV「Celestiq」は、ミシガン州の専用施設で1台ずつ手作業で組み立てる。購入者はデザイナーと相談し、内装素材、仕上げ、色彩、細部まで幅広く選択できる。価格は40万ドル台前半。顧客の投資価値と希少性を守るため、生産台数は非公開としている。",
+        url: "https://www.motor1.com/news/819231/cadillac-celestiq-production-numbers-mystery/",
+        source: "Motor1",
+        date: "2026-12-17",
+        tags: ["新素材", "EV"],
+    
+        sourceExcerpt: "They can choose from an extensive selection of materials, finishes, colors, and",
+        sourceExcerptEnd: "more like a bespoke commission than a traditional production car.",
+        interiorScore: 44,
+        interiorReason: "The article focuses on the bespoke nature of the Celestiq, explicitly mentioning",
+        imageInterior: false,
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/NGPpKl/s3/cadillac-celestiq-night.jpg",
+        note: ""
+    },
+    {
+        id: "us2293",
+        title: "ポルシェ911 GT3 Cupのラリー化キット、副席保護と統一ホイールで75箇所改修",
+        desc: "ベルギーのProspeed Competitionが開発したRally GT Kitは、助手席側の安全ケージを補強し、ステアリングにトラクション制御とABSの操作機能を配置。ハンドブレーキ、コ・ドライバー用距離計、地図灯も追加した。公道走行に対応し、欧州のチーム向けに40セット超を販売した。",
+        url: "https://www.motor1.com/news/819194/porsche-911-gt3-cup-rally/",
+        source: "Motor1",
+        date: "2026-12-17",
+        tags: ["安全"],
+    
+        sourceExcerpt: "Traction and ABS controls move to the steering wheel, and drivers use them differently depending on conditions.",
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/VzbwKB/s3/porsche-911-gt3-cup-with-rally-gt-kit.jpg",
+        note: ""
+    },
+    {
+        id: "us2294",
+        title: "マツダ、タカタ製交換用エアバッグの破裂リスクで米国14万2024台を再リコール",
+        desc: "マツダは米国で、過去のリコール時に交換した助手席エアバッグのインフレーターに破裂リスクがあるとして、Mazda6やRX-8など4車種計14万2024台を再リコールする。熱や湿気による劣化で作動時に金属片が車内へ飛散する恐れがある。販売店でインフレーターまたはエアバッグ全体を無償交換する。",
+        url: "https://www.motor1.com/news/819184/mazda-takata-recall-previously-repaired/",
+        source: "Motor1",
+        date: "2026-12-17",
+        tags: ["安全"],
+    
+        sourceExcerpt: "Mazda is reopening a Takata airbag recall on vehicles that were already fixed once.",
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/wXyVL/s3/mazda-rx-8.jpg",
+        note: ""
+    },
+    {
+        id: "us2295",
+        title: "ボルボ、ベルギーと中国の2工場で吉利との共同運営を協議",
+        desc: "ボルボ・カーズは、親会社の吉利控股集団とベルギー・ゲント工場および中国・成都工場の取引について協議中と認めた。吉利傘下の他ブランドとの生産設備共用や合弁事業の可能性が報じられているが、所有権の変更内容や合意時期は未定。ゲント工場では人型ロボットの導入も計画されている。",
+        url: "https://www.motor1.com/news/819175/volvo-geely-ghent-chengdu-plants/",
+        source: "Motor1",
+        date: "2026-12-17",
+        tags: [],
+    
+        sourceExcerpt: "Volvo EX30 Ghent Production",
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/AkOr1y/s3/volvo-ex30-ghent-production.jpg",
+        note: ""
+    },
+    {
+        id: "us2296",
+        title: "Brabus、Elie Saabと3台のワンオフ車を開発",
+        desc: "BrabusがElie Saabと協業し、G 63、Cullinan、Continental GTC Speedをベースに789〜888hpのワンオフ車を制作。内装は星天ヘッドライナーや緑革シートなど各車固有の仕上げを採用しています。",
+        url: "https://www.motor1.com/news/819162/brabus-elie-saab-one-off/",
+        source: "Motor1",
+        date: "2026-12-17",
+        tags: ["シート", "新素材"],
+    
+        sourceExcerpt: "Each car carries its own color story, its own cabin treatment, and",
+        sourceExcerptEnd: "Saab, Brabus 700 Elie Saab, and Brabus 900 Elie Saab.",
+        interiorScore: 71,
+        interiorReason: "Highly relevant for luxury interior planning due to specific details on bespoke",
+        imageInterior: false,
+        country: "us",
+        img: "https://cdn.motor1.com/images/mgl/BX1PpM/s3/brabus-and-elie-saab-mercedes-amg-g-63-rolls-royce-cullinan-series-ii-and-bentley-continental-gtc-speed.jpg",
+        note: ""
+    },
+    {
+        id: "us2297",
+        title: "スバル、東京オートサロンでBRZ特別仕様車とみられる覆い隠し車両を展示",
+        desc: "スバルは2027年1月15日開幕の東京オートサロンで、正体未公表のスポーツカーを披露する。展示予告画像にはBRZに似た低い車体が描かれ、画像の代替テキストには「BRZ特別仕様車」と記載。2027年までに投入予定の軽量BRZである可能性がある。",
+        url: "https://www.carscoops.com/2348903/subaru-teases-mystery-sports-car-tokyo/",
+        source: "CarScoops",
+        date: "2026-12-17",
+        tags: [],
+    
+        sourceExcerpt: "The sleek nose, sculpted fenders, and aerodynamic roofline are reminiscent of the current generation of the Subaru BRZ coupe.",
+        country: "us",
+        img: "https://www.carscoops.com/img/gallery/subaru-teases-mystery-sports-car-for-tokyo-and-we-might-know-what-it-is/l-intro-1797486868.jpg",
+        note: ""
+    },
+    {
+        id: "us2298",
+        title: "Elroy Airの自律飛行貨物ドローン、着脱式ポッドとハイブリッド推進が特徴",
+        desc: "Elroy Airの「Chaparral」は、機体下部の貨物ポッドを交換できる自律飛行ドローンだ。最大500ポンドの貨物を450マイル輸送する設計で、ハイブリッド電動推進により滑走路や専用充電設備を必要とせず垂直離着陸できる。独立した揚力用プロペラ8基と前進用4基を備える。",
+        url: "https://www.thetruthaboutcars.com/cars/news-blog/tales-from-the-beat-episode-153-elroy-air-ceo-andrew-clare-45137503",
+        source: "The Truth About Cars",
+        date: "2026-12-17",
+        tags: ["AR", "AI", "EV"],
+    
+        country: "us",
+        img: "https://cdn-fastly.thetruthaboutcars.com/syndication-media/2026/12/17/01061/tales-from-the-beat-episode-153-elroy-air-ceo-andrew-clare.jpg",
+        note: ""
+    },
+    {
+        id: "us2299",
+        title: "BMW iX3やフォード・エクスプローラーなど8車種がIIHS最高安全評価を獲得",
+        desc: "米IIHSの2026年安全評価で、7ブランドのSUV・クロスオーバー計8車種が最高評価を獲得。BMW iX3は前面・側面衝突試験で最高評価を得たほか、シートベルト警告機能とチャイルドシート固定装置の使いやすさも高評価。フォード・エクスプローラーは従来の評価から最高ランクに昇格した。",
+        url: "https://www.topspeed.com/eight-cars-iihs-highest-safety-award/",
+        source: "Top Speed",
+        date: "2026-12-17",
+        tags: ["シート", "安全"],
+    
+        sourceExcerpt: "Seat belt reminders and LATCH ease of use both earned good marks, though these two scores sit outside the core award criteria.",
+        country: "us",
+        img: "https://static0.topspeedimages.com/wordpress/wp-content/uploads/2026/10/bmw-ix3-m60-xdrive-4.jpg",
+        note: ""
+    },
+    {
+        id: "us2300",
+        title: "4ドアChevelle復活はCamaroより合理的か",
+        desc: "GMのMark Reuss氏による発言を受け、4ドアCamaroの可能性が議論されている。しかし筆者は、2ドアと4ドアを歴史的に両立させたChevelleの方が、ファミリー向け機能性とファン期待に応える合理的な選択肢だと指摘している。",
+        url: "https://www.topspeed.com/four-door-chevrolet-chevelle-vs-camaro/",
+        source: "Top Speed",
+        date: "2026-12-17",
+        tags: ["AR", "EV"],
+    
+        sourceExcerpt: "However, remarks last year from GM President Mark Reuss fueled speculation about what form a Camaro return from Chevrolet might take.",
+        country: "us",
+        img: "https://static0.topspeedimages.com/wordpress/wp-content/uploads/wm/2026/11/img_4192.jpeg",
+        note: ""
+    },
+    {
+        id: "eu2266",
+        title: "ホンダ新型プレリュード、英国リンカンシャーの隠れた名道で走りを評価",
+        desc: "ホンダの新型スポーティークーペ「プレリュード」で、英国イースト・ミッドランズ地方のリンカンシャーを走行。記事は同地域の道路を運転の楽しさを味わえる穴場と紹介し、優れた車でも走行する道路の質が重要だと指摘している。",
+        url: "https://www.autocar.co.uk/car-news/features/prelude-vs-lincolnshire-hybrid-honda-uks-most-underrated-roads",
+        source: "AUTOCAR UK",
+        date: "2026-12-17",
+        tags: [],
+    
+        country: "eu",
+        img: "https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/car_review_image_190/public/images/car-reviews/first-drives/legacy/prelude_lincs_road_trip_16_0.jpg?itok=4JJ3fdQV",
+        note: ""
+    },
+    {
+        id: "eu2267",
+        title: "ルノー新型クリオRally5、6点式ハーネスと専用バケットシートを装備",
+        desc: "第6世代クリオをベースとするラリー競技車「Rally5」は、Sabelt製バケットシートと6点式ハーネスを装備。ロールケージの輪郭も確認できるが、内装写真は未公開。筆者は軽量化のため内装材の大半が撤去されると予想する。最高出力190bhp、価格は5万2000ユーロから。",
+        url: "https://www.autoexpress.co.uk/renault/clio/371210/new-renault-clio-rally5-frances-answer-toyota-gr-yaris",
+        source: "Auto Express",
+        date: "2026-12-17",
+        tags: ["シート"],
+    
+        sourceExcerpt: "Inside, it’s a little more obvious that the Rally5 is meant for racing, with Sabelt bucket seats and six-point harnesses to meet homologation requirements.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/12/new-renault-clio-rally5-front-3-4.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2268",
+        title: "Horse Powertrain、純電EV向け後付け式ハイブリッドシステムF20公開",
+        desc: "RenaultとGeelyの合弁Horse Powertrainは、既存EVプラットフォームに構造変更なしで組み込める4気筒エンジンF20を開発した。2つの電動モーターと専用トランスミッションを備え、並列ハイブリッドやプラグインハイブリッドなど多様な構成に対応する。",
+        url: "https://www.autoexpress.co.uk/news/371205/petrol-powered-ev-new-horse-engine-designed-fit-electric-cars",
+        source: "Auto Express",
+        date: "2026-12-17",
+        tags: ["AI", "EV"],
+    
+        sourceExcerpt: "Horse Powertrain has revealed a new F20 petrol hybrid set-up that’s designed to fit into dedicated electric vehicles.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/12/horse-f20-engine.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2269",
+        title: "Tom Jervis、過剰な馬力不要と主張",
+        desc: "筆者は0-62mphを10秒で達成する性能が十分だと指摘し、Vauxhall CorsaやRenault Twingoの例を挙げて、低速域での実用性や保険料・燃料費の節約を重視すべきだと述べている。",
+        url: "https://www.autoexpress.co.uk/opinion/371204/forget-fast-cars-save-money-and-choose-something-more-modest",
+        source: "Auto Express",
+        date: "2026-12-17",
+        tags: ["HMI"],
+    
+        sourceExcerpt: "For example, take the big-selling Vauxhall Corsa, which in its most basic",
+        sourceExcerptEnd: "as standard with a 1.2-litre petrol engine developing around 100bhp.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/12/opinion-slow-cars.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2270",
+        title: "ヒョンデ「アイオニック3」、物理ボタンを残した内装と大容量荷室が特徴",
+        desc: "車内は「Art of Steel」デザインを採用し、従来型の物理ボタンを多く残す。荷室容量は441Lで、可動式フロア下に119Lの収納空間「Megabox」を備える。筆者は操作性を好意的に評価。英国ではPremium仕様が5,000ポンド超の値引き対象となっている。",
+        url: "https://www.autoexpress.co.uk/hyundai/ioniq-3/371195/christmas-car-deal-alert-hyundai-ioniq-3-over-ps5000",
+        source: "Auto Express",
+        date: "2026-12-17",
+        tags: ["AR"],
+    
+        sourceExcerpt: "While the Ioniq family of cars is a pretty futuristic one to",
+        sourceExcerptEnd: "within the Ioniq 3 — a very welcome sight indeed.",
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/11/hyundai-uk-ioniq-3-1026-action-9543.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "eu2271",
+        title: "Ottocast、純正車載画面を無線接続・動画視聴に対応させるアダプターを紹介",
+        desc: "OttocastのPlay2Video Xは、既存のUSB端子に接続し、有線CarPlayとAndroid Autoを無線化する。停車中は純正画面でNetflixやYouTubeなどを視聴でき、タッチ操作やステアリングスイッチにも対応。4GBメモリーと32GBストレージを搭載する。",
+        url: "https://www.autoexpress.co.uk/articles/371199/unlock-smarter-car-tech-plug-and-play-christmas-gifts-ottocast",
+        source: "Auto Express",
+        date: "2026-12-17",
+        tags: ["AR"],
+    
+        sourceExcerpt: "It means that there’s no more fumbling with leads every time you",
+        sourceExcerptEnd: "of compatible touchscreen controls, steering wheel buttons and rotary dials.",
+        interiorScore: 92,
+        interiorReason: "Detailed review of in-cabin HMI accessories (wireless CarPlay adapter and rear-s",
+        imageInterior: true,
+        country: "eu",
+        img: "https://images.autoexpress.co.uk/autoexpress/2026/12/ottocast-cabin-care.jpg?w=845&fit=scale&auto=format,compress",
+        note: ""
+    },
+    {
+        id: "cn2254",
+        title: "BYDのDENZA Zが、ニュルブルクリンクで量産EVの最速記録を更新した。",
+        desc: "Denza Z Racingがニュルブルクリンクで6分50秒964のタイムを記録し、Porsche Taycan Turbo GTの従来記録を更新した。3モーター構成により最高出力1,180kWと0-100km/h加速1.96秒を実現する。",
+        url: "https://carnewschina.com/2026/12/17/byds-denza-z-beats-taycan-turbo-gt-to-become-worlds-fastest-production-ev-at-the-nurburgring/",
+        source: "CarNewsChina - All",
+        date: "2026-12-17",
+        tags: ["EV", "バッテリー"],
+    
+        sourceExcerpt: "The old benchmark was 6:55.533, set by the Porsche Taycan Turbo GT with the Weissach Package and Manthey Kit.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/12/e59bbee78987-105-506x900.png",
+        note: ""
+    },
+    {
+        id: "cn2255",
+        title: "Leapmotor DX、763kgの大容量バッテリーで航続距離730kmを実現",
+        desc: "Leapmotor DXのEV版には重量763kg・容量115kWhのLFP電池が搭載され、CLTC航続距離は730kmです。全長5,151mmの5人乗りクロスオーバーとして2027年に中国市場へ投入される予定です。",
+        url: "https://carnewschina.com/2026/12/17/leapmotor-dx-suv-reveals-a-massive-763-kg-battery-for-730-km-of-range/",
+        source: "CarNewsChina - All",
+        date: "2026-12-17",
+        tags: ["EV", "バッテリー"],
+    
+        sourceExcerpt: "The Leapmotor DX crossover revealed a massive LFP battery with a weight of 763 kg and a capacity of 115 kWh.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/12/e59bbee78987-157-e1795660238179.png",
+        note: ""
+    },
+    {
+        id: "cn2256",
+        title: "VW、中国で小鵬汽車と共同開発した電子アーキテクチャの欧州展開を承認",
+        desc: "VW経営陣が、小鵬汽車と共同開発した電子アーキテクチャ「CEA」の欧州向け適用を承認したと報じられた。このシステムは中央コンピューターと領域別制御装置で車両機能を管理し、車両全体のOTA更新に対応する。VWによるとECU数を約30％削減でき、既存の電気自動車・エンジン車への適用も検証中だ。",
+        url: "https://carnewschina.com/2026/12/17/vw-board-approves-adapting-xpeng-co-developed-electronics-architecture-for-europe-report-says/",
+        source: "CarNewsChina - All",
+        date: "2026-12-17",
+        tags: ["EV"],
+    
+        sourceExcerpt: "According to Handelsblatt, the decision means cars using the China Electronic Architecture",
+        sourceExcerptEnd: "be brought to Europe from China, India or South America.",
+        country: "cn",
+        img: "https://carnewschina.com/wp-content/uploads/2026/12/e59bbee78987-99-e1797470850798_webhook_1200x720_q85_1797471229.jpg",
+        note: ""
+    },
+    {
+        id: "cn2257",
+        title: "Zeekr 009 Grand刷新、900V採用で後席に大型スクリーンと仕切り装備",
+        desc: "4人乗りの独立後席には柔らかなアニリン革と温石スパ機能が備わります。新たに40インチの投影画面、35.6インチの操作画面、38インチの調光式格納型仕切りを組み合わせたプライバシー設備を導入しました。電源構成は900Vに刷新され、価格は79万9,000元からとなります。",
+        url: "https://cnevpost.com/2026/12/17/zeekr-launches-updated-009-grand-mpv/",
+        source: "CnEVPost - All",
+        date: "2026-12-17",
+        tags: ["ディスプレイ", "新素材"],
+    
+        sourceExcerpt: "The updated Zeekr 009 Grand officially went on sale on Thursday, with",
+        sourceExcerptEnd: "an upgraded 900V high-voltage architecture and a new exclusive emblem.",
+        interiorScore: 82,
+        interiorReason: "The article details specific high-end interior features including aniline leathe",
+        imageInterior: false,
+        country: "cn",
+        img: "https://cnevpost.com/wp-content/uploads/2026/12/2026121713075054.jpg",
+        note: ""
+    },
+    {
+        id: "cn2258",
+        title: "NIOの次世代ET5Tが後席スペースを拡大し、運転操作を軽減する新技術を採用",
+        desc: "次世代ET5Tはホイールベースを3,050mmに延長しつつ、R-EPS採用と操舵比15%低減により最小回転半径を縮小した。ハンドル復元力の精密制御で低速時の機敏性と高速安定性を両立し、12月19日に武漢で正式公開される予定だ。",
+        url: "https://cnevpost.com/2026/12/17/nio-to-debut-new-steering-tech-next-gen-et5t/",
+        source: "CnEVPost - All",
+        date: "2026-12-17",
+        tags: [],
+    
+        sourceExcerpt: "Nio has adopted a rack-mounted electric power steering (R-EPS) system for the",
+        sourceExcerptEnd: "setup commonly found in luxury cars and high-end sports cars.",
+        interiorScore: 47,
+        interiorReason: "The article focuses on steering system technology (R-EPS, reduced rotation angle",
+        imageInterior: false,
+        country: "cn",
+        img: "https://cnevpost.com/wp-content/uploads/2026/12/2026121707135844.jpg",
+        note: ""
+    },
+    {
+        id: "cn2259",
+        title: "Geely、Volvoのベルギーと成都工場を共同利用し欧州での現地生産拡大へ協議中",
+        desc: "吉利控股集団と傘下のボルボ・カーズは、ベルギーのヘント工場と中国の成都工場の共用について協議を進めています。吉利は欧州での現地生産拡大を、ボルボは固定費の分散を狙っています。ヘント工場では2025年に21万2,177台を生産しました。合弁事業案も報じられていますが、最終的な合意には至っていません。",
+        url: "https://cnevpost.com/2026/12/17/geely-volvo-talks-share-production-capacity-china-europe/",
+        source: "CnEVPost - All",
+        date: "2026-12-17",
+        tags: ["広州モーターショー2026"],
+    
+        eventTags: ["広州モーターショー2026"],
+        country: "cn",
+        img: "https://cnevpost.com/wp-content/uploads/2026/12/2026121706374494.jpg",
+        note: ""
+    },
+    {
+        id: "cn2260",
+        title: "中国の厳しい環境試験基準が新車の導入を遅らせている",
+        desc: "中国工業情報化部（MIIT）が「2冬1夏」の環境適応性試験と3万kmの信頼性試験を義務付ける案を出し、少なくとも20%の新モデルが投入延期となった。SAIC MotorのIM Motors幹部は、2027年の新製品発表数が大幅に減少すると予測している。",
+        url: "https://cnevpost.com/2026/12/17/china-proposed-tighter-testing-rules-delay-new-car-models/",
+        source: "CnEVPost - All",
+        date: "2026-12-17",
+        tags: ["広州モーターショー2026", "AI"],
+    
+        eventTags: ["広州モーターショー2026"],
+        sourceExcerpt: "Xu Yin, deputy general manager of SAIC Motor's (SSE: 600104) IM Motors,",
+        sourceExcerptEnd: "would fall sharply from this year as regulatory scrutiny intensifies.",
+        country: "cn",
+        img: "https://cnevpost.com/wp-content/uploads/2026/12/2026121701253464.jpg",
+        note: ""
+    },
+    {
+        id: "in2317",
+        title: "ホンダ、インドで2027年1月から車両価格を引き上げる見通し",
+        desc: "Honda Cars Indiaは2027年1月1日から車両価格を改定する見通し。原材料や商品市況の上昇、サプライチェーン費用、事業運営費の増加を一部相殺する狙いがある。車種別の改定額は未公表である。",
+        url: "https://www.rushlane.com/honda-cars-price-hike-india-2027-12563588.html",
+        source: "RushLane",
+        date: "2026-12-17",
+        tags: ["AR"],
+    
+        sourceExcerpt: "For Honda Cars India, the stated cost pressures span several areas of business operations.",
+        country: "in",
+        img: "https://www.rushlane.com/wp-content/uploads/2026/10/new-honda-elevate-cvt-base-vase-variant-walkaround-3.jpg",
+        note: ""
+    },
+    {
+        id: "in2318",
+        title: "マルチ・スズキとトヨタ、インドでのハイブリッド戦略に燃料費削減の利点",
+        desc: "マルチ・スズキとトヨタは、燃料費を削減できるハイブリッド技術を持つ。一方、インドではフルハイブリッド車の価格が依然として普及の障壁だ。150万ルピーの新車を購入する顧客には、自宅での充電なしに月々のガソリン代を抑えたい需要があると記事は指摘する。",
+        url: "https://gaadiwaadi.com/why-maruti-suzuki-toyotas-hybrid-bet-makes-more-sense-now/",
+        source: "GaadiWaadi",
+        date: "2026-12-17",
+        tags: ["EV"],
+    
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2023/09/Toyota-Fortuner-Hilux-Mild-Hybrid-Diesel-Engine.jpg",
+        note: ""
+    },
+    {
+        id: "in2319",
+        title: "2026年11月のインド乗用車輸出、マルチ・スズキが約48％を占める",
+        desc: "2026年11月の乗用車輸出で、マルチ・スズキは全体の約48％を占めた一方、輸出台数は前年同月比で約1万1000台減少した。この減少分は市場全体の減少幅の約94％に相当する。現代自動車とフォルクスワーゲンは輸出を伸ばした。",
+        url: "https://gaadiwaadi.com/top-10-car-exporters-nov-2026-maruti-hyundai-nissan-vw-kia-honda/",
+        source: "GaadiWaadi",
+        date: "2026-12-17",
+        tags: [],
+    
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2025/01/maruti-suzuki-jimny-5-door-export-japan.jpg",
+        note: ""
+    },
+    {
+        id: "in2320",
+        title: "タタ・モーターズ、サナンド新工場に4,000クローレ投資",
+        desc: "タタ・モーターズは2028年の稼働開始を予定するサナンド新工場に4,000クローレ（約56億円）を投資し、FY31までに年間130万台の生産能力を目指す。また、シエラ名plate復活やAerisセダン投入など、市場シェア拡大に向けたモデル展開も進めている。",
+        url: "https://gaadiwaadi.com/tata-to-invest-rs-4000-cr-in-new-sanand-plant-new-cars-incoming/",
+        source: "GaadiWaadi",
+        date: "2026-12-17",
+        tags: [],
+    
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2026/12/Tata_Sierra_Rugged_SUV_Scrarlet_Front_1400x800.jpg",
+        note: ""
+    },
+    {
+        id: "in2321",
+        title: "マルチ・スズキ、投入コスト増で最大3万ルピーの値上げを発表",
+        desc: "マルチ・スズキは、投入コストの上昇分をすべて吸収することは困難として、最大3万ルピーの値上げを発表した。年末に向けて販売店が旧在庫の値引きを進める一方、メーカー側では値上げの発表が始まっている。",
+        url: "https://gaadiwaadi.com/maruti-suzuki-announces-a-price-hike-of-up-to-rs-30000/",
+        source: "GaadiWaadi",
+        date: "2026-12-17",
+        tags: [],
+    
+        country: "in",
+        img: "https://gaadiwaadi.com/wp-content/uploads/2026/06/Maruti-Victoris-11.jpg",
+        note: ""
+    },
+    {
+        id: "in2322",
+        title: "Škoda、インドで2027年1月からの値上げを発表",
+        desc: "Škoda Auto Indiaは2027年1月1日から車両価格を最大3%（3万ルピー）引き上げることを発表した。平均上昇率は1%で、KylaqやSlaviaなど全車種が対象となる。同社は2026年10月にすでに値上げを実施しており、今回の改定は年間調整の一環と説明されている。",
+        url: "https://www.autopunditz.com/post/%C5%A1koda-announces-january-2027-price-hike-for-its-cars-in-india",
+        source: "Auto Punditz",
+        date: "2026-12-17",
+        tags: [],
+    
+        sourceExcerpt: "Škoda Auto India is set to revise the prices of its passenger",
+        sourceExcerptEnd: "of automakers announcing price increases for the new calendar year.",
+        country: "in",
+        img: "https://static.wixstatic.com/media/1da610_e28d1f5b937c4fe3bc69e222a1d79eea~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+        note: ""
+    },
+    {
+        id: "in2323",
+        title: "インドEU自由貿易協定で欧州車輸入関税が最大110%から10%へ段階削減",
+        desc: "2026年12月16日に署名されたインドとEUのFTAにより、対象となる欧州車の輸入関税は最大110%から段階的に10%まで引き下げられる。ただし、内装やシートに関する具体的な仕様変更は記載されていないため、本記事では市場環境の変化に焦点を当てている。",
+        url: "https://www.autopunditz.com/post/india-eu-fta-signed-car-import-duty-luxury-car-prices",
+        source: "Auto Punditz",
+        date: "2026-12-17",
+        tags: ["シート"],
+    
+        sourceExcerpt: "India and the European Union (EU) formally signed their Free Trade Agreement",
+        sourceExcerptEnd: "on December 16, 2026, following nearly two decades of negotiations.",
+        country: "in",
+        img: "https://static.wixstatic.com/media/1da610_b5033ca5f3a94dce9b59d00412fb48f7~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+        note: ""
+    },
+    {
+        id: "eu2272",
+        title: "EU乗用車のBEV保有率2.9%、ACEA報告で既存車両への浸透遅れを示す",
+        desc: "ACEAによると、2025年のEU乗用車保有台数に占めるBEV比率は2.9％で、前年の2.3％から上昇した。ガソリン車は48.3％、ディーゼル車は37％を占める。国別のBEV比率はドイツ4.1％、デンマーク18.6％と差があり、新車登録の増加に比べ既存車両の電動化は緩やかだ。",
+        url: "https://www.electrive.com/2026/12/17/acea-2-9-per-cent-of-eu-passenger-cars-were-battery-electric-in-2025/",
+        source: "Electrive",
+        date: "2026-12-17",
+        tags: ["EV"],
+    
+        sourceExcerpt: "The European manufacturers' association ACEA has published a new report on the vehicle stock in the EU.",
+        country: "eu",
+        img: "https://www.electrive.com/media/2024/08/ampeco-ladestation-charging-station-hintergrund-background-2024-01-min-400x267.jpg",
+        note: ""
+    },
+    {
+        id: "eu2273",
+        title: "Kia、英国向けSportageとEV9に黒基調の特別仕様「Eclipse」を追加",
+        desc: "Sportage Eclipseは黒の人工皮革とスエードのシート表皮、電動調整式フロントシート、12.3インチの運転席ディスプレイを装備。AT車には64色のアンビエント照明も備える。EV9 Eclipseとともに英国で12月16日に発売され、価格はそれぞれ33,895ポンド、74,995ポンドから。",
+        url: "https://electriccarsreport.com/2026/12/kia-sportage-ev9-eclipse-uk-prices-specs/",
+        source: "Electric Cars Report",
+        date: "2026-12-17",
+        tags: ["ディスプレイ", "シート", "イルミ", "新素材", "EV"],
+    
+        sourceExcerpt: "Inside, Kia has introduced black artificial leather and suede upholstery, electrically adjustable front seats and a more advanced digital instrument display.",
+        country: "eu",
+        img: "https://electriccarsreport.com/wp-content/uploads/2026/12/Kia-EV9-Eclipse.jpg?a3781e&a3781e",
+        note: ""
+    },
+    {
+        id: "eu2274",
+        title: "ボルボXC60改良型、英国で受注開始 新内装材とGoogle Geminiを導入",
+        desc: "刷新したダッシュボードとドアパネルに加え、ブラウンアッシュ木目加飾やカルダモン色の内装材を設定。上位グレードには通気機能付きナッパレザーシートを用意する。11.2インチ中央ディスプレイにはGoogle Geminiを導入し、自然言語による経路計画やメッセージ管理に対応する。",
+        url: "https://electriccarsreport.com/2026/12/updated-volvo-xc60-124-mile-electric-range-uk/",
+        source: "Electric Cars Report",
+        date: "2026-12-17",
+        tags: ["ディスプレイ", "シート", "コックピット", "新素材"],
+    
+        sourceExcerpt: "The redesigned dashboard and door panels introduce a cleaner appearance, while new interior options include Brown Ash wood inlays and Cardamom upholstery.",
+        country: "eu",
+        img: "https://electriccarsreport.com/wp-content/uploads/2026/12/2027-Volvo-XC60.jpg?a3781e&a3781e",
+        note: ""
+    },
+    {
+        id: "eu2275",
+        title: "EV輸送でGrade 70チェーンが重要",
+        desc: "EVのバッテリー搭載で重量が増加するため、急制動時の安全マージン確保にGrade 70輸送チェーンが有効とされる。ただしTesla Model 3は車体フック禁止のためホイールストラップを使用し、チェーンはフレームアンカー付きピックアップトラックなどに対応させる必要がある。",
+        url: "https://electriccarsreport.com/2026/12/heavier-cars-stronger-chains-grade-70-transport-chain-for-hauling-evs/",
+        source: "Electric Cars Report",
+        date: "2026-12-17",
+        tags: ["EV", "安全"],
+    
+        sourceExcerpt: "An F-150 Lightning runs roughly 6,000 to 6,900 lb depending on the",
+        sourceExcerptEnd: "for an EV, still heavier than a similar gas sedan).",
+        country: "eu",
+        img: "https://electriccarsreport.com/wp-content/uploads/2026/12/car-shipping.jpg?a3781e&a3781e",
+        note: ""
+    },
+    {
+        id: "cn2261",
+        title: "FAW-VWのID.AURA L5が15.6インチ画面と4nmチップで内装刷新",
+        desc: "車内には15.6インチの2.5Kタッチスクリーンと4nmチップが搭載され、AI大規模モデルやOTA更新に対応しています。上位グレードではLiDARによる運転支援機能が備わります。全車に58.5kWhの電池を搭載し、CLTC航続距離は580kmです。",
+        url: "https://chinaevhome.com/2026/12/17/faw-vw-launches-id-aura-l5-electric-sedan-from-16-4k-with-580-km-range/",
+        source: "ChinaEVHome",
+        date: "2026-12-17",
+        tags: ["AR", "ディスプレイ", "AI", "バッテリー"],
+    
+        sourceExcerpt: "Its cabin features a 4-nm chip and a 15.6-inch 2.5K central touchscreen, with support for large AI models and continuous over-the-air (OTA) updates.",
+        country: "cn",
+        img: "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/img_v3_0218f_7565f14f-b410-4177-aa46-584bfef216ag.jpg?resize=640%2C480&ssl=1",
+        note: ""
+    },
+    {
+        id: "cn2262",
+        title: "BYD Sealion 8、マレーシアでフラッシュ充電対応の7人乗りEVとして発売開始",
+        desc: "BYDは12月17日、マレーシアで7人乗り電動SUV「Sealion 8」の販売を開始した。同車には115kWhの第2世代ブレードバッテリーとフラッシュ充電技術が搭載されており、駆動方式は後輪駆動（RWD）と四輪駆動（AWD）の2種類から選択できる。",
+        url: "https://chinaevhome.com/2026/12/17/byd-launches-electric-sealion-8-suv-in-malaysia-from-56990/",
+        source: "ChinaEVHome",
+        date: "2026-12-17",
+        tags: ["EV", "バッテリー"],
+    
+        sourceExcerpt: "This makes Malaysia the first overseas market to introduce the pure el",
+        sourceExcerptEnd: "cond-generation Blade Battery and flash-charging technology.",
+        country: "cn",
+        img: "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/image-275.png?resize=640%2C800&ssl=1",
+        note: ""
+    },
+    {
+        id: "cn2263",
+        title: "米上院、中国製自動車の輸入を少なくとも2042年まで禁止する法案可決",
+        desc: "米上院は、中国製車両の輸入を2042年まで禁止する可能性のある法案を可決しました。この動きにより、下院での承認とトランプ大統領の署名待ちの状態となり、米中貿易摩擦が一段と高まっています。本記事はChinaEVHomeで最初に掲載されました。",
+        url: "https://chinaevhome.com/2026/12/17/us-senate-passes-bill-to-ban-chinese-cars-until-at-least-2042/",
+        source: "ChinaEVHome",
+        date: "2026-12-17",
+        tags: ["EV"],
+    
+        country: "cn",
+        img: "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/08/CHERY.jpg?resize=640%2C479&ssl=1",
+        note: ""
+    },
+    {
+        id: "in2324",
+        title: "マルチ・スズキの新型小型SUV「Y43」、9インチ画面や先進運転支援を搭載か",
+        desc: "マルチ・スズキの新型小型SUV「Y43」は、9インチタッチスクリーン、ワイヤレススマートフォン連携、後席エアコン吹き出し口などを装備する見込み。試験車両にはミラー下のカメラと前部レーダーが確認され、360度カメラやADASの搭載も考えられるが、正式発表はない。",
+        url: "https://www.motoroids.com/news/new-maruti-y43-micro-suv-spied-testing-tata-punch-rival-could-debut-at-auto-expo-2027/",
+        source: "Motoroids",
+        date: "2026-12-17",
+        tags: ["ディスプレイ", "安全"],
+    
+        sourceExcerpt: "9-inch touchscreen infotainment system.",
+        country: "in",
+        img: "https://www.motoroids.com/wp-content/uploads/2026/12/Maruti-Y43-Micro-SUV-2.jpg",
+        note: ""
+    },
+    {
+        id: "in2325",
+        title: "ベントレーFlying Spur Virtuoso Collection、Naim 21スピーカーと3種のインテリアテーマ",
+        desc: "MullinerがNaimとFocalと共同開発した21スピーカーのオーディオシステムを搭載し、Dolby AtmosやFraunhofer Symphoria技術で音響環境を整備。",
+        url: "https://www.motoroids.com/news/bentley-flying-spur-virtuoso-collection-gets-21-speaker-naim-audio-system/",
+        source: "Motoroids",
+        date: "2026-12-17",
+        tags: ["AI", "音響"],
+    
+        sourceExcerpt: "Bentley wants to bring that experience to its customers with the new Flying Spur Virtuoso Collection.",
+        interiorScore: 100,
+        interiorReason: "Highly relevant flagship cabin refresh detailing specific audio hardware (Naim/F",
+        imageInterior: true,
+        country: "in",
+        img: "https://www.motoroids.com/wp-content/uploads/2026/12/Bentley-Flying-Spur-Virtuoso-Collection-2.jpg",
+        note: ""
+    },
+    {
+        id: "jp2504",
+        title: "ホンダ「ヴェゼル」全グレード改良、シート素材や内装加飾で個性を強化",
+        desc: "新設定のe:HEV TRAILSPORTは撥水・撥油機能付きシート表皮とオレンジのステッチを採用。改良型e:HEV RSはシート形状を刷新し、ホールド性を高めたという。Z・PLaYパッケージは助手席前のピンストライプを青からシルバーに変更した。",
+        url: "https://news.mynavi.jp/article/20261217-honda-vezel1/",
+        source: "マイナビニュース",
+        date: "2026-12-17",
+        tags: ["AI", "シート", "新素材", "EV"],
+    
+        sourceExcerpt: "シート表皮は撥水・撥油機能を持つ素材に凹凸加工を施したもので、シートベルトまでオレンジにしている。",
+        interiorScore: 90,
+        interiorReason: "Detailed breakdown of interior material changes (water/oil-repellent seat fabric",
+        imageInterior: false,
+        country: "jp",
+        img: "https://news.mynavi.jp/article/20261217-honda-vezel1/images/001.jpg",
+        note: ""
+    },
+    {
+        id: "us2301",
+        title: "JSW Combatの実車内装を公開、2色の配色と快適装備を紹介",
+        desc: "JSW Combatの室内は青・白と黒・赤の2種類のツートーン仕様を用意。大型タッチスクリーン、前席ベンチレーション、12スピーカーのSony製音響システムを備える。後席にはリクライニング機能やUSB Type-C充電端子も設ける。",
+        url: "https://www.cardekho.com/news/general/2026-jsw-combat-in-16-reallife-images-take-a-closer-look-at-its-design-and-cabin-37131.htm",
+        source: "news.google.com",
+        date: "2026-12-17",
+        tags: ["ディスプレイ", "シート", "EV", "音響"],
+    
+        sourceExcerpt: "Priced from Rs 40.99 lakh (ex-showroom), this SUV also gets a feature-loaded",
+        sourceExcerptEnd: "system, ventilated front seats and a 12-speaker Sony sound system.",
+        interiorScore: 85,
+        interiorReason: "Detailed breakdown of interior features including dual-tone themes, dashboard la",
+        imageInterior: false,
+        country: "us",
+        img: "https://stimg2.cardekho.com/images/carNewsimages/userimages/37130/1797502074398/General.jpg",
         note: ""
     },
 ];

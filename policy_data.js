@@ -758,5 +758,52 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "英国の主要自動車メーカーは、政府に対しクリスマスまでに電気自動車販売目標（ZEVマンドート）の「実質的な」改革を発表するよう求めている。これは規制要件の変更を巡る業界からの圧力である。",
       "title": "英国ZEVマンドートの改革を求める自動車業界の要請"
     }
+  ],
+  "2026-12-17": [
+    {
+      "id": "policy-2026-12-17-1",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/mob-bus_k9m-1-large_webhook_1200x720_q85_1797482970.jpg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/17/us-senate-passes-amended-chinese-car-ban-bill-raising-ownership-limits-to-25-house-vote-next/"
+        ]
+      ],
+      "question": "TGの米国向けサプライチェーンにおいて、中国由来の内装部品や素材の調達経路はどの程度影響を受けるか",
+      "region": "米国",
+      "stage": "採択・成立",
+      "summary": "米上院は中国製乗用車の輸入、生産、販売を少なくとも2042年まで禁止する法案を通過させた。同法案には2029年までの保有上限25%、2030年から20%への引き下げが含まれ、下院での承認と大統領署名が待たれている。",
+      "title": "米上院が中国製乗用車の輸入・生産・販売禁止法案を可決"
+    },
+    {
+      "id": "policy-2026-12-17-2",
+      "img": "https://www.electrive.com/media/2026/12/202612-eu-freihandelabkommen-eu-india-flags-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/17/eu-and-india-sign-free-trade-agreement/"
+        ]
+      ],
+      "question": "TGのインド向け内装部品の現地調達要件と、FTAによる輸入関税撤廃がもたらすコスト構造の変化をどう評価するか",
+      "region": "インド・EU",
+      "stage": "施行・適用予定",
+      "summary": "インドとEUは自由貿易協定（FTA）に署名し、対象となる欧州車の輸入関税を年25万台のクォータ内で段階的に最大110%から10%まで引き下げる。この措置はインド国内のプレミアムカー市場や部品サプライチェーンの経済性を再編する可能性がある。",
+      "title": "インドとEUが自由貿易協定に署名、欧州車関税を段階的に10%へ引き下げ"
+    },
+    {
+      "id": "policy-2026-12-17-3",
+      "img": "https://cnevpost.com/wp-content/uploads/2026/12/2026121701253464.jpg",
+      "links": [
+        [
+          "cnevpost.com",
+          "https://cnevpost.com/2026/12/17/china-proposed-tighter-testing-rules-delay-new-car-models/"
+        ]
+      ],
+      "question": "TGの中国向け内装部品の認証スケジュールや、規制強化に伴う設計変更コストへの影響をどう試算するか",
+      "region": "中国",
+      "stage": "検討・審議中",
+      "summary": "中国当局は自動車開発の迅速化を抑制するため、より厳格なテスト要件を導入する提案を行っている。この措置により、全新型車の少なくとも20%が開発遅延に直面し、20ヶ月での新車開発が困難になる可能性がある。",
+      "title": "中国で新車開発のテスト規制強化案が浮上、全新型車の20%以上が遅延の可能性"
+    }
   ]
 };
