@@ -603,5 +603,66 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "BBCの報道によると、英国政府はゼロ排出車（ZEV）規制を緩和し、2030年までの電気自動車販売比率要件を現在の80%から過半数程度に引き下げる可能性がある。これは政府の公式決定ではなく報道段階の情報である。",
       "title": "英国が2030年のEV販売目標を80%から約50%へ引き下げる可能性"
     }
+  ],
+  "2026-12-17": [
+    {
+      "id": "policy-ext-2026-12-17-1",
+      "img": "https://static.wixstatic.com/media/1da610_b5033ca5f3a94dce9b59d00412fb48f7~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+      "links": [
+        [
+          "www.autopunditz.com",
+          "https://www.autopunditz.com/post/india-eu-fta-signed-car-import-duty-luxury-car-prices"
+        ]
+      ],
+      "question": "外装樹脂や塗装部品の現地調達要件がFTAの原産地規則でどう定義されるか、およびTGのサプライヤー構成への影響を確認したい",
+      "region": "インド・EU",
+      "stage": "採択・成立",
+      "summary": "インドとEUは自由貿易協定（FTA）に正式署名し、対象となる欧州車の輸入関税を段階的に引き下げる枠組みを導入した。合意では電気自動車（EV）には個別の割当制度が設けられ、インド側の部品輸出機会の拡大も含まれている。",
+      "title": "インド-EU FTA署名で欧州車輸入関税が段階的に10%へ低下"
+    },
+    {
+      "id": "policy-ext-2026-12-17-2",
+      "img": "https://cdn.motor1.com/images/mgl/P3Vob2/s3/byd-dolphin-surf-rolls-off-the-production-line-in-xi-an-china.jpg",
+      "links": [
+        [
+          "www.motor1.com",
+          "https://www.motor1.com/news/819166/senate-chinese-vehicle-ban-house/"
+        ]
+      ],
+      "question": "TGの米国向け完成車や外装部品のサプライチェーンにおいて、この法案の外国所有権閾値が調達先選定にどう影響するか確認したい",
+      "region": "米国",
+      "stage": "検討・審議中",
+      "summary": "米上院は12月16日に中国製車両の輸入禁止を含む「Connected Vehicle Security Act of 2026」を可決し、新たな外国所有権基準を追加して下院に送付した。法案が法律となるかどうかはまだ未定である。",
+      "title": "米上院が中国製車両禁止法案を可決、下院送付へ"
+    },
+    {
+      "id": "policy-ext-2026-12-17-3",
+      "img": "https://www.kankyo-business.jp/uploads/2026/12/16/cAR60JPIsv88Ib6rwLZ53nZMDALNVheHfnCDj8zG.webp",
+      "links": [
+        [
+          "www.kankyo-business.jp",
+          "https://www.kankyo-business.jp/news/232021eb-309a-4d39-b41f-9bf2a85ce13c"
+        ]
+      ],
+      "question": "TGが対象とする特殊車両の外装設計や排ガス処理装置の配置が、このPN/PM規制強化で変更を要するか確認したい",
+      "region": "日本",
+      "stage": "施行・適用予定",
+      "summary": "国土交通省は12月15日、定格出力19kW以上560kW未満のディーゼル特殊自動車に対し、排出ガス中の粒子数（PN）規制を導入し、粒子状物質（PM）の質量規制を強化すると発表した。新型車は2027年12月1日、継続生産車は2030年12月1日から適用される。",
+      "title": "日本がディーゼル特殊自動車の粒子数(PN)規制導入とPM規制強化を発表"
+    },
+    {
+      "id": "policy-ext-2026-12-17-4",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-ca/news/other/trump-claims-the-us-loses-90b-a-year-to-canada-as-jan-1-auto-tariffs-loom-carney-wont-sign-a-bad-deal-whats-at-risk-for-canadians-right-now/ar-AA2jM5w5"
+        ]
+      ],
+      "question": "TGのカナダ向けまたは米国経由の外装部品供給ルートが、この関税倍増でコスト構造や納期に影響を受けるか確認したい",
+      "region": "米国・カナダ",
+      "stage": "施行・適用予定",
+      "summary": "米国のカナダ製車両に対する関税は2週間以内に倍増する予定であり、オタワ政府は不当な合意には署名しないと表明している。この措置は自動車産業の貿易条件に直接的な影響を与える可能性がある。",
+      "title": "米国のカナダ製車両関税が2週間後に倍増へ、交渉継続中"
+    }
   ]
 };
