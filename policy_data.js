@@ -805,5 +805,82 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "中国当局は自動車開発の迅速化を抑制するため、より厳格なテスト要件を導入する提案を行っている。この措置により、全新型車の少なくとも20%が開発遅延に直面し、20ヶ月での新車開発が困難になる可能性がある。",
       "title": "中国で新車開発のテスト規制強化案が浮上、全新型車の20%以上が遅延の可能性"
     }
+  ],
+  "2026-12-20": [
+    {
+      "id": "policy-2026-12-20-1",
+      "img": "https://cdn.motor1.com/images/mgl/AkOKyV/s3/byd-celebrates-13-millionth-new-energy-vehicle.jpg",
+      "links": [
+        [
+          "www.motor1.com",
+          "https://www.motor1.com/news/819289/connected-vehicle-security-act-scope/"
+        ]
+      ],
+      "question": "TGの内装部品サプライヤーチェーンにおいて、中国起源のコンポーネントが「hardware tied to four countries」に該当し得る範囲はどの程度か",
+      "region": "米国",
+      "stage": "採択・成立",
+      "summary": "米上院は中国製車両の15年間の輸入・販売・製造禁止を含む法案を修正付きで可決した。同法案は4カ国に関連するソフトウェアやハードウェアも対象としており、15年のカウントダウン開始前に段階的に適用される仕組みとなっている。",
+      "title": "米上院、中国製車両の輸入・販売・製造禁止法案を可決"
+    },
+    {
+      "id": "policy-2026-12-20-2",
+      "img": "https://sustainablejapan.jp/wp-content/uploads/2026/12/special-vehicle.jpg",
+      "links": [
+        [
+          "sustainablejapan.jp",
+          "https://sustainablejapan.jp/2026/12/19/diesel-special-purpose-vehicle/133873"
+        ]
+      ],
+      "question": "TGが手掛ける特殊自動車向け内装部品の素材選定において、排ガス規制強化に伴う車両重量増や設計変更の影響はどの程度見込まれるか",
+      "region": "日本",
+      "stage": "施行・適用中",
+      "summary": "国土交通省は12月15日、ディーゼル特殊自動車への粒子数（PN）規制導入と粒子状物質（PM）質量規制の強化を含む保安基準改正を公布・施行した。新型車には2027年12月1日から、継続生産車には2030年12月1日から適用される。",
+      "title": "国交省、ディーゼル特殊自動車のPN規制とPM質量規制強化を公布・施行"
+    },
+    {
+      "id": "policy-2026-12-20-3",
+      "img": "https://static.wixstatic.com/media/1da610_72ecb91041fe494a897490fbe535aeb2~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+      "links": [
+        [
+          "www.autopunditz.com",
+          "https://www.autopunditz.com/post/pending-traffic-challans-vehicle-ownership-transfer-rules-2027"
+        ]
+      ],
+      "question": "TGのインド向けリユース・再販事業において、名義変更プロセスの変更が在庫回転率や顧客対応コストに与える影響はどの程度か",
+      "region": "インド",
+      "stage": "施行・適用予定",
+      "summary": "インドでは2027年1月1日以降、未納の交通違反（challans）の解消と有効な車両書類の提出が車両の名義変更において義務付けられる。中古車ディーラーに対する責任も強化される。",
+      "title": "インド、2027年1月より未納交通違反の解消を車両名義変更の必須要件に"
+    },
+    {
+      "id": "policy-2026-12-20-4",
+      "img": "https://carnewschina.com/wp-content/uploads/2026/12/e59bbee78987-115_webhook_1500x900_q85_1797598659.jpg",
+      "links": [
+        [
+          "carnewschina.com",
+          "https://carnewschina.com/2026/12/18/geely-takes-75-of-volvos-belgian-plant-to-get-around-europes-china-ev-duties/"
+        ]
+      ],
+      "question": "TGの欧州向け内装部品サプライヤーネットワークにおいて、中国生産拠点からEU域内生産へのシフトが調達コストやリードタイムに与える影響はどの程度か",
+      "region": "欧州",
+      "stage": "報道段階",
+      "summary": "吉利（Geely）はEUの中国製電気自動車に対する関税を回避するため、ベルギーのボルボ・ゲント工場で車両を生産する計画を進めていると報じられている。これは75%の株式取得に関連した動きとして伝えられている。",
+      "title": "吉利、EUの中国製EV関税回避のためボルボ・ゲント工場での生産拡大を検討"
+    },
+    {
+      "id": "policy-2026-12-20-5",
+      "img": "https://inews.co.uk/wp-content/uploads/2026/12/SEI_324527209.jpg?crop=89px,259px,1728px,977px&resize=1200,675",
+      "links": [
+        [
+          "inews.co.uk",
+          "https://inews.co.uk/inews-lifestyle/test-drive-electric-cars-european-evs-worth-buying-4988252"
+        ]
+      ],
+      "question": "TGの英国向け内装部品調達において、中国製コンポーネントの関税引き上げが最終製品価格競争力に与える影響はどの程度か",
+      "region": "英国",
+      "stage": "検討・審議中",
+      "summary": "英国政府は中国製の電気自動車に対して新たな関税を導入する可能性を検討している。この動きにより、欧州で製造された代替車両への注目が高まっていると報じられている。",
+      "title": "英国、中国製電気自動車に対する新関税の導入を検討中"
+    }
   ]
 };
