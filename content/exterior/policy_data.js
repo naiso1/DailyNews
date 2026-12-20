@@ -664,5 +664,66 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "米国のカナダ製車両に対する関税は2週間以内に倍増する予定であり、オタワ政府は不当な合意には署名しないと表明している。この措置は自動車産業の貿易条件に直接的な影響を与える可能性がある。",
       "title": "米国のカナダ製車両関税が2週間後に倍増へ、交渉継続中"
     }
+  ],
+  "2026-12-20": [
+    {
+      "id": "policy-ext-2026-12-20-1",
+      "img": "https://trak.in/stories/wp-content/uploads/2026/12/bmw-mercedes-audi-will-be-cheaper-after-import-duty-slashed-to-10.webp",
+      "links": [
+        [
+          "trak.in",
+          "https://trak.in/stories/india-eu-trade-deal-slashes-luxury-car-duties-phased-quotas/"
+        ]
+      ],
+      "question": "対象となる外装部品（バンパー、ドアハンドル等）の現地調達要件や、割当枠内の輸入条件がTGのインド向け設計・調達計画にどう影響するか",
+      "region": "インド・EU",
+      "stage": "報道段階",
+      "summary": "インドとEUの自由貿易協定により、EUからの高級車輸入関税が110%超から10%に引き下げられる見込みである。これは段階的な割当制の下で実施される措置として報じられている。",
+      "title": "インド-EU FTAでEU製高級車関税が10%へ引き下げ（段階的割当）"
+    },
+    {
+      "id": "policy-ext-2026-12-20-2",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-ca/news/other/trump-administration-opens-door-to-delaying-50-canadian-auto-tariffs/ar-AA2jZIIb"
+        ]
+      ],
+      "question": "関税の最終決定や延期条件が、北米向け完成車および外装樹脂部品のサプライチェーンコストに与える影響",
+      "region": "米国・カナダ",
+      "stage": "検討・審議中",
+      "summary": "トランプ政権はカナダからの自動車輸入に対する50%関税の適用を延期する余地を残している。これは通商交渉における公的措置の検討段階として報じられている。",
+      "title": "米国のカナダ製自動車向け50%関税の延期可能性が浮上"
+    },
+    {
+      "id": "policy-ext-2026-12-20-3",
+      "img": "https://news.europawire.eu/wp-content/uploads/2026/12/europes-carmakers-ask-brussels-to-keep-vehicle-recycling-rules-from-overlapping.webp",
+      "links": [
+        [
+          "news.europawire.eu",
+          "https://news.europawire.eu/europes-carmakers-ask-brussels-to-keep-vehicle-recycling-rules-from-overlapping/2026/12/19/12/45/07/195940/"
+        ]
+      ],
+      "question": "外装樹脂や塗装材料のリサイクル率要件やEPR報告義務の変更が、TGの欧州向け部品の材料選定や設計にどう影響するか",
+      "region": "EU",
+      "stage": "検討・審議中",
+      "summary": "ACEAは、拡大生産者責任（EPR）の個別および集団的遵守経路を維持し、既存の車両固有義務と循環経済法が補完関係にあることを求めている。これはEUの廃棄物・化学品規則との整合性を確保するための政策提言である。",
+      "title": "EUで自動車リサイクル義務と循環経済法の整合性を求める業界要請"
+    },
+    {
+      "id": "policy-ext-2026-12-20-4",
+      "img": "https://sustainablejapan.jp/wp-content/uploads/2026/12/special-vehicle.jpg",
+      "links": [
+        [
+          "sustainablejapan.jp",
+          "https://sustainablejapan.jp/2026/12/19/diesel-special-purpose-vehicle/133873"
+        ]
+      ],
+      "question": "特殊自動車の排ガス規制強化が、関連する外装部品（エアインテーク周辺や冷却系カバー等）の設計要件に間接的に影響するか",
+      "region": "日本",
+      "stage": "施行・適用中",
+      "summary": "国土交通省は2026年12月15日、ディーゼル特殊自動車への粒子数（PN）規制導入とPM質量規制の強化を公布・施行した。新型車には2027年12月1日から適用される。",
+      "title": "日本国交省がディーゼル特殊自動車の粒子数（PN）規制を導入"
+    }
   ]
 };
