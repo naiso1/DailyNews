@@ -882,5 +882,52 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "英国政府は中国製の電気自動車に対して新たな関税を導入する可能性を検討している。この動きにより、欧州で製造された代替車両への注目が高まっていると報じられている。",
       "title": "英国、中国製電気自動車に対する新関税の導入を検討中"
     }
+  ],
+  "2026-12-21": [
+    {
+      "id": "policy-2026-12-21-1",
+      "img": "https://www.fleetnews.co.uk/images/resize/1/root/nissan-leaf-small-battery-leaf-production-1.jpg?w=1200",
+      "links": [
+        [
+          "www.fleetnews.co.uk",
+          "https://www.fleetnews.co.uk/news/uk-and-eu-agree-electric-vehicles-to-avoid-tariffs"
+        ]
+      ],
+      "question": "この合意で対象となる「EV」の定義範囲や、TG（トランスミッションギア）を含む動力伝達系部品が関税免除の対象に含まれるか確認したい。",
+      "region": "EU/UK",
+      "stage": "採択・成立",
+      "summary": "EUと英国は、電気自動車（EV）およびバッテリーの輸出に対する追加関税リスクを回避するための新たな合意に達した。これにより、英国自動車産業はEU向け輸出において潜在的な関税負担から保護されることになった。",
+      "title": "EUと英国が電気自動車（EV）輸出に関する関税回避合意に到達"
+    },
+    {
+      "id": "policy-2026-12-21-2",
+      "img": "https://www.electrive.com/media/2026/12/eu-rat-europaeischer-rat-european-council-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/21/eu-states-postpone-decision-on-reversing-combustion-engine-ban-until-2027/"
+        ]
+      ],
+      "question": "規制変更の審議が継続している間、TGの電動化（e.g. e-axle）と内燃機関対応の両立設計に関する投資判断の見通しを確認したい。",
+      "region": "EU",
+      "stage": "検討・審議中",
+      "summary": "EU加盟国は、新乗用車および軽商用車のCO2規制の変更に関する投票を延期した。これにより、2035年からの新しい内燃機関車両の事実上の禁止を解除するかどうかの決定も先送りされた。",
+      "title": "EU加盟国が2035年ガソリン車・ディーゼル車事実上の禁止解除に関するCO2規制変更の投票を延期"
+    },
+    {
+      "id": "policy-2026-12-21-3",
+      "img": "https://www.electrive.com/media/2026/04/mer-stecker-typ-2-2026-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/21/social-climate-plan-croatia-and-the-netherlands-introduce-emobility-funding/"
+        ]
+      ],
+      "question": "これらの補助金制度が対象とする「電気自動車」の定義や要件が、TGの電動化仕様（例：減速比やトルク特性）に間接的に影響を与えるか確認したい。",
+      "region": "EU (クロアチア/オランダ)",
+      "stage": "採択・成立",
+      "summary": "クロアチアとオランダの社会気候計画が承認され、両国ともeモビリティに関するインセンティブを含んでいる。クロアチアではマイクロ起業家などが電気自動車向けの補助金の恩恵を受ける予定である。",
+      "title": "クロアチアとオランダの社会気候計画（eモビリティ補助金含む）が承認"
+    }
   ]
 };
