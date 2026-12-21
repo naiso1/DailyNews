@@ -725,5 +725,67 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "国土交通省は2026年12月15日、ディーゼル特殊自動車への粒子数（PN）規制導入とPM質量規制の強化を公布・施行した。新型車には2027年12月1日から適用される。",
       "title": "日本国交省がディーゼル特殊自動車の粒子数（PN）規制を導入"
     }
+  ],
+  "2026-12-21": [
+    {
+      "id": "policy-ext-2026-12-21-1",
+      "img": "https://www.electrive.com/media/2026/12/eu-rat-europaeischer-rat-european-council-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/21/eu-states-postpone-decision-on-reversing-combustion-engine-ban-until-2027/"
+        ]
+      ],
+      "question": "TGの外装設計において、ICE車とEV車の混在期間が延長されることによる灯火・視認性基準やバンパー規制の適用スケジュールにどのような影響があるか",
+      "region": "EU",
+      "stage": "検討・審議中",
+      "summary": "EU加盟国は新乗用車および軽商用車のCO2規制に関する投票を2027年まで延期した。これにより、2035年からの内燃機関車（ICE）の新規販売事実上禁止の解除に関する決定も保留されている。",
+      "title": "EU、2035年ICE車事実上の禁止解除を含むCO2規制変更の投票を延期"
+    },
+    {
+      "id": "policy-ext-2026-12-21-2",
+      "img": "https://www.fleetnews.co.uk/images/resize/1/root/nissan-leaf-small-battery-leaf-production-1.jpg?w=1200",
+      "links": [
+        [
+          "www.fleetnews.co.uk",
+          "https://www.fleetnews.co.uk/news/uk-and-eu-agree-electric-vehicles-to-avoid-tariffs"
+        ]
+      ],
+      "question": "TGの英国拠点からの外装部品輸出において、この関税保護が適用される範囲（完成車のみか部品含むか）は明確か",
+      "region": "UK/EU",
+      "stage": "採択・成立",
+      "summary": "新しい合意により、英国自動車産業はEUへのEVおよびバッテリー輸出における潜在的な追加関税から保護された。これは両地域間の電動車関連製品の貿易条件を安定させる公的措置である。",
+      "title": "英国自動車産業、EU向けEV・バッテリー輸出の関税リスクから保護"
+    },
+    {
+      "id": "policy-ext-2026-12-21-3",
+      "img": "https://images-luxe.outlookindia.com/2026/12/21152832/1280px-Antonio_Costa_Narendra_Modi_and_Ursula_von_der_Leyen_in_India_-_2026.jpg",
+      "links": [
+        [
+          "luxe.outlookindia.com",
+          "https://luxe.outlookindia.com/tech-auto/auto/european-luxury-cars-in-india-may-get-cheaper-under-new-india-eu-trade-deal"
+        ]
+      ],
+      "question": "TGのインド向け外装部品供給において、このFTAによる関税減免が部品レベルでも適用されるか、それとも完成車限定か",
+      "region": "インド/EU",
+      "stage": "施行・適用予定",
+      "summary": "インドとEUは自由貿易協定に署名し、年間割当制のもとで関税を段階的に引き下げることで欧州車の価格低下を促す。これは完成車輸入条件を変更する公的措置である。",
+      "title": "インドとEU、関税段階的引き下げを含む自由貿易協定に署名"
+    },
+    {
+      "id": "policy-ext-2026-12-21-4",
+      "img": "https://www.cronista.com/resizer/v2/PKQVZNFTR5DZNHJACO6F7V5DWU.JPG?auth=43835bebfb08d4784bdf249cde3a2af6d63230b9fd083227bcb094ea5f15788a&height=630&width=1200&quality=70&smart=true",
+      "links": [
+        [
+          "www.cronista.com",
+          "https://www.cronista.com/en/finance/us-could-delay-a-major-tariff-increase-on-canadian-cars-what-it-means-for-american-drivers/"
+        ]
+      ],
+      "question": "TGの北米向け外装部品調達において、この関税動向がサプライヤーのコスト構造や納期に与える影響はどの程度か",
+      "region": "米国",
+      "stage": "報道段階",
+      "summary": "トランプ政権は貿易交渉の進展に応じて、カナダ製自動車に対する関税率を25%から50%へ引き上げる計画を延期する可能性がある。ただし、コスト上昇が米国自動車産業に影響を与えるリスクは残る。",
+      "title": "米政府、カナダ車への関税引き上げ（25%→50%）を延期の可能性"
+    }
   ]
 };
