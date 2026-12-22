@@ -929,5 +929,65 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "クロアチアとオランダの社会気候計画が承認され、両国ともeモビリティに関するインセンティブを含んでいる。クロアチアではマイクロ起業家などが電気自動車向けの補助金の恩恵を受ける予定である。",
       "title": "クロアチアとオランダの社会気候計画（eモビリティ補助金含む）が承認"
     }
+  ],
+  "2026-12-22": [
+    {
+      "id": "policy-2026-12-22-1",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-us/autos/general/eu-uk-ev-tariffs-averted-widest-relief-needs-supplier-papers-before-new-year/ar-AA2k7Z5e"
+        ]
+      ],
+      "question": "TGとして、2026年内に発行可能なサプライヤー宣言やバッテリー原産地証明書の取得体制は整っているか",
+      "region": "EU/UK",
+      "stage": "施行・適用予定",
+      "summary": "2027年1月1日発効予定の10%関税を回避するため、2026年中に発行されたサプライヤー宣言が最も広い救済措置の条件となる。また、バッテリー会計オプションも別途用意されている。",
+      "title": "EU-UK間EV関税回避のためのサプライヤー宣言要件"
+    },
+    {
+      "id": "policy-2026-12-22-2",
+      "img": "https://www.electrive.com/media/2026/12/volkswagen-id-polo-uk-grossbritannien-england-kennzeichen-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/22/uk-eu-to-pause-new-ev-export-tariffs/"
+        ]
+      ],
+      "question": "TGの生産拠点や部品調達経路において、この柔軟な原産地規則の適用範囲がどの程度まで認められるか",
+      "region": "EU/UK",
+      "stage": "施行・適用予定",
+      "summary": "2027年1月1日に発効予定だった厳格な原産地規則が、関税発動を回避するため柔軟に運用される方針となった。これにより、EUとUK間の電気自動車貿易における通商障壁が一時的に緩和される見込みである。",
+      "title": "Brexit協定に基づく原産地規則の柔軟化措置"
+    },
+    {
+      "id": "policy-2026-12-22-3",
+      "links": [
+        [
+          "www.automotiveworld.com",
+          "https://www.automotiveworld.com/news/eu-and-uk-delay-ev-rules-of-origin-at-last-minute/"
+        ]
+      ],
+      "question": "TGの製品ラインナップ内で、トラックまたは商用車関連の内装部品が対象外とみなされる可能性はあるか",
+      "region": "EU/UK",
+      "stage": "施行・適用予定",
+      "summary": "今回のEU-UK間のEV関税回避合意からトラックは除外されており、電気化が遅れているこのセグメントは依然として関税リスクに晒されている。完成車や部品の貿易条件において、車種別の適用範囲の確認が必要となる。",
+      "title": "トラックセグメントの関税対象外除外と影響"
+    },
+    {
+      "id": "policy-2026-12-22-4",
+      "img": "https://dvps8uz7lyvra.cloudfront.net/wp-content/uploads/Used-Honda-City-2013.jpg",
+      "links": [
+        [
+          "www.motorbeam.com",
+          "https://www.motorbeam.com/used-car-ownership-transfer-rules-2027/"
+        ]
+      ],
+      "question": "TGのインド向けアフターサービスや中古部品流通において、この所有権移転規則が内装部品の保証や交換条件にどう影響するか",
+      "region": "インド",
+      "stage": "採択・成立",
+      "summary": "インド道路運輸高速道路省（MoRTH）は、認可ディーラーへの中古車移転を管理する新規則を導入した。この措置は2027年に適用される6ヶ月間の期限設定を含むものであり、販売・流通プロセスに影響を与える可能性がある。",
+      "title": "中古車ディーラー向け所有権移転規則の導入"
+    }
   ]
 };
