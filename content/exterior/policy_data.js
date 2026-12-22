@@ -787,5 +787,50 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "トランプ政権は貿易交渉の進展に応じて、カナダ製自動車に対する関税率を25%から50%へ引き上げる計画を延期する可能性がある。ただし、コスト上昇が米国自動車産業に影響を与えるリスクは残る。",
       "title": "米政府、カナダ車への関税引き上げ（25%→50%）を延期の可能性"
     }
+  ],
+  "2026-12-22": [
+    {
+      "id": "policy-ext-2026-12-22-1",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-us/autos/general/eu-uk-ev-tariffs-averted-widest-relief-needs-supplier-papers-before-new-year/ar-AA2k7Z5e"
+        ]
+      ],
+      "question": "EU-UK間のEV輸出において、外装部品（バンパー・樹脂等）を含むサプライチェーン全体で2026年中の原産地申告書を確保できるか",
+      "region": "EU/UK",
+      "stage": "施行・適用予定",
+      "summary": "2027年1月からのEV 10%関税を回避するため、2026年中に発行されたサプライヤーの原産地申告書が必須となる。この措置は完成車の通関条件に関わるため、外装部品の供給網における書類整備が重要である。",
+      "title": "EU-UK EV関税回避のためのサプライヤー申告要件"
+    },
+    {
+      "id": "policy-ext-2026-12-22-2",
+      "img": "https://www.electrive.com/media/2026/12/volkswagen-id-polo-uk-grossbritannien-england-kennzeichen-400x267.jpg",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/22/uk-eu-to-pause-new-ev-export-tariffs/"
+        ]
+      ],
+      "question": "2027〜2029年の原産地規則の柔軟化期間中、EUまたはUKで生産される外装樹脂・塗装部品をどの程度組み込めば関税免除要件を満たすか",
+      "region": "EU/UK",
+      "stage": "施行・適用予定",
+      "summary": "2027年1月発効予定だった厳格な原産地規則が2029年末まで柔軟に運用されることで、EU-UK間のEV関税導入が回避された。これは完成車の貿易条件変更であり、外装部品の調達先選定に影響する可能性がある。",
+      "title": "Brexit協定に基づくEV原産地規則の柔軟化延期"
+    },
+    {
+      "id": "policy-ext-2026-12-22-3",
+      "links": [
+        [
+          "www.wkar.org",
+          "https://www.wkar.org/mprn-holding/2026-12-21/study-tariffs-costing-auto-industry-50-billion-in-2026"
+        ]
+      ],
+      "question": "米国市場向け完成車への外装部品（ドアハンドル・バンパー等）の輸入において、現行関税率が設計コストにどのように反映されているか",
+      "region": "US",
+      "stage": "施行・適用中",
+      "summary": "2026年1〜10月に米国の自動車および部品輸入関税が404億ドルに達し、通商コストの増加が確認されている。これは外装部品の輸入価格や調達戦略に影響を与える公的措置である。",
+      "title": "米国における自動車部品輸入関税の実効性"
+    }
   ]
 };
