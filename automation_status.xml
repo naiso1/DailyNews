@@ -4,13 +4,13 @@
     <title>DailyNews automation status</title>
     <link>http://IEWEB01/</link>
     <description>DailyNews publication status for Power Automate</description>
-    <lastBuildDate>Wed, 23 Dec 2026 02:31:07 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 02:35:15 +0900</lastBuildDate>
     <item>
-      <title>DailyNews success 2026-12-23</title>
+      <title>DailyNews success 2026-12-24</title>
       <link>http://IEWEB01/</link>
-      <guid isPermaLink="false">DailyNews-interior-2026-12-23-success</guid>
-      <pubDate>Wed, 23 Dec 2026 02:31:07 +0900</pubDate>
-      <description>{"status":"success","run_date":"2026-12-23","expected_news_date":"2026-12-22","published_news_date":"2026-12-22","updated_at":"2026-12-23T02:31:07+09:00","edition_id":"interior","run_id":"09c59e18-1559-4d2f-b572-76ae40ab6a6c"}</description>
+      <guid isPermaLink="false">DailyNews-interior-2026-12-24-success</guid>
+      <pubDate>Thu, 24 Dec 2026 02:35:15 +0900</pubDate>
+      <description>{"status":"success","run_date":"2026-12-24","expected_news_date":"2026-12-23","published_news_date":"2026-12-23","updated_at":"2026-12-24T02:35:15+09:00","edition_id":"interior","run_id":"76446b28-a88a-4bbf-b825-5b662926ed73"}</description>
     </item>
   </channel>
 </rss>
