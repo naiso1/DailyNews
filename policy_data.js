@@ -989,5 +989,51 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "インド道路運輸高速道路省（MoRTH）は、認可ディーラーへの中古車移転を管理する新規則を導入した。この措置は2027年に適用される6ヶ月間の期限設定を含むものであり、販売・流通プロセスに影響を与える可能性がある。",
       "title": "中古車ディーラー向け所有権移転規則の導入"
     }
+  ],
+  "2026-12-23": [
+    {
+      "id": "policy-2026-12-23-1",
+      "img": "https://www.am-online.com/images/resize/1/root/stormlit-vehicle-storage-rows.png?w=1200",
+      "links": [
+        [
+          "www.am-online.com",
+          "https://www.am-online.com/news/budget-evs-could-still-face-tariffs-despite-uk-eu-trade-deal"
+        ]
+      ],
+      "question": "UK-EU間のEV関税免除要件において、中国製バッテリー使用時の原産地判定基準は具体的にどう定義されているか",
+      "region": "英国・EU",
+      "stage": "報道段階",
+      "summary": "英国とEUの最終的な貿易合意にもかかわらず、中国製バッテリー技術への依存により一部の電気自動車（EV）が関税に晒される可能性がある。報道では、完成車の輸入条件や部品原産地規則がTGの調達戦略に影響を与える可能性を示唆している。",
+      "title": "UK-EU貿易協定下でも中国製バッテリー使用EVは関税対象となる可能性"
+    },
+    {
+      "id": "policy-2026-12-23-2",
+      "img": "https://www.electrive.com/media/2023/01/byd-q1r-e-lkw-electric-truck-indien-india-adani-group-2023-02-min-e1713536891926-400x267.png",
+      "links": [
+        [
+          "www.electrive.com",
+          "https://www.electrive.com/2026/12/23/india-considers-raising-import-duty-on-electric-trucks/"
+        ]
+      ],
+      "question": "電動トラックの輸入関税引き上げ案で対象となるHSコードや税率変更幅は具体的にどの程度か",
+      "region": "インド",
+      "stage": "検討・審議中",
+      "summary": "国内製造業保護のため、インド政府は安価な輸入電動トラックに対する輸入関税引き上げを検討している。これは完成車（特に商用EV）の輸入コスト構造を変えうる公的措置の検討段階である。",
+      "title": "インド政府、電動トラックの輸入関税引き上げを検討"
+    },
+    {
+      "id": "policy-2026-12-23-3",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-in/news/other/bus-safety-rules-to-become-stricter-from-april-1-2027-check-new-inspection-requirements/ar-AA2kb2ww"
+        ]
+      ],
+      "question": "M2/M3バスの新安全検査要件で、内装部品（ダッシュボード等）の耐衝撃性や固定方法に関する具体的技術基準は何か",
+      "region": "インド",
+      "stage": "施行・適用予定",
+      "summary": "インド道路運輸高等級省は中央自動車規則を改正し、13人以上乗車のM2/M3カテゴリバスに義務的な安全チェックリストとビデオ検査を導入する。2027年4月1日から適用される予定の規制変更である。",
+      "title": "インド、大型バス向け安全検査要件を強化（2027年4月1日適用予定）"
+    }
   ]
 };
