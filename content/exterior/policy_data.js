@@ -832,5 +832,52 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "2026年1〜10月に米国の自動車および部品輸入関税が404億ドルに達し、通商コストの増加が確認されている。これは外装部品の輸入価格や調達戦略に影響を与える公的措置である。",
       "title": "米国における自動車部品輸入関税の実効性"
     }
+  ],
+  "2026-12-23": [
+    {
+      "id": "policy-ext-2026-12-23-1",
+      "img": "https://smartcdn.gprod.postmedia.digital/driving/wp-content/uploads/2025/04/President-Donald-Trump-tariff-trade-liberation-day-2.jpg",
+      "links": [
+        [
+          "driving.ca",
+          "https://driving.ca/auto-news/industry/u-s-canada-cars-auto-tariffs-january-1-2027-trade"
+        ]
+      ],
+      "question": "外装樹脂や塗装部品の北米向けサプライチェーンにおいて、関税上昇時の代替調達先やコスト転嫁の準備状況はどのようになっているか",
+      "region": "北米",
+      "stage": "報道段階",
+      "summary": "米国のカナダ製車両および自動車部品に対する関税率が25%から50%へ引き上げられる可能性がある。この措置は1月1日に適用される見込みだが、合意により回避される可能性も残されている。",
+      "title": "米国によるカナダ製自動車・部品への関税引き上げの可能性"
+    },
+    {
+      "id": "policy-ext-2026-12-23-2",
+      "img": "https://i0.wp.com/chinaevhome.com/wp-content/uploads/2026/12/image-381.png?resize=640%2C536&ssl=1",
+      "links": [
+        [
+          "chinaevhome.com",
+          "https://chinaevhome.com/2026/12/23/china-mandates-physical-controls-from-2028-challenging-tesla-screen-shifter/"
+        ]
+      ],
+      "question": "中国向け車種で採用しているドアハンドルや外装パネル周辺のスイッチ配置について、物理的制御要件を満たすための設計変更計画は存在するか",
+      "region": "中国",
+      "stage": "施行・適用予定",
+      "summary": "中国では2028年7月に新モデル、2029年1月に既存承認モデルからギア選択などの重要機能に物理的制御が義務付けられる。これにより、画面ベースの操作を前提とする外装・内装統合設計への影響が生じる可能性がある。",
+      "title": "中国におけるギア選択等の物理的制御義務化"
+    },
+    {
+      "id": "policy-ext-2026-12-23-3",
+      "img": "https://www.am-online.com/images/resize/1/root/stormlit-vehicle-storage-rows.png?w=1200",
+      "links": [
+        [
+          "www.am-online.com",
+          "https://www.am-online.com/news/budget-evs-could-still-face-tariffs-despite-uk-eu-trade-deal"
+        ]
+      ],
+      "question": "欧州・英国向けEVの外装部品供給において、バッテリー由来の関税リスクが車両価格や生産計画に与える影響をどう評価しているか",
+      "region": "欧州・英国",
+      "stage": "報道段階",
+      "summary": "UKとEUの貿易協定により、中国製バッテリー技術に依存する一部の電気自動車は依然として関税の対象となる可能性がある。これは外装部品の調達よりも動力源関連だが、車両全体の通商条件に影響を与える。",
+      "title": "UK-EU貿易協定下での中国製バッテリー依存EVの関税リスク"
+    }
   ]
 };
