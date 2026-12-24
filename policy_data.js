@@ -1035,5 +1035,22 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "インド道路運輸高等級省は中央自動車規則を改正し、13人以上乗車のM2/M3カテゴリバスに義務的な安全チェックリストとビデオ検査を導入する。2027年4月1日から適用される予定の規制変更である。",
       "title": "インド、大型バス向け安全検査要件を強化（2027年4月1日適用予定）"
     }
+  ],
+  "2026-12-24": [
+    {
+      "id": "policy-2026-12-24-1",
+      "img": "https://urbanacres.in/wp-content/uploads/2026/12/urban-acres-news-357479.webp",
+      "links": [
+        [
+          "urbanacres.in",
+          "https://urbanacres.in/indias-ev-factory-incentive-uacc401ed0a6b10030/"
+        ]
+      ],
+      "question": "EUからの低関税輸入増が、TG（トランスミッションギア）や内装部品の現地調達要件や設計基準にどのような影響を与えるか",
+      "region": "インド・EU",
+      "stage": "施行・適用中",
+      "summary": "インドとEU間の貿易協定により欧州製電気自動車の輸入関税が低減された結果、インドのEV製造支援スキームには申請がなかった。この措置は完成車輸入条件の変更を伴う公的措置である。",
+      "title": "インドのEV製造インセンティブ制度への申請ゼロとEUとの関税優遇措置"
+    }
   ]
 };
