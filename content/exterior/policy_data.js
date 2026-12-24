@@ -879,5 +879,21 @@ window.DAILYNEWS_POLICY_ISSUES = {
       "summary": "UKとEUの貿易協定により、中国製バッテリー技術に依存する一部の電気自動車は依然として関税の対象となる可能性がある。これは外装部品の調達よりも動力源関連だが、車両全体の通商条件に影響を与える。",
       "title": "UK-EU貿易協定下での中国製バッテリー依存EVの関税リスク"
     }
+  ],
+  "2026-12-24": [
+    {
+      "id": "policy-ext-2026-12-24-1",
+      "links": [
+        [
+          "www.msn.com",
+          "https://www.msn.com/en-ca/lifestyle/smart-living/as-tariff-hike-looms-over-auto-market-experts-advise-against-rushing-to-buy-new-cars/ar-AA2khuAl"
+        ]
+      ],
+      "question": "外装部品（バンパーや樹脂製パーツ）の調達先がカナダにある場合、関税引き上げによるコスト増と供給遅延リスクはどの程度か？",
+      "region": "北米（カナダ・米国）",
+      "stage": "報道段階",
+      "summary": "カナダと米国間の最終的な貿易合意が成立しない場合、数日以内に車両および部品の関税率が2倍に引き上げられる可能性がある。専門家は市場動向を注視するよう助言している。",
+      "title": "カナダ・米国間の自動車部品関税引き上げの緊急性"
+    }
   ]
 };
