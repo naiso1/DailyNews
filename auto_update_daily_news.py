@@ -6,6 +6,7 @@ import re
 import sys
 from difflib import SequenceMatcher
 from datetime import datetime
+from time import monotonic
 from pathlib import Path
 from urllib.parse import urlparse
 import json
@@ -2233,15 +2234,18 @@ def main():
             idea_source_cache = EDITION.root / "runtime" / EDITION.id / "idea-source-cache.json"
             idea_quality.enrich_originals(items, idea_source_cache)
             recent_issues = re.split(r'(?=\n[ \t]*date:\s*")', insights_text, maxsplit=6)[1:6]
+            if EDITION.id == "interior" and report_ideas.eligible(insight_date_label):
+                recent_issues = report_ideas.recent_issues(insights_text, insight_date_label)
             past_ideas = [idea for issue in recent_issues for country in grouped
                           for idea in extract_recent_ideas_by_country(issue, country)]
             recent_keys = set(re.findall(r'reportKey:\s*"([0-9a-f]{32})"', "".join(recent_issues[:2])))
             report_choices, accepted_report_keys = [], set()
+            report_seconds = 0
             report_status = "disabled"
             if (EDITION.id == "interior" and not args.dry_run and report_ideas.eligible(insight_date_label)
                     and urlparse(args.llm_endpoint).hostname in {"127.0.0.1", "localhost", "::1"}):
                 try:
-                    anchors = {country: [item for item in group if not _non_passenger_vehicle_kind(item)]
+                    anchors = {country: [item for item in group if _non_passenger_vehicle_kind(item) != "motorcycle"]
                                for country, group in grouped.items()}
                     report_status = report_ideas.session_status()
                     report_choices = report_ideas.select_choices(insight_date_label, anchors, report_ideas.catalog(),
@@ -2365,23 +2369,30 @@ def main():
                     quality_sources = [group[0] for group in select_idea_anchor_groups(grouped[key], need_count=len(grouped[key]))]
                     quality_sources = list({it["newsId"]: it for it in quality_sources}.values())
                     for region, anchor, method in report_choices:
-                        if len(accepted_report_keys) >= 2 or retained_ideas:
+                        if len(retained_ideas) >= 2 or report_seconds >= 1200:
                             break
                         if key != region:
                             continue
+                        started = monotonic()
                         try:
                             idea_quality.enrich_originals([anchor], idea_source_cache, fetch_missing=True)
-                            retained_ideas = report_ideas.propose(
-                                insight_date_label, key, anchor, method, history_ideas,
+                            proposals = report_ideas.propose(
+                                insight_date_label, key, anchor, method, history_ideas + retained_ideas,
                                 lambda prompt: call_llm(args.llm_endpoint, args.idea_model or EDITION.config.get("idea_generation", {}).get("model", args.llm_model), prompt, max_tokens=2600, temperature=0.2),
                                 extract_json_block, dedupe_ideas, live=report_status == "authenticated",
-                                used_keys=recent_keys | accepted_report_keys, novelty_history=novelty_history)
-                            print(f"[REPORT_IDEA] region={key} article={anchor['newsId']} accepted={len(retained_ideas)}")
-                            accepted_report_keys.update(idea["reportKey"] for idea in retained_ideas)
-                            if retained_ideas and anchor["newsId"] not in {s["newsId"] for s in quality_sources}:
+                                used_keys=recent_keys | accepted_report_keys, novelty_history=retained_ideas + novelty_history,
+                                current=current_issue + retained_ideas)
+                            print(f"[REPORT_IDEA] region={key} article={anchor['newsId']} accepted={len(proposals)}")
+                            retained_ideas.extend(proposals)
+                            accepted_report_keys.update(idea["reportKey"] for idea in proposals)
+                            if proposals and anchor["newsId"] not in {s["newsId"] for s in quality_sources}:
                                 quality_sources.append(anchor)
                         except Exception as error:
                             print(f"[REPORT_IDEA] Ordinary ideas retained: {type(error).__name__}")
+                        finally:
+                            report_seconds += monotonic() - started
+                            if report_seconds >= 1200:
+                                print("[REPORT_IDEA] Time budget reached. No more report lookups this issue.")
                     deduped, quality_report = idea_quality.generate_country(
                         EDITION.id, insight_date_label, key, quality_sources, history_ideas, retained_ideas,
                         lambda prompt: call_llm(args.llm_endpoint, args.idea_model or EDITION.config.get("idea_generation", {}).get("model", args.llm_model), prompt, max_tokens=2600, temperature=0.2),

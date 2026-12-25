@@ -1248,7 +1248,7 @@ header.site-header {
     background: linear-gradient(135deg, var(--accent), #4facfe);
     color: #000; font-weight: 900;
     border-radius: 10px;
-    width: 32px; height: 32px; font-size: 16px;
+    min-width: 32px; padding: 0 7px; height: 32px; font-size: 16px;
     flex-shrink: 0;
     box-shadow: 0 4px 10px rgba(125, 241, 194, 0.3);
 }
@@ -1703,7 +1703,7 @@ header.site-header {
     <script defer src="dailynews_copilot.js"></script>
     <script type="module" src="dailynews_activity.js?v=20260915-editions-1"></script>
     <script type="module" src="dailynews_sources.js?v=20260915-editions-1"></script>
-    <script type="module" src="release_history.js?v=20261130-guangzhou"></script>
+    <script type="module" src="release_history.js?v=20261225-ideas"></script>
     <script src="exchange_rates.js?v=20260908-1"></script>
     <script src="dailynews_annotations.js?v=20260911-2"></script>
     <script src="dailynews_exterior_tags.js?v=20260930-1"></script>
@@ -2610,9 +2610,9 @@ header.site-header {
         function renderIdeaReport(idea) {
             const report = ideaReportMethods[idea.reportKey];
             if (!report || !Number.isInteger(report.page) || !idea.reportTrial) return "";
-            return `<details class="idea-report"><summary>技術報告書の根拠 <small>PDF ${report.page}ページ</small></summary>
-                <dl><dt>報告書で確認したこと</dt><dd>${escapeHtml(report.finding)}</dd>
-                <dt>この企画で確かめること</dt><dd>${escapeHtml(idea.reportTrial)}</dd></dl>
+            return `<details class="idea-report"><summary>技術報告書の着眼点と試作方法 <small>PDF ${report.page}ページ</small></summary>
+                <dl><dt>報告書から得た着眼点</dt><dd>${escapeHtml(report.finding)}</dd>
+                <dt>試作で比べること</dt><dd>${escapeHtml(idea.reportTrial)}</dd></dl>
                 <p>出典　${escapeHtml(report.document)}　p.${report.page}</p></details>`;
         }
         function renderIdeaImage(idea) {
@@ -4281,7 +4281,7 @@ header.site-header {
                                 <div class="idea-card" id="idea-card-${idea.id}">
                                     <div class="idea-header">
                                         <span class="idea-number">${idea.id}</span>
-                                        <span class="idea-title">${idea.title}</span>
+                                        <span class="idea-title">${escapeHtml(idea.title)}</span>
                                     </div>
                                     <div class="idea-body">
                                         ${renderIdeaImage(idea)}

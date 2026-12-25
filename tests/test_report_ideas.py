@@ -57,3 +57,43 @@ class ReportIdeasTest(unittest.TestCase):
         self.assertIsNone(self.lookup({"status":"done","refs":[{"document":"Other.pdf","page":3}]}))
         self.assertIsNone(self.lookup({"status":"done","refs":[{"document":"Example Test.pdf","page":4}]}))
         self.assertEqual(self.lookup({"status":"done","refs":[{"document":"Example Test.pdf","page":3}]}), self.method)
+
+    def test_candidates_cover_two_slots_each_plus_one_spare_and_history(self):
+        groups = {c: [dict(self.article, newsId=c+str(k)) for k in range(5)]
+                  for c in ("jp", "cn", "in", "us", "eu")}
+        selected = reports.select_choices("2026-12-24", groups, [self.method])
+        self.assertEqual(len(set(item["newsId"] for _, item, _ in selected)), 15)
+        self.assertEqual({c for c, _, _ in selected[:5]}, set(groups))
+        for c in groups:
+            self.assertEqual(sum(k == c for k, _, _ in selected), 3)
+        dates = '\n date: "2026-12-23",\n date: "2026-11-24",\n date: "2026-11-23",'
+        self.assertEqual(len(reports.recent_issues(dates, "2026-12-24")), 2)
+
+    def test_copilot_only_gets_generalised_method_and_local_review_still_required(self):
+        article = dict(self.article, desc="内装パネルに表皮を接着した。")
+        method = dict(self.method, finding="非公開の試験条件")
+        candidate = {"title":"継ぎ目を隠す内装パネル", "sourceFact":article["desc"],
+                     "proposal":"表皮の端を溝に収める案だ。", "benefit":"段差を減らすことを目指す。",
+                     "verification":"溝の有無で表面の段差を比べる。", "sourceNewsIds":[article["newsId"]],
+                     "sourceQuotes":[{"sourceId":article["newsId"],"quote":article["desc"]}]}
+        draft = json.dumps({"ideas":[candidate]})
+        review = json.dumps({"reviews":[{"index":0, **dict.fromkeys(reports.idea_quality.CHECKS, True)}]})
+        for result, approved in [(("DONE", draft), True), (("WORKER_TIMEOUT", ""), True), (("DONE",draft), False)]:
+            with self.subTest(code=result[0], approved=approved), patch.object(
+                    reports.article_summaries, "_run_worker", return_value=result) as worker:
+                def local(prompt):
+                    if "ページで確認した知見" in prompt:
+                        return json.dumps({"matched":approved})
+                    return draft if "sourceQuotesは原文" in prompt else review
+                ideas = reports.propose("2026-12-24", "jp", article, method, [], local, json.loads,
+                                        lambda items, *a, **k: items, live=False)
+                worker.assert_called_once()
+                prompt = worker.call_args.args[0]
+                self.assertIn(method["publicHint"], prompt)
+                for field in ("finding", "document", "key"):
+                    self.assertNotIn(method[field], prompt)
+                self.assertEqual(len(ideas), int(approved))
+                if approved:
+                    self.assertTrue(reports.idea_quality.is_reviewed(ideas[0], [article]))
+                    self.assertNotIn(candidate["verification"], ideas[0]["desc"])
+                    self.assertEqual(ideas[0]["reportKey"],method["key"])

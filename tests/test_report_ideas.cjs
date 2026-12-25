@@ -1,0 +1,12 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {prioritize, excerpts} = require('../deployment/workstation/report-ideas.cjs');
+const reportRefs = Array.from({length:5}, (_,i)=>({marker:'['+(i+1)+']',page:i+1,document:'Test.pdf'}));
+const answer = '「光が届く範囲を変えて比較した」[5]';
+reportRefs.push({...reportRefs[4],marker:'[6]'}, {document:'Other.pdf',page:0});
+assert.deepEqual(prioritize({answer,reportRefs}).map(([index])=>index),[4,0,1,2,3]);
+assert.equal(excerpts(answer, '光が届く\n範囲を変えて比較した。', [])[0].mode,'quote');
+assert.equal(excerpts(answer, '照明の位置を変更し、輝度を測る。', ['照明','輝度'])[0].mode,'page');
+assert.deepEqual(excerpts(answer, '輝度だけ', ['輝度','輝度']),[]);
+assert.deepEqual(excerpts(answer, '照明'+'あ'.repeat(500)+'輝度', ['照明','輝度']),[]);
+assert.deepEqual(excerpts(answer, '別の資料', []),[]);
